@@ -61,11 +61,6 @@
       "b": 5496
      },
      {
-      "px": 512,
-      "f": "tex/Asphalt033.rough.512.0c3e8795975f.jpg",
-      "b": 34716
-     },
-     {
       "px": 1024,
       "f": "tex/Asphalt033.rough.1024.6172a4ec71a3.jpg",
       "b": 199640
@@ -154,11 +149,6 @@
       "px": 256,
       "f": "tex/Bark012.rough.256.114575750154.jpg",
       "b": 16450
-     },
-     {
-      "px": 512,
-      "f": "tex/Bark012.rough.512.19379dc7d52c.jpg",
-      "b": 65920
      },
      {
       "px": 1024,
@@ -252,11 +242,6 @@
       "b": 1442
      },
      {
-      "px": 512,
-      "f": "tex/Carpet003.rough.512.dcadad0340e5.jpg",
-      "b": 14737
-     },
-     {
       "px": 1024,
       "f": "tex/Carpet003.rough.1024.813336efaff2.jpg",
       "b": 97952
@@ -347,11 +332,6 @@
       "b": 7940
      },
      {
-      "px": 512,
-      "f": "tex/Concrete014.rough.512.22eea7d2703a.jpg",
-      "b": 31245
-     },
-     {
       "px": 1024,
       "f": "tex/Concrete014.rough.1024.f1d3eb011169.jpg",
       "b": 137667
@@ -440,11 +420,6 @@
       "px": 256,
       "f": "tex/Concrete016.rough.256.2525d86cb66b.jpg",
       "b": 5613
-     },
-     {
-      "px": 512,
-      "f": "tex/Concrete016.rough.512.207f9c739f86.jpg",
-      "b": 29358
      },
      {
       "px": 1024,
@@ -540,11 +515,6 @@
       "b": 3919
      },
      {
-      "px": 512,
-      "f": "tex/Concrete034.rough.512.89c31eee8a69.jpg",
-      "b": 13700
-     },
-     {
       "px": 1024,
       "f": "tex/Concrete034.rough.1024.4f94c6450585.jpg",
       "b": 43673
@@ -633,11 +603,6 @@
       "px": 256,
       "f": "tex/Concrete049.rough.256.ab788cca8bf3.jpg",
       "b": 12469
-     },
-     {
-      "px": 512,
-      "f": "tex/Concrete049.rough.512.3e834c63e265.jpg",
-      "b": 56022
      },
      {
       "px": 1024,
@@ -730,11 +695,6 @@
       "b": 8503
      },
      {
-      "px": 512,
-      "f": "tex/Fabric028.rough.512.27a0d47bbf42.jpg",
-      "b": 49669
-     },
-     {
       "px": 1024,
       "f": "tex/Fabric028.rough.1024.c45477695cf7.jpg",
       "b": 208016
@@ -823,11 +783,6 @@
       "px": 256,
       "f": "tex/Granite002A.rough.256.6d5c259ad833.jpg",
       "b": 6680
-     },
-     {
-      "px": 512,
-      "f": "tex/Granite002A.rough.512.8fe3b042962f.jpg",
-      "b": 28224
      },
      {
       "px": 1024,
@@ -920,11 +875,6 @@
       "b": 13888
      },
      {
-      "px": 512,
-      "f": "tex/Grass005.rough.512.312ab938e535.jpg",
-      "b": 69489
-     },
-     {
       "px": 1024,
       "f": "tex/Grass005.rough.1024.a21f85d4142a.jpg",
       "b": 318731
@@ -1013,11 +963,6 @@
       "px": 256,
       "f": "tex/Gravel041.rough.256.38d6e6042d83.jpg",
       "b": 17219
-     },
-     {
-      "px": 512,
-      "f": "tex/Gravel041.rough.512.7662ee0b5cc6.jpg",
-      "b": 68994
      },
      {
       "px": 1024,
@@ -1110,11 +1055,6 @@
       "b": 13760
      },
      {
-      "px": 512,
-      "f": "tex/Gravel043.rough.512.6f6de9bc4574.jpg",
-      "b": 62105
-     },
-     {
       "px": 1024,
       "f": "tex/Gravel043.rough.1024.6008cd659268.jpg",
       "b": 257655
@@ -1205,11 +1145,6 @@
       "b": 9978
      },
      {
-      "px": 512,
-      "f": "tex/Ground048.rough.512.800c3407818a.jpg",
-      "b": 45365
-     },
-     {
       "px": 1024,
       "f": "tex/Ground048.rough.1024.9b9f56a9cd03.jpg",
       "b": 195920
@@ -1298,11 +1233,6 @@
       "px": 256,
       "f": "tex/Ground062L.rough.256.158fdd37305f.jpg",
       "b": 12721
-     },
-     {
-      "px": 512,
-      "f": "tex/Ground062L.rough.512.9aac3d964e78.jpg",
-      "b": 58584
      },
      {
       "px": 1024,
@@ -1460,11 +1390,6 @@
       "b": 4229
      },
      {
-      "px": 512,
-      "f": "tex/Marble021.rough.512.807fb0a33f8c.jpg",
-      "b": 15456
-     },
-     {
       "px": 1024,
       "f": "tex/Marble021.rough.1024.23b1f6f4956a.jpg",
       "b": 55907
@@ -1556,11 +1481,6 @@
       "b": 8207
      },
      {
-      "px": 512,
-      "f": "tex/Metal009.rough.512.401d5e47b83a.jpg",
-      "b": 33738
-     },
-     {
       "px": 1024,
       "f": "tex/Metal009.rough.1024.01db3a3beabf.jpg",
       "b": 135382
@@ -1571,11 +1491,6 @@
       "px": 256,
       "f": "tex/Metal009.metal.256.74b6841007b6.jpg",
       "b": 668
-     },
-     {
-      "px": 512,
-      "f": "tex/Metal009.metal.512.766628405479.jpg",
-      "b": 1820
      },
      {
       "px": 1024,
@@ -1676,11 +1591,6 @@
       "b": 6190
      },
      {
-      "px": 512,
-      "f": "tex/Metal028.rough.512.875a87d1d6af.jpg",
-      "b": 45610
-     },
-     {
       "px": 1024,
       "f": "tex/Metal028.rough.1024.95609d3f9686.jpg",
       "b": 277566
@@ -1691,11 +1601,6 @@
       "px": 256,
       "f": "tex/Metal028.metal.256.74b6841007b6.jpg",
       "b": 668
-     },
-     {
-      "px": 512,
-      "f": "tex/Metal028.metal.512.766628405479.jpg",
-      "b": 1820
      },
      {
       "px": 1024,
@@ -1796,11 +1701,6 @@
       "b": 1042
      },
      {
-      "px": 512,
-      "f": "tex/Metal048A.rough.512.c8c58987d5ff.jpg",
-      "b": 2915
-     },
-     {
       "px": 1024,
       "f": "tex/Metal048A.rough.1024.9b8c44a59a6c.jpg",
       "b": 10408
@@ -1811,11 +1711,6 @@
       "px": 256,
       "f": "tex/Metal048A.metal.256.0584c1461d1a.jpg",
       "b": 679
-     },
-     {
-      "px": 512,
-      "f": "tex/Metal048A.metal.512.b314d0fd86f0.jpg",
-      "b": 1842
      },
      {
       "px": 1024,
@@ -1916,11 +1811,6 @@
       "b": 2252
      },
      {
-      "px": 512,
-      "f": "tex/PaintedPlaster017.rough.512.56f0898a048c.jpg",
-      "b": 6643
-     },
-     {
       "px": 1024,
       "f": "tex/PaintedPlaster017.rough.1024.0dbdd6202f8b.jpg",
       "b": 26398
@@ -2009,11 +1899,6 @@
       "px": 256,
       "f": "tex/PavingStones114.rough.256.7918a67b7897.jpg",
       "b": 10332
-     },
-     {
-      "px": 512,
-      "f": "tex/PavingStones114.rough.512.cd1d4c55192b.jpg",
-      "b": 36373
      },
      {
       "px": 1024,
@@ -2106,11 +1991,6 @@
       "b": 16037
      },
      {
-      "px": 512,
-      "f": "tex/PavingStones142.rough.512.e67e868c4e43.jpg",
-      "b": 56577
-     },
-     {
       "px": 1024,
       "f": "tex/PavingStones142.rough.1024.9bd8694a4e6f.jpg",
       "b": 213194
@@ -2199,11 +2079,6 @@
       "px": 256,
       "f": "tex/PavingStones153.rough.256.d99aff8f8641.jpg",
       "b": 7396
-     },
-     {
-      "px": 512,
-      "f": "tex/PavingStones153.rough.512.7f9be6522395.jpg",
-      "b": 26683
      },
      {
       "px": 1024,
@@ -2296,11 +2171,6 @@
       "b": 4784
      },
      {
-      "px": 512,
-      "f": "tex/Planks026A.rough.512.1d06158e53ed.jpg",
-      "b": 19255
-     },
-     {
       "px": 1024,
       "f": "tex/Planks026A.rough.1024.413e442ec5d4.jpg",
       "b": 72172
@@ -2389,11 +2259,6 @@
       "px": 256,
       "f": "tex/RoofingTiles013A.rough.256.93254dd2f11f.jpg",
       "b": 10035
-     },
-     {
-      "px": 512,
-      "f": "tex/RoofingTiles013A.rough.512.d659e49311c3.jpg",
-      "b": 33298
      },
      {
       "px": 1024,
@@ -2487,11 +2352,6 @@
       "b": 9037
      },
      {
-      "px": 512,
-      "f": "tex/SolarPanel003.rough.512.787b4b241d60.jpg",
-      "b": 33359
-     },
-     {
       "px": 1024,
       "f": "tex/SolarPanel003.rough.1024.06aa9920b8f2.jpg",
       "b": 102380
@@ -2502,11 +2362,6 @@
       "px": 256,
       "f": "tex/SolarPanel003.metal.256.2bec9811c564.jpg",
       "b": 1262
-     },
-     {
-      "px": 512,
-      "f": "tex/SolarPanel003.metal.512.22111dd0ab96.jpg",
-      "b": 4329
      },
      {
       "px": 1024,
@@ -2605,11 +2460,6 @@
       "px": 256,
       "f": "tex/Tiles049.rough.256.b396ed0a925e.jpg",
       "b": 7764
-     },
-     {
-      "px": 512,
-      "f": "tex/Tiles049.rough.512.9ab0ad86a512.jpg",
-      "b": 29354
      },
      {
       "px": 1024,
@@ -2765,11 +2615,6 @@
       "b": 7736
      },
      {
-      "px": 512,
-      "f": "tex/Tiles050.rough.512.7f7e2c810c4e.jpg",
-      "b": 29250
-     },
-     {
       "px": 1024,
       "f": "tex/Tiles050.rough.1024.98928f9f5ee9.jpg",
       "b": 108393
@@ -2861,11 +2706,6 @@
       "b": 10359
      },
      {
-      "px": 512,
-      "f": "tex/Tiles052.rough.512.2ee6b991c0df.jpg",
-      "b": 38914
-     },
-     {
       "px": 1024,
       "f": "tex/Tiles052.rough.1024.7568f29867b5.jpg",
       "b": 139728
@@ -2954,11 +2794,6 @@
       "px": 256,
       "f": "tex/Tiles063.rough.256.bc55133c8bd7.jpg",
       "b": 15074
-     },
-     {
-      "px": 512,
-      "f": "tex/Tiles063.rough.512.5abde83ac33c.jpg",
-      "b": 63227
      },
      {
       "px": 1024,
@@ -3052,11 +2887,6 @@
       "b": 9354
      },
      {
-      "px": 512,
-      "f": "tex/Tiles107.rough.512.813d4ec218c7.jpg",
-      "b": 24441
-     },
-     {
       "px": 1024,
       "f": "tex/Tiles107.rough.1024.527eca46485f.jpg",
       "b": 53325
@@ -3145,11 +2975,6 @@
       "px": 256,
       "f": "tex/Tiles141.rough.256.23878d2c35ce.jpg",
       "b": 7845
-     },
-     {
-      "px": 512,
-      "f": "tex/Tiles141.rough.512.70bbefe73b53.jpg",
-      "b": 30007
      },
      {
       "px": 1024,
@@ -3245,11 +3070,6 @@
       "b": 8147
      },
      {
-      "px": 512,
-      "f": "tex/Wood012.rough.512.1d0f7fee98b6.jpg",
-      "b": 32314
-     },
-     {
       "px": 1024,
       "f": "tex/Wood012.rough.1024.c0bc6fce59b8.jpg",
       "b": 109432
@@ -3338,11 +3158,6 @@
       "px": 256,
       "f": "tex/Wood048.rough.256.6faf132767b6.jpg",
       "b": 7976
-     },
-     {
-      "px": 512,
-      "f": "tex/Wood048.rough.512.b32e8d88325f.jpg",
-      "b": 39848
      },
      {
       "px": 1024,
@@ -3435,11 +3250,6 @@
       "b": 7829
      },
      {
-      "px": 512,
-      "f": "tex/Wood050.rough.512.d758b7db06c3.jpg",
-      "b": 38970
-     },
-     {
       "px": 1024,
       "f": "tex/Wood050.rough.1024.d57b7838784a.jpg",
       "b": 199030
@@ -3528,11 +3338,6 @@
       "px": 256,
       "f": "tex/Wood078.rough.256.6d650dcc77f9.jpg",
       "b": 7141
-     },
-     {
-      "px": 512,
-      "f": "tex/Wood078.rough.512.4ec7207e3897.jpg",
-      "b": 35358
      },
      {
       "px": 1024,
@@ -4029,11 +3834,6 @@
       "b": 6727
      },
      {
-      "px": 512,
-      "f": "tex/WoodFloor051.rough.512.70a2a4b4dbe0.jpg",
-      "b": 28973
-     },
-     {
       "px": 1024,
       "f": "tex/WoodFloor051.rough.1024.4c51424efdc8.jpg",
       "b": 113116
@@ -4122,11 +3922,6 @@
       "px": 256,
       "f": "tex/WoodFloor064.rough.256.fd359ec0bb03.jpg",
       "b": 3134
-     },
-     {
-      "px": 512,
-      "f": "tex/WoodFloor064.rough.512.d0db3e5383f3.jpg",
-      "b": 17461
      },
      {
       "px": 1024,
@@ -4220,11 +4015,6 @@
       "b": 10689
      },
      {
-      "px": 512,
-      "f": "tex/WoodSiding008.rough.512.dba5acf73599.jpg",
-      "b": 32800
-     },
-     {
       "px": 1024,
       "f": "tex/WoodSiding008.rough.1024.519a4a5cbda3.jpg",
       "b": 103956
@@ -4235,11 +4025,6 @@
       "px": 256,
       "f": "tex/WoodSiding008.metal.256.3a0d6549be4a.jpg",
       "b": 1789
-     },
-     {
-      "px": 512,
-      "f": "tex/WoodSiding008.metal.512.bc1533ebdd23.jpg",
-      "b": 3522
      },
      {
       "px": 1024,

@@ -141,7 +141,7 @@ def jpeg(im, q):
 
 def levels(folder, aid, base_px=None, base_rough=None):
     """{map: {px: jpeg bytes}} from the 2K pictures: colour and relief at 512 / 1024 / 2048 (an old set keeps its own small
-    picture – only the larger ones are made), gloss and metal at half of those"""
+    picture – only the larger ones are made), gloss and metal at 256 and 1024"""
     from PIL import Image
     out = {}
     for k, suf in MAPS.items():
@@ -150,7 +150,9 @@ def levels(folder, aid, base_px=None, base_rough=None):
             continue
         im = Image.open(f).convert('L' if k in ('rough', 'metal') else 'RGB')
         W, H = im.size
-        for px in LEVELS:
+        # (gloss and metal: the small one and a 1024 for the 2K level only – the picture of a level is the largest up to its size,
+        # so a 512 gloss would change what phones get)
+        for px in (LEVELS if k in ('color', 'normal') else (512, 2048)):
             w = px if k in ('color', 'normal') else px // 2
             h = round(w * H / W)
             out.setdefault(k, {})[w] = jpeg(im if (w, h) == (W, H) else im.resize((w, h), Image.LANCZOS), QUALITY[k])

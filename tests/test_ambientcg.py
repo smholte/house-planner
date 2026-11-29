@@ -46,11 +46,11 @@ before = {k: [v['f'] for v in vs] for k, vs in BL.load(lib)['items'][0]['maps'].
 AC.do_import(work, lib, listing)
 man = BL.load(lib); items = {it['id']: it for it in man['items']}
 px = lambda a, k: [v['px'] for v in items[a]['maps'][k]]
-check('an old set gets 1024 and 2048 colour / relief, 512 and 1024 gloss next to its small pictures', px('Same001', 'color') == [512, 1024, 2048] and px('Same001', 'normal') == [512, 1024, 2048] and px('Same001', 'rough') == [256, 512, 1024], items['Same001']['maps'])
+check('an old set gets 1024 and 2048 colour / relief, 256 and 1024 gloss next to its small pictures', px('Same001', 'color') == [512, 1024, 2048] and px('Same001', 'normal') == [512, 1024, 2048] and px('Same001', 'rough') == [256, 1024], items['Same001']['maps'])
 check('… its small pictures are the same files as before (phones change nothing)', all(items['Same001']['maps'][k][0]['f'] == before[k][0] for k in before))
 check('a set whose 2K picture has another colour is left out, with the reason, and not changed', px('Other001', 'color') == [512] and 'Other001' in json.load(open(listing))['left_out'])
 check('a new set comes in whole: 512 / 1024 / 2048, CC0, its source, not in the single file (base false), its size and colour',
-      px('Brandnew001', 'color') == [512, 1024, 2048] and px('Brandnew001', 'rough') == [256, 512, 1024] and items['Brandnew001']['licence'] == 'CC0'
+      px('Brandnew001', 'color') == [512, 1024, 2048] and px('Brandnew001', 'rough') == [256, 1024] and items['Brandnew001']['licence'] == 'CC0'
       and not items['Brandnew001']['base'] and 'ambientcg.com/a/Brandnew001' in items['Brandnew001']['source'] and items['Brandnew001']['meta']['size'] == 1.0 and len(items['Brandnew001']['meta']['avg']) == 3, items['Brandnew001'])
 check('the library is whole (every file listed, hashes right)', BL.check(lib) == [], BL.check(lib)[:3])
 check('the list and the library agree', AC.check(lib, listing) == [], AC.check(lib, listing))
