@@ -32,6 +32,7 @@ jobs:
         run: |
           npm ci --prefix tools
           bash tools/web_setup.sh
+          pip install -q numpy pillow
       - name: Fetch from ambientCG
         run: python3 tools/ambientcg.py fetch /tmp/acg
       - name: Make the 1K / 2K pictures and the new sets

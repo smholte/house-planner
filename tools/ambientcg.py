@@ -29,14 +29,14 @@ SAME_LOOK = 0.04                                          # the 2K picture made 
 NEW = [
     ('pavers-grey',   'outside: grey concrete pavers',            0.6, [('paving stones grey', 'PavingStones'), ('concrete paving', 'PavingStones'), ('pavement', 'Pavement')]),
     ('pavers-clay',   'outside: herringbone clay pavers',         0.6, [('herringbone', 'PavingStones'), ('clinker brick paving', 'PavingStones'), ('herringbone', 'Bricks')]),
-    ('pavers-clay-2', 'outside: second clay paver',               0.6, [('paving stones brick', 'PavingStones'), ('brick pavement', 'PavingStones')]),
+    ('pavers-clay-2', 'outside: second clay paver',               0.6, [('paving stones brick', 'PavingStones'), ('brick pavement', 'PavingStones'), ('paving stones', 'PavingStones')]),
     ('cladding',      'outside: white wood / fibre-cement cladding', 1.0, [('cladding white', 'Cladding'), ('wood siding white', 'WoodSiding'), ('siding', 'WoodSiding'), ('planks white', 'Planks')]),
     ('gravel',        'outside: gravel (grind)',                  1.0, [('gravel', 'Gravel'), ('pebbles', 'Gravel'), ('ground gravel', 'Ground')]),
     ('kerb',          'outside: kerbs',                           1.0, [('curb', 'Concrete'), ('kerb stone', 'PavingStones'), ('concrete', 'Concrete')]),
-    ('hedge',         'outside: hedge leaves',                    1.0, [('hedge', 'Leaf'), ('leaves bush', 'Leaf'), ('foliage', 'Leaf'), ('ivy', 'Leaf')]),
+    ('hedge',         'outside: hedge leaves',                    1.0, [('hedge', ('Leaf', 'Foliage', 'Hedge', 'Ivy', 'Plant')), ('leaves', ('Leaf', 'Foliage', 'Leaves')), ('bush', ('Foliage', 'Leaf')), ('ivy', ('Ivy', 'Leaf'))]),
     ('solar-glass',   'outside: solar panel glass',               1.0, [('solar panel', 'SolarPanel'), ('solar', 'Solar')]),
-    ('solar-frame',   'outside: solar panel frame (aluminium)',   0.5, [('brushed aluminium', 'Metal'), ('aluminium', 'Metal')]),
-    ('roof-gravel',   'outside: roof gravel',                     1.0, [('roof gravel', 'Gravel'), ('fine gravel', 'Gravel')]),
+    ('solar-frame',   'outside: solar panel frame (aluminium)',   0.5, [('brushed aluminium', 'Metal'), ('aluminium', 'Metal'), ('brushed metal', 'Metal'), ('steel', 'Metal')]),
+    ('roof-gravel',   'outside: roof gravel',                     1.0, [('roof gravel', 'Gravel'), ('fine gravel', 'Gravel'), ('gravel', 'Gravel'), ('pebbles', ('Gravel', 'Ground', 'Rock'))]),
     ('lacquer',       'inside: kitchen front lacquer',            1.0, [('lacquered wood', 'PaintedWood'), ('painted plaster', 'PaintedPlaster'), ('plastic', 'Plastic')]),
     ('worktop-stone', 'inside: worktop stone',                    1.2, [('granite', 'Granite'), ('terrazzo', 'Terrazzo'), ('marble dark', 'Marble')]),
     ('tiles-small',   'inside: bathroom tiles, small',            1.0, [('tiles small mosaic', 'Tiles'), ('mosaic', 'Tiles')]),
@@ -71,7 +71,7 @@ def find_new(taken):
         out[key] = None
         for q, prefix in cands:
             try:
-                res = api(type='Material', q=q, sort='Popular', limit=12, include='tagData,dimensionsData')
+                res = api(type='Material', q=q, sort='Popular', limit=40, include='tagData,dimensionsData')
             except Exception as e:
                 print(f'  search "{q}" failed: {e}')
                 continue
