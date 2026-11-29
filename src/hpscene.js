@@ -817,7 +817,7 @@ Object.assign(app, {
     const seg = (id, opts, val, on) => {
       const box = h('div', { class: 'seg', id, role: 'group' });
       const draw = () => { for (const b of box.children) b.setAttribute('aria-pressed', String(b.dataset.k === String(val))); };
-      for (const [k, label, title] of opts) box.appendChild(h('button', { type: 'button', 'data-k': k, title: title || null, onclick: () => { val = k; on(k); draw(); } }, label));
+      for (const [k, label, title] of opts) box.appendChild(h('button', { 'data-act': 'scene-choice', type: 'button', 'data-k': k, title: title || null, onclick: () => { val = k; on(k); draw(); } }, label));
       draw();
       return box;
     };

@@ -1,10 +1,10 @@
 {
- "note": "Every action a person can take in the app (task 0047), found in src/ by tools/ui_inventory.py, with the public test files that press it. not_yet_tested: today's gaps – lane, size S/M/L, the task that tests it; it only shrinks. no_stable_id: buttons whose text is made at run time (lines in each file) – a follow-up gives them an id. Written by: python3 tools/ui_inventory.py --write",
+ "note": "Every action a person can take in the app (task 0047), found in src/ by tools/ui_inventory.py, with the public test files that press it. not_yet_tested: today's gaps – lane, size S/M/L, the task that tests it; it only shrinks. no_stable_id: buttons whose text is made at run time and that have no 'data-act' group name yet (task 0059 gave every one a name; the list is empty). Written by: python3 tools/ui_inventory.py --write",
  "counts": {
-  "actions": 457,
-  "tested": 308,
-  "not_yet_tested": 149,
-  "no_stable_id": 169
+  "actions": 623,
+  "tested": 345,
+  "not_yet_tested": 278,
+  "no_stable_id": 0
  },
  "actions": {
   "#ar-across-m": {
@@ -3021,6 +3021,1134 @@
     "src/voids.js:122"
    ]
   },
+  "[data-act=ar-chip]": {
+   "tests": [],
+   "where": [
+    "src/ar.js:323"
+   ]
+  },
+  "[data-act=back-to-select]": {
+   "tests": [],
+   "where": [
+    "src/app.js:1341"
+   ]
+  },
+  "[data-act=backup-remind-choice]": {
+   "tests": [],
+   "where": [
+    "src/backup.js:341"
+   ]
+  },
+  "[data-act=budget-line]": {
+   "tests": [
+    "test_budget.py"
+   ],
+   "where": [
+    "src/budget.js:108"
+   ]
+  },
+  "[data-act=budget-shopping-line]": {
+   "tests": [
+    "test_budget.py",
+    "test_editing.py",
+    "test_furniture_lib.py",
+    "test_kitchen.py",
+    "test_models.py",
+    "test_polyhaven.py",
+    "test_round14.py",
+    "test_round6.py",
+    "test_round7.py",
+    "test_round9.py"
+   ],
+   "where": [
+    "src/budget.js:102"
+   ]
+  },
+  "[data-act=budget-status]": {
+   "tests": [],
+   "where": [
+    "src/budget.js:151"
+   ]
+  },
+  "[data-act=chain-cancel]": {
+   "tests": [],
+   "where": [
+    "src/app.js:1340"
+   ]
+  },
+  "[data-act=chain-done-area]": {
+   "tests": [],
+   "where": [
+    "src/app.js:1325"
+   ]
+  },
+  "[data-act=chain-done]": {
+   "tests": [],
+   "where": [
+    "src/app.js:1313"
+   ]
+  },
+  "[data-act=change-room-row]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:318"
+   ]
+  },
+  "[data-act=colour-mine-card]": {
+   "tests": [],
+   "where": [
+    "src/extras.js:35"
+   ]
+  },
+  "[data-act=colour-ral-card]": {
+   "tests": [
+    "test_view3d.py"
+   ],
+   "where": [
+    "src/extras.js:25"
+   ]
+  },
+  "[data-act=colour-tab]": {
+   "tests": [],
+   "where": [
+    "src/extras.js:16"
+   ]
+  },
+  "[data-act=compare-close]": {
+   "tests": [],
+   "where": [
+    "src/app.js:1250"
+   ]
+  },
+  "[data-act=compare-pick-other]": {
+   "tests": [],
+   "where": [
+    "src/app.js:1224"
+   ]
+  },
+  "[data-act=dialog-answer]": {
+   "tests": [],
+   "where": [
+    "src/ui.js:140"
+   ]
+  },
+  "[data-act=dialog-close]": {
+   "tests": [],
+   "where": [
+    "src/ui.js:136"
+   ]
+  },
+  "[data-act=diary-entry]": {
+   "tests": [
+    "test_round12.py"
+   ],
+   "where": [
+    "src/diary.js:86"
+   ]
+  },
+  "[data-act=diary-hidden-run]": {
+   "tests": [],
+   "where": [
+    "src/diary.js:137"
+   ]
+  },
+  "[data-act=diary-kind]": {
+   "tests": [],
+   "where": [
+    "src/diary.js:101"
+   ]
+  },
+  "[data-act=display-mode]": {
+   "tests": [],
+   "where": [
+    "src/app.js:1247"
+   ]
+  },
+  "[data-act=doc-card]": {
+   "tests": [
+    "test_docs_lib.py",
+    "test_round37.py"
+   ],
+   "where": [
+    "src/docs.js:63"
+   ]
+  },
+  "[data-act=doc-viewer-action]": {
+   "tests": [],
+   "where": [
+    "src/docs.js:199"
+   ]
+  },
+  "[data-act=drawing-draw-walls]": {
+   "tests": [],
+   "where": [
+    "src/app.js:1268"
+   ]
+  },
+  "[data-act=drawing-load-empty]": {
+   "tests": [],
+   "where": [
+    "src/app.js:1267"
+   ]
+  },
+  "[data-act=drawing-load]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:341"
+   ]
+  },
+  "[data-act=drawing-origin]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:350"
+   ]
+  },
+  "[data-act=drawing-remove]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:353"
+   ]
+  },
+  "[data-act=drawing-replace]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:352"
+   ]
+  },
+  "[data-act=drawing-scale]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:349"
+   ]
+  },
+  "[data-act=drawing-set-tab]": {
+   "tests": [],
+   "where": [
+    "src/drawings.js:323"
+   ]
+  },
+  "[data-act=drawing-style]": {
+   "tests": [],
+   "where": [
+    "src/drawings.js:324"
+   ]
+  },
+  "[data-act=drawing-visibility]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:351"
+   ]
+  },
+  "[data-act=example-house]": {
+   "tests": [],
+   "where": [
+    "src/app.js:259"
+   ]
+  },
+  "[data-act=export-format]": {
+   "tests": [],
+   "where": [
+    "src/share.js:43"
+   ]
+  },
+  "[data-act=finish-choice]": {
+   "tests": [],
+   "where": [
+    "src/finish.js:697"
+   ]
+  },
+  "[data-act=finish-jump]": {
+   "tests": [
+    "test_roomjump.py",
+    "test_samples.py"
+   ],
+   "where": [
+    "src/finish.js:1049"
+   ]
+  },
+  "[data-act=floor-colour-swatch]": {
+   "tests": [
+    "test_finish.py",
+    "test_models.py"
+   ],
+   "where": [
+    "src/panels.js:189"
+   ]
+  },
+  "[data-act=floor-tile-size]": {
+   "tests": [],
+   "where": [
+    "src/materials.js:367"
+   ]
+  },
+  "[data-act=floor-wood-tone]": {
+   "tests": [],
+   "where": [
+    "src/materials.js:374"
+   ]
+  },
+  "[data-act=furniture-align]": {
+   "tests": [],
+   "where": [
+    "src/edit.js:525"
+   ]
+  },
+  "[data-act=furniture-category]": {
+   "tests": [],
+   "where": [
+    "src/furnish.js:288"
+   ]
+  },
+  "[data-act=furniture-list-row]": {
+   "tests": [],
+   "where": [
+    "src/furnish.js:538"
+   ]
+  },
+  "[data-act=furniture-room-row]": {
+   "tests": [],
+   "where": [
+    "src/furnish.js:509"
+   ]
+  },
+  "[data-act=furniture-rotation]": {
+   "tests": [],
+   "where": [
+    "src/modes.js:98"
+   ]
+  },
+  "[data-act=furniture-template-card]": {
+   "tests": [
+    "test_furniture.py",
+    "test_kitchen.py",
+    "test_phone.py",
+    "test_round3.py",
+    "test_round38.py",
+    "test_round6.py"
+   ],
+   "where": [
+    "src/furnish.js:310"
+   ]
+  },
+  "[data-act=garden-mode]": {
+   "tests": [],
+   "where": [
+    "src/garden.js:525"
+   ]
+  },
+  "[data-act=garden-plot-house]": {
+   "tests": [],
+   "where": [
+    "src/garden.js:521"
+   ]
+  },
+  "[data-act=help-badge]": {
+   "tests": [
+    "test_round15.py"
+   ],
+   "where": [
+    "src/help.js:91"
+   ]
+  },
+  "[data-act=history-row-forward]": {
+   "tests": [
+    "test_round15.py"
+   ],
+   "where": [
+    "src/history.js:110"
+   ]
+  },
+  "[data-act=history-row]": {
+   "tests": [
+    "test_round15.py"
+   ],
+   "where": [
+    "src/history.js:117"
+   ]
+  },
+  "[data-act=import-file]": {
+   "tests": [],
+   "where": [
+    "src/app.js:260"
+   ]
+  },
+  "[data-act=inspector-close]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:80"
+   ]
+  },
+  "[data-act=inspector-toggle]": {
+   "tests": [
+    "test_install.py",
+    "test_openings.py",
+    "test_round12.py",
+    "test_voids.py"
+   ],
+   "where": [
+    "src/app.js:935",
+    "src/modes.js:60"
+   ]
+  },
+  "[data-act=kitchen-chip]": {
+   "tests": [],
+   "where": [
+    "src/kitchen.js:741"
+   ]
+  },
+  "[data-act=kitchen-swatch]": {
+   "tests": [
+    "test_finish.py",
+    "test_models.py"
+   ],
+   "where": [
+    "src/kitchen.js:783"
+   ]
+  },
+  "[data-act=kitchen-unit-width]": {
+   "tests": [],
+   "where": [
+    "src/kitchen.js:681"
+   ]
+  },
+  "[data-act=make-planned-version]": {
+   "tests": [],
+   "where": [
+    "src/app.js:1199"
+   ]
+  },
+  "[data-act=measure-clear]": {
+   "tests": [],
+   "where": [
+    "src/app.js:1338"
+   ]
+  },
+  "[data-act=menu-item]": {
+   "tests": [],
+   "where": [
+    "src/ui.js:200"
+   ]
+  },
+  "[data-act=mode-tool]": {
+   "tests": [
+    "test_install.py",
+    "test_openings.py",
+    "test_round12.py",
+    "test_voids.py"
+   ],
+   "where": [
+    "src/modes.js:34"
+   ]
+  },
+  "[data-act=model-card]": {
+   "tests": [
+    "test_furniture.py",
+    "test_furniture_lib.py",
+    "test_kitchen.py",
+    "test_models.py",
+    "test_phone.py",
+    "test_polyhaven.py",
+    "test_round3.py",
+    "test_round38.py",
+    "test_round6.py"
+   ],
+   "where": [
+    "src/models.js:555"
+   ]
+  },
+  "[data-act=model-room-chip]": {
+   "tests": [],
+   "where": [
+    "src/models.js:591"
+   ]
+  },
+  "[data-act=multi-select-row]": {
+   "tests": [],
+   "where": [
+    "src/edit.js:414"
+   ]
+  },
+  "[data-act=new-project]": {
+   "tests": [],
+   "where": [
+    "src/app.js:258"
+   ]
+  },
+  "[data-act=note-filter]": {
+   "tests": [],
+   "where": [
+    "src/notes.js:162"
+   ]
+  },
+  "[data-act=note-row]": {
+   "tests": [
+    "test_handover.py",
+    "test_notes.py",
+    "test_round12.py"
+   ],
+   "where": [
+    "src/notes.js:149"
+   ]
+  },
+  "[data-act=note-type]": {
+   "tests": [],
+   "where": [
+    "src/notes.js:96"
+   ]
+  },
+  "[data-act=opening-delete]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:155"
+   ]
+  },
+  "[data-act=opening-flip-hinge]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:149"
+   ]
+  },
+  "[data-act=opening-flip-side]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:150"
+   ]
+  },
+  "[data-act=opening-kind]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:138"
+   ]
+  },
+  "[data-act=pdf-choice]": {
+   "tests": [],
+   "where": [
+    "src/pdfplans.js:239"
+   ]
+  },
+  "[data-act=picking-cancel]": {
+   "tests": [],
+   "where": [
+    "src/app.js:1191"
+   ]
+  },
+  "[data-act=picture-pick-card]": {
+   "tests": [
+    "test_finish.py",
+    "test_round11.py"
+   ],
+   "where": [
+    "src/finish.js:804"
+   ]
+  },
+  "[data-act=pin3d]": {
+   "tests": [
+    "test_notes.py",
+    "test_round12.py"
+   ],
+   "where": [
+    "src/view3d-x.js:377"
+   ]
+  },
+  "[data-act=point-height]": {
+   "tests": [],
+   "where": [
+    "src/install.js:557"
+   ]
+  },
+  "[data-act=point-row]": {
+   "tests": [
+    "test_quantities.py"
+   ],
+   "where": [
+    "src/install.js:613"
+   ]
+  },
+  "[data-act=project-export]": {
+   "tests": [],
+   "where": [
+    "src/app.js:290"
+   ]
+  },
+  "[data-act=project-more]": {
+   "tests": [],
+   "where": [
+    "src/app.js:270"
+   ]
+  },
+  "[data-act=project-open]": {
+   "tests": [],
+   "where": [
+    "src/app.js:289"
+   ]
+  },
+  "[data-act=project-thumb]": {
+   "tests": [],
+   "where": [
+    "src/app.js:279"
+   ]
+  },
+  "[data-act=qty-action]": {
+   "tests": [],
+   "where": [
+    "src/quantities.js:335"
+   ]
+  },
+  "[data-act=qty-tab]": {
+   "tests": [],
+   "where": [
+    "src/quantities.js:223"
+   ]
+  },
+  "[data-act=redo-bar]": {
+   "tests": [
+    "test_install.py",
+    "test_openings.py",
+    "test_round12.py",
+    "test_voids.py"
+   ],
+   "where": [
+    "src/app.js:932",
+    "src/modes.js:58"
+   ]
+  },
+  "[data-act=render-choice]": {
+   "tests": [],
+   "where": [
+    "src/render.js:506"
+   ]
+  },
+  "[data-act=render-thumb]": {
+   "tests": [
+    "test_round13.py",
+    "test_round20.py",
+    "test_round25.py"
+   ],
+   "where": [
+    "src/render.js:576"
+   ]
+  },
+  "[data-act=room-delete]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:229"
+   ]
+  },
+  "[data-act=room-face-row]": {
+   "tests": [
+    "test_finish.py",
+    "test_tilestart.py",
+    "test_wallphotos.py"
+   ],
+   "where": [
+    "src/finish.js:979"
+   ]
+  },
+  "[data-act=room-item-add]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:217"
+   ]
+  },
+  "[data-act=room-item-remove]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:209"
+   ]
+  },
+  "[data-act=room-list-row]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:263"
+   ]
+  },
+  "[data-act=room-warm-link]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:272"
+   ]
+  },
+  "[data-act=sample-room]": {
+   "tests": [
+    "test_samples.py"
+   ],
+   "where": [
+    "src/samples.js:477"
+   ]
+  },
+  "[data-act=sample-status]": {
+   "tests": [],
+   "where": [
+    "src/samples.js:208"
+   ]
+  },
+  "[data-act=save-point-delete]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:798"
+   ]
+  },
+  "[data-act=save-point-make]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:784"
+   ]
+  },
+  "[data-act=save-point-restore]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:797"
+   ]
+  },
+  "[data-act=scene-choice]": {
+   "tests": [],
+   "where": [
+    "src/hpscene.js:820"
+   ]
+  },
+  "[data-act=search-row]": {
+   "tests": [
+    "test_round15.py",
+    "test_round17.py"
+   ],
+   "where": [
+    "src/search.js:97"
+   ]
+  },
+  "[data-act=set-ae-choice]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:1065"
+   ]
+  },
+  "[data-act=set-lang-choice]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:969"
+   ]
+  },
+  "[data-act=set-level-choice]": {
+   "tests": [],
+   "where": [
+    "src/autoq.js:154"
+   ]
+  },
+  "[data-act=set-pics-choice]": {
+   "tests": [],
+   "where": [
+    "src/autoq.js:147"
+   ]
+  },
+  "[data-act=set-pip-choice]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:1091"
+   ]
+  },
+  "[data-act=set-quality-choice]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:1045"
+   ]
+  },
+  "[data-act=set-seg-choice]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:1079"
+   ]
+  },
+  "[data-act=set-theme-choice]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:965"
+   ]
+  },
+  "[data-act=settings-choice]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:572"
+   ]
+  },
+  "[data-act=settings-fold]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:596"
+   ]
+  },
+  "[data-act=settings-group-chip]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:577"
+   ]
+  },
+  "[data-act=settings-light]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:609"
+   ]
+  },
+  "[data-act=settings-sub-chip]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:585"
+   ]
+  },
+  "[data-act=settings-toggle]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:573"
+   ]
+  },
+  "[data-act=slice-apply]": {
+   "tests": [
+    "test_regress.py"
+   ],
+   "where": [
+    "src/view3d.js:2128"
+   ]
+  },
+  "[data-act=slice-cancel]": {
+   "tests": [],
+   "where": [
+    "src/view3d.js:2127"
+   ]
+  },
+  "[data-act=slice-draft-cancel]": {
+   "tests": [],
+   "where": [
+    "src/view3d.js:2111"
+   ]
+  },
+  "[data-act=slice-edit]": {
+   "tests": [],
+   "where": [
+    "src/view3d.js:2022"
+   ]
+  },
+  "[data-act=slice-flip]": {
+   "tests": [],
+   "where": [
+    "src/view3d.js:2126"
+   ]
+  },
+  "[data-act=slice-panel-button]": {
+   "tests": [],
+   "where": [
+    "src/view3d.js:2001"
+   ]
+  },
+  "[data-act=slice-toggle]": {
+   "tests": [
+    "test_regress.py",
+    "test_round22.py",
+    "test_view3d.py"
+   ],
+   "where": [
+    "src/view3d.js:1724"
+   ]
+  },
+  "[data-act=snag-filter]": {
+   "tests": [],
+   "where": [
+    "src/notes.js:309"
+   ]
+  },
+  "[data-act=snag-status]": {
+   "tests": [],
+   "where": [
+    "src/notes.js:106"
+   ]
+  },
+  "[data-act=space-check-row]": {
+   "tests": [],
+   "where": [
+    "src/space.js:276"
+   ]
+  },
+  "[data-act=stage-chip]": {
+   "tests": [],
+   "where": [
+    "src/app.js:1304"
+   ]
+  },
+  "[data-act=storey-add]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:917"
+   ]
+  },
+  "[data-act=storey-delete]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:913"
+   ]
+  },
+  "[data-act=storey-tab]": {
+   "tests": [],
+   "where": [
+    "src/app.js:753"
+   ]
+  },
+  "[data-act=storeys-edit]": {
+   "tests": [],
+   "where": [
+    "src/app.js:757"
+   ]
+  },
+  "[data-act=sun-day]": {
+   "tests": [
+    "test_round22.py"
+   ],
+   "where": [
+    "src/sun.js:293"
+   ]
+  },
+  "[data-act=sun-hour]": {
+   "tests": [
+    "test_round22.py"
+   ],
+   "where": [
+    "src/sun.js:319"
+   ]
+  },
+  "[data-act=sun-minute]": {
+   "tests": [
+    "test_round22.py"
+   ],
+   "where": [
+    "src/sun.js:320"
+   ]
+  },
+  "[data-act=sun-month-nav]": {
+   "tests": [],
+   "where": [
+    "src/sun.js:296"
+   ]
+  },
+  "[data-act=sun-quick-day]": {
+   "tests": [],
+   "where": [
+    "src/sun.js:297"
+   ]
+  },
+  "[data-act=sun-quick-time]": {
+   "tests": [],
+   "where": [
+    "src/sun.js:323"
+   ]
+  },
+  "[data-act=task-cell]": {
+   "tests": [
+    "test_tasks.py"
+   ],
+   "where": [
+    "src/tasks.js:108"
+   ]
+  },
+  "[data-act=task-mode]": {
+   "tests": [],
+   "where": [
+    "src/tasks.js:81"
+   ]
+  },
+  "[data-act=task-phase]": {
+   "tests": [],
+   "where": [
+    "src/tasks.js:79"
+   ]
+  },
+  "[data-act=task-state]": {
+   "tests": [],
+   "where": [
+    "src/tasks.js:142"
+   ]
+  },
+  "[data-act=task-step-open]": {
+   "tests": [
+    "test_tasks.py"
+   ],
+   "where": [
+    "src/tasks.js:92"
+   ]
+  },
+  "[data-act=toast-action]": {
+   "tests": [],
+   "where": [
+    "src/ui.js:122"
+   ]
+  },
+  "[data-act=tool-rail]": {
+   "tests": [
+    "test_install.py",
+    "test_openings.py",
+    "test_round12.py",
+    "test_voids.py"
+   ],
+   "where": [
+    "src/app.js:925"
+   ]
+  },
+  "[data-act=tour-play]": {
+   "tests": [],
+   "where": [
+    "src/tour.js:251"
+   ]
+  },
+  "[data-act=tour-route]": {
+   "tests": [],
+   "where": [
+    "src/tour.js:299"
+   ]
+  },
+  "[data-act=trash-delete]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:852"
+   ]
+  },
+  "[data-act=trash-empty]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:855"
+   ]
+  },
+  "[data-act=trash-restore]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:851"
+   ]
+  },
+  "[data-act=undo-bar]": {
+   "tests": [
+    "test_install.py",
+    "test_openings.py",
+    "test_round12.py",
+    "test_voids.py"
+   ],
+   "where": [
+    "src/app.js:931",
+    "src/modes.js:57"
+   ]
+  },
+  "[data-act=unlock-version]": {
+   "tests": [],
+   "where": [
+    "src/app.js:1200"
+   ]
+  },
+  "[data-act=version-more]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:692"
+   ]
+  },
+  "[data-act=version-new-from]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:716"
+   ]
+  },
+  "[data-act=version-open]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:691"
+   ]
+  },
+  "[data-act=versions-all]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:282"
+   ]
+  },
+  "[data-act=versions-show-disabled]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:717"
+   ]
+  },
+  "[data-act=view-cube-arrow]": {
+   "tests": [],
+   "where": [
+    "src/view3d.js:653"
+   ]
+  },
+  "[data-act=view-cube-home]": {
+   "tests": [],
+   "where": [
+    "src/view3d.js:662"
+   ]
+  },
+  "[data-act=view-cube-menu]": {
+   "tests": [
+    "test_cover_menus.py",
+    "test_regress.py"
+   ],
+   "where": [
+    "src/view3d.js:663"
+   ]
+  },
+  "[data-act=walk-mode]": {
+   "tests": [],
+   "where": [
+    "src/walk.js:562"
+   ]
+  },
+  "[data-act=walk-person]": {
+   "tests": [],
+   "where": [
+    "src/walk.js:586"
+   ]
+  },
+  "[data-act=walkway-width]": {
+   "tests": [],
+   "where": [
+    "src/space.js:266"
+   ]
+  },
+  "[data-act=wall-delete]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:124"
+   ]
+  },
+  "[data-act=wall-face-row]": {
+   "tests": [
+    "test_finish.py",
+    "test_tilestart.py",
+    "test_wallphotos.py"
+   ],
+   "where": [
+    "src/finish.js:874"
+   ]
+  },
+  "[data-act=wall-kind]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:111"
+   ]
+  },
+  "[data-act=wall-split]": {
+   "tests": [],
+   "where": [
+    "src/panels.js:123"
+   ]
+  },
+  "[data-act=wall-step-field]": {
+   "tests": [
+    "test_tilestart.py"
+   ],
+   "where": [
+    "src/wallviews.js:418"
+   ]
+  },
+  "[data-act=wall-step]": {
+   "tests": [
+    "test_tilestart.py"
+   ],
+   "where": [
+    "src/wallviews.js:339"
+   ]
+  },
   "[data-dim=2d]": {
    "tests": [
     "test_doors_fill.py",
@@ -4900,6 +6028,651 @@
    "size": "S",
    "task": "0047 (gap found; the lead makes the lane task)"
   },
+  "[data-act=ar-chip]": {
+   "lane": "3D",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=back-to-select]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=backup-remind-choice]": {
+   "lane": "Files & sharing",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=budget-status]": {
+   "lane": "Fit-out",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=chain-cancel]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=chain-done-area]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=chain-done]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=change-room-row]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=colour-mine-card]": {
+   "lane": "Furnish",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=colour-tab]": {
+   "lane": "Furnish",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=compare-close]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=compare-pick-other]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=dialog-answer]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=dialog-close]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=diary-hidden-run]": {
+   "lane": "Fit-out",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=diary-kind]": {
+   "lane": "Fit-out",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=display-mode]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=doc-viewer-action]": {
+   "lane": "Fit-out",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=drawing-draw-walls]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=drawing-load-empty]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=drawing-load]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=drawing-origin]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=drawing-remove]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=drawing-replace]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=drawing-scale]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=drawing-set-tab]": {
+   "lane": "Plan & edit",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=drawing-style]": {
+   "lane": "Plan & edit",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=drawing-visibility]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=example-house]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=export-format]": {
+   "lane": "Files & sharing",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=finish-choice]": {
+   "lane": "Fit-out",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=floor-tile-size]": {
+   "lane": "Fit-out",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=floor-wood-tone]": {
+   "lane": "Fit-out",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=furniture-align]": {
+   "lane": "Plan & edit",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=furniture-category]": {
+   "lane": "Furnish",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=furniture-list-row]": {
+   "lane": "Furnish",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=furniture-room-row]": {
+   "lane": "Furnish",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=furniture-rotation]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=garden-mode]": {
+   "lane": "Site",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=garden-plot-house]": {
+   "lane": "Site",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=import-file]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=inspector-close]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=kitchen-chip]": {
+   "lane": "Furnish",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=kitchen-unit-width]": {
+   "lane": "Furnish",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=make-planned-version]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=measure-clear]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=menu-item]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=model-room-chip]": {
+   "lane": "Furnish",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=multi-select-row]": {
+   "lane": "Plan & edit",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=new-project]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=note-filter]": {
+   "lane": "Fit-out",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=note-type]": {
+   "lane": "Fit-out",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=opening-delete]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=opening-flip-hinge]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=opening-flip-side]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=opening-kind]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=pdf-choice]": {
+   "lane": "Files & sharing",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=picking-cancel]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=point-height]": {
+   "lane": "Fit-out",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=project-export]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=project-more]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=project-open]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=project-thumb]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=qty-action]": {
+   "lane": "Fit-out",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=qty-tab]": {
+   "lane": "Fit-out",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=render-choice]": {
+   "lane": "3D",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=room-delete]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=room-item-add]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=room-item-remove]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=room-list-row]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=room-warm-link]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=sample-status]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=save-point-delete]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=save-point-make]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=save-point-restore]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=scene-choice]": {
+   "lane": "Files & sharing",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=set-ae-choice]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=set-lang-choice]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=set-level-choice]": {
+   "lane": "3D",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=set-pics-choice]": {
+   "lane": "3D",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=set-pip-choice]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=set-quality-choice]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=set-seg-choice]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=set-theme-choice]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=settings-choice]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=settings-fold]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=settings-group-chip]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=settings-light]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=settings-sub-chip]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=settings-toggle]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=slice-cancel]": {
+   "lane": "3D",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=slice-draft-cancel]": {
+   "lane": "3D",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=slice-edit]": {
+   "lane": "3D",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=slice-flip]": {
+   "lane": "3D",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=slice-panel-button]": {
+   "lane": "3D",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=snag-filter]": {
+   "lane": "Fit-out",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=snag-status]": {
+   "lane": "Fit-out",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=space-check-row]": {
+   "lane": "Furnish",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=stage-chip]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=storey-add]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=storey-delete]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=storey-tab]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=storeys-edit]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=sun-month-nav]": {
+   "lane": "3D",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=sun-quick-day]": {
+   "lane": "3D",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=sun-quick-time]": {
+   "lane": "3D",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=task-mode]": {
+   "lane": "Fit-out",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=task-phase]": {
+   "lane": "Fit-out",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=task-state]": {
+   "lane": "Fit-out",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=toast-action]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=tour-play]": {
+   "lane": "3D",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=tour-route]": {
+   "lane": "3D",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=trash-delete]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=trash-empty]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=trash-restore]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=unlock-version]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=version-more]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=version-new-from]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=version-open]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=versions-all]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=versions-show-disabled]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=view-cube-arrow]": {
+   "lane": "3D",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=view-cube-home]": {
+   "lane": "3D",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=walk-mode]": {
+   "lane": "3D",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=walk-person]": {
+   "lane": "3D",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=walkway-width]": {
+   "lane": "Furnish",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=wall-delete]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=wall-kind]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
+  "[data-act=wall-split]": {
+   "lane": "Shared (app, panels, ui)",
+   "size": "S",
+   "task": "0060"
+  },
   "btn:Add an appliance": {
    "lane": "Furnish",
    "size": "S",
@@ -5306,251 +7079,5 @@
    "task": "0047 (gap found; the lead makes the lane task)"
   }
  },
- "no_stable_id": {
-  "src/app.js": [
-   258,
-   259,
-   260,
-   270,
-   279,
-   289,
-   290,
-   753,
-   757,
-   925,
-   931,
-   932,
-   935,
-   1191,
-   1199,
-   1200,
-   1224,
-   1247,
-   1250,
-   1267,
-   1268,
-   1304,
-   1313,
-   1325,
-   1338,
-   1340,
-   1341
-  ],
-  "src/ar.js": [
-   323
-  ],
-  "src/autoq.js": [
-   147,
-   154
-  ],
-  "src/backup.js": [
-   341
-  ],
-  "src/budget.js": [
-   102,
-   108,
-   151
-  ],
-  "src/diary.js": [
-   86,
-   101,
-   137
-  ],
-  "src/docs.js": [
-   63,
-   199
-  ],
-  "src/drawings.js": [
-   323,
-   324
-  ],
-  "src/edit.js": [
-   414,
-   525
-  ],
-  "src/extras.js": [
-   16,
-   25,
-   35
-  ],
-  "src/finish.js": [
-   697,
-   804,
-   874,
-   979,
-   1049
-  ],
-  "src/furnish.js": [
-   288,
-   310,
-   509,
-   538
-  ],
-  "src/garden.js": [
-   521,
-   525
-  ],
-  "src/help.js": [
-   91
-  ],
-  "src/history.js": [
-   110,
-   117
-  ],
-  "src/hpscene.js": [
-   820
-  ],
-  "src/install.js": [
-   557,
-   613
-  ],
-  "src/kitchen.js": [
-   681,
-   741,
-   783
-  ],
-  "src/materials.js": [
-   367,
-   374
-  ],
-  "src/models.js": [
-   555,
-   591
-  ],
-  "src/modes.js": [
-   34,
-   57,
-   58,
-   60,
-   98
-  ],
-  "src/notes.js": [
-   96,
-   106,
-   149,
-   162,
-   309
-  ],
-  "src/panels.js": [
-   80,
-   111,
-   123,
-   124,
-   138,
-   149,
-   150,
-   155,
-   189,
-   209,
-   217,
-   229,
-   263,
-   272,
-   282,
-   318,
-   341,
-   349,
-   350,
-   351,
-   352,
-   353,
-   572,
-   573,
-   577,
-   585,
-   596,
-   609,
-   691,
-   692,
-   716,
-   717,
-   784,
-   797,
-   798,
-   851,
-   852,
-   855,
-   913,
-   917,
-   965,
-   969,
-   1045,
-   1065,
-   1079,
-   1091
-  ],
-  "src/pdfplans.js": [
-   239
-  ],
-  "src/quantities.js": [
-   223,
-   335
-  ],
-  "src/render.js": [
-   506,
-   576
-  ],
-  "src/samples.js": [
-   208,
-   477
-  ],
-  "src/search.js": [
-   97
-  ],
-  "src/share.js": [
-   43
-  ],
-  "src/space.js": [
-   266,
-   276
-  ],
-  "src/sun.js": [
-   293,
-   296,
-   297,
-   319,
-   320,
-   323
-  ],
-  "src/tasks.js": [
-   79,
-   81,
-   92,
-   108,
-   142
-  ],
-  "src/tour.js": [
-   251,
-   299
-  ],
-  "src/ui.js": [
-   122,
-   136,
-   140,
-   200
-  ],
-  "src/view3d-x.js": [
-   377
-  ],
-  "src/view3d.js": [
-   653,
-   662,
-   663,
-   1724,
-   2001,
-   2022,
-   2111,
-   2126,
-   2127,
-   2128
-  ],
-  "src/walk.js": [
-   562,
-   586
-  ],
-  "src/wallviews.js": [
-   339,
-   418
-  ]
- }
+ "no_stable_id": {}
 }

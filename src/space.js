@@ -263,7 +263,7 @@ Object.assign(app, {
     const sc = this.spaceCheck && lay && this.spaceCheck.layoutId === lay.id && this.spaceCheck.versionId === v.id ? this.spaceCheck : null;
     const fresh = sc && sc.sig === this.spaceCheckSig(lay, v);
     const W = this.settings.walkway || 0.7;
-    const wSeg = h('div', { class: 'seg' }, ...[0.6, 0.7, 0.8, 0.9].map(x => h('button', { 'aria-pressed': String(Math.abs(W - x) < 0.001), onclick: () => { Settings.set('walkway', x); this.renderInspector(); } }, String(Math.round(x * 100)))));
+    const wSeg = h('div', { class: 'seg' }, ...[0.6, 0.7, 0.8, 0.9].map(x => h('button', { 'data-act': 'walkway-width', 'aria-pressed': String(Math.abs(W - x) < 0.001), onclick: () => { Settings.set('walkway', x); this.renderInspector(); } }, String(Math.round(x * 100)))));
     const sec = h('div', { class: 'insp-sec space-sec' }, h('div', { class: 'eyebrow' }, t('Check space')),
       h('div', { class: 'field' }, h('span', { class: 'flabel' }, t('Walkways at least (cm)')), wSeg),
       h('div', { class: 'actions' }, h('button', { class: 'btn sm primary', onclick: () => this.runSpaceCheck() }, icon('space'), sc ? t('Check again') : t('Check space')),
@@ -273,7 +273,7 @@ Object.assign(app, {
       if (!sc.results.length) sec.appendChild(h('p', { class: 'sc-ok' }, icon('check'), t('Everything fits.')));
       sc.results.forEach((r, i) => {
         const st = getStorey(this.project, r.storey);
-        sec.appendChild(h('button', { class: 'sc-row ' + r.level, onclick: () => {
+        sec.appendChild(h('button', { 'data-act': 'space-check-row', class: 'sc-row ' + r.level, onclick: () => {
           if (this.view.scope !== 'storey' || this.view.storeyId !== r.storey || this.view.dim !== '2d') { this.view = { ...this.view, dim: '2d', scope: 'storey', storeyId: r.storey }; this.renderEditorChrome(); this.setupPanes(true); }
           if (r.ids && r.ids.length) this.select({ type: 'furn', ids: r.ids });
         } }, h('span', { class: 'sc-n' }, String(i + 1)), h('span', { class: 'sc-t' }, r.text, st && sortedStoreys(this.project).length > 1 ? h('span', { class: 'note-muted' }, ' · ' + st.name) : null)));
