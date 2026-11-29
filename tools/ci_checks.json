@@ -92,7 +92,9 @@
   "test_voids.py": 36,
   "test_walk.py": 13,
   "test_wallphotos.py": 46,
-  "test_web.py": 12
+  "test_web.py": 12,
+  "test_cover_furnish.py": 64,
+  "test_cover_furnish2.py": 28
  },
  "recorded_from": "run 44947734594 (claude/brave-cray-nxapvs @ 3784786, 2026-11-21)"
 }
