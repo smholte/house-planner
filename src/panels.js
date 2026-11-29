@@ -195,6 +195,8 @@ Object.assign(app, {
       this.jumpWrap(J, 'electrics', t('Electrics'), add.filter(x => !x.classList.contains('heat-sec')));
       this.jumpWrap(J, 'heating', t('Heating'), add.filter(x => x.classList.contains('heat-sec'))); }
     this.roomTasksSection(el, r);
+    // the sample board (samples.js, task 0065)
+    if (this.roomSamplesSection) this.jumpCall(J, 'samples', t('Samples'), () => this.roomSamplesSection(el, r));
     this.jumpCall(J, 'qty', t('Quantities'), () => this.roomQtySection(el, r, ro, v.plan));
     // notes + items
     const notes = h('textarea', { class: 'textarea', id: 'f-notes', disabled: ro, placeholder: 'What happens in this room: walls, electrics, heating, choices still open…' });

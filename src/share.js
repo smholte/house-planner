@@ -94,6 +94,11 @@ Object.assign(app, {
     delete c.budget;
     // (task 0063: … and so do the furniture's prices – the viewer sees the orders' states and dates, never what they cost)
     for (const l of c.furniture.layouts) for (const f of l.items) if (f.shop) { delete f.shop.price; delete f.shop.paid; }
+    // the sample boards go along, without what the samples cost (task 0065)
+    // (only the rooms in the copy, and no name of a version left out)
+    const roomsIn = new Set(c.versions.flatMap(v => v.plan.rooms.map(r => r.id)));
+    if (c.samples) { c.samples = c.samples.filter(x => roomsIn.has(x.room)); for (const x of c.samples) delete x.price; }
+    if (c.samplePics) { c.samplePics = c.samplePics.filter(x => roomsIn.has(x.room)); for (const x of c.samplePics) if (!vids.has(x.versionId)) delete x.versionName; }
     delete c.docs;
     // baked light is far too big for a page to look at (task 0032), and the scenes sent to Fresing Render stay at home
     for (const v of c.versions) delete v.bake;

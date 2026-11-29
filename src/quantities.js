@@ -343,6 +343,7 @@ Object.assign(app, {
     if (this.budgetSheet) list.push(b('btn-budget', 'euro', t('Budget'), () => this.budgetSheet()));
     if (this.ordersSheet) list.push(b('btn-orders', 'cart', t('Orders'), () => this.ordersSheet()));
     if (this.tasksSheet) list.push(b('btn-tasks', 'board', t('Task board'), () => this.tasksSheet()));
+    if (this.sampleBoardsSheet) list.push(b('btn-samples', 'image', t('Sample boards'), () => this.sampleBoardsSheet()));
     if (this.documentsSheet) list.push(b('btn-docs', 'doc', t('Documents'), () => this.documentsSheet()));
     el.appendChild(h('div', { class: 'insp-sec fitout-sec' }, h('div', { class: 'eyebrow' }, t('Fit-out')), h('div', { class: 'actions' }, ...list)));
   },

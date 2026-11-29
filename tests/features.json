@@ -1,10 +1,10 @@
 {
  "note": "Every action a person can take in the app (task 0047), found in src/ by tools/ui_inventory.py, with the public test files that press it. not_yet_tested: today's gaps – lane, size S/M/L, the task that tests it; it only shrinks. no_stable_id: buttons whose text is made at run time (lines in each file) – a follow-up gives them an id. Written by: python3 tools/ui_inventory.py --write",
  "counts": {
-  "actions": 451,
-  "tested": 302,
+  "actions": 468,
+  "tested": 319,
   "not_yet_tested": 149,
-  "no_stable_id": 170
+  "no_stable_id": 172
  },
  "actions": {
   "#ar-across-m": {
@@ -73,6 +73,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -86,6 +87,7 @@
     "test_round6.py",
     "test_round7.py",
     "test_round9.py",
+    "test_samples.py",
     "test_tilestart.py",
     "test_wallphotos.py"
    ],
@@ -123,6 +125,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -136,6 +139,7 @@
     "test_round6.py",
     "test_round7.py",
     "test_round9.py",
+    "test_samples.py",
     "test_tilestart.py",
     "test_wallphotos.py"
    ],
@@ -237,6 +241,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -250,6 +255,7 @@
     "test_round6.py",
     "test_round7.py",
     "test_round9.py",
+    "test_samples.py",
     "test_tilestart.py",
     "test_wallphotos.py"
    ],
@@ -285,6 +291,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -298,6 +305,7 @@
     "test_round6.py",
     "test_round7.py",
     "test_round9.py",
+    "test_samples.py",
     "test_tilestart.py",
     "test_wallphotos.py"
    ],
@@ -320,6 +328,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -333,6 +342,7 @@
     "test_round6.py",
     "test_round7.py",
     "test_round9.py",
+    "test_samples.py",
     "test_tilestart.py",
     "test_wallphotos.py"
    ],
@@ -432,7 +442,7 @@
   "#btn-draw-doc": {
    "tests": [],
    "where": [
-    "src/panels.js:340"
+    "src/panels.js:342"
    ]
   },
   "#btn-example": {
@@ -440,6 +450,7 @@
     "test_homebar.py",
     "test_library.py",
     "test_pictures.py",
+    "test_polyhaven.py",
     "test_round21.py",
     "test_web.py"
    ],
@@ -460,7 +471,7 @@
     "test_round17.py"
    ],
    "where": [
-    "src/panels.js:1177"
+    "src/panels.js:1179"
    ]
   },
   "#btn-export-hpscene": {
@@ -468,7 +479,7 @@
     "test_hpscene.py"
    ],
    "where": [
-    "src/panels.js:1175"
+    "src/panels.js:1177"
    ]
   },
   "#btn-export-viewer": {
@@ -476,7 +487,7 @@
     "test_viewer.py"
    ],
    "where": [
-    "src/panels.js:1173"
+    "src/panels.js:1175"
    ]
   },
   "#btn-fit": {
@@ -742,6 +753,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -755,6 +767,7 @@
     "test_round6.py",
     "test_round7.py",
     "test_round9.py",
+    "test_samples.py",
     "test_tilestart.py",
     "test_wallphotos.py"
    ],
@@ -781,7 +794,7 @@
   "#cat-lib-load": {
    "tests": [],
    "where": [
-    "src/models.js:583"
+    "src/models.js:585"
    ]
   },
   "#diary-add": {
@@ -874,13 +887,13 @@
     "test_hpbake.py"
    ],
    "where": [
-    "src/panels.js:1148"
+    "src/panels.js:1150"
    ]
   },
   "#ex-saves": {
    "tests": [],
    "where": [
-    "src/panels.js:1138"
+    "src/panels.js:1140"
    ]
   },
   "#ex-zip": {
@@ -889,7 +902,7 @@
     "test_round17.py"
    ],
    "where": [
-    "src/panels.js:1139"
+    "src/panels.js:1141"
    ]
   },
   "#f-ceil-col": {
@@ -912,6 +925,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -925,6 +939,7 @@
     "test_round6.py",
     "test_round7.py",
     "test_round9.py",
+    "test_samples.py",
     "test_tilestart.py",
     "test_wallphotos.py"
    ],
@@ -952,6 +967,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -965,12 +981,13 @@
     "test_round6.py",
     "test_round7.py",
     "test_round9.py",
+    "test_samples.py",
     "test_sidebyside.py",
     "test_tilestart.py",
     "test_wallphotos.py"
    ],
    "where": [
-    "src/panels.js:292"
+    "src/panels.js:294"
    ]
   },
   "#f-ddoc": {
@@ -987,6 +1004,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -1000,17 +1018,18 @@
     "test_round6.py",
     "test_round7.py",
     "test_round9.py",
+    "test_samples.py",
     "test_tilestart.py",
     "test_wallphotos.py"
    ],
    "where": [
-    "src/panels.js:385"
+    "src/panels.js:387"
    ]
   },
   "#f-ddoc-page": {
    "tests": [],
    "where": [
-    "src/panels.js:386"
+    "src/panels.js:388"
    ]
   },
   "#f-doc-draw-storey": {
@@ -1027,6 +1046,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -1040,6 +1060,7 @@
     "test_round6.py",
     "test_round7.py",
     "test_round9.py",
+    "test_samples.py",
     "test_tilestart.py",
     "test_wallphotos.py"
    ],
@@ -1061,6 +1082,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -1074,6 +1096,7 @@
     "test_round6.py",
     "test_round7.py",
     "test_round9.py",
+    "test_samples.py",
     "test_tilestart.py",
     "test_wallphotos.py"
    ],
@@ -1095,6 +1118,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -1108,6 +1132,7 @@
     "test_round6.py",
     "test_round7.py",
     "test_round9.py",
+    "test_samples.py",
     "test_tilestart.py",
     "test_wallphotos.py"
    ],
@@ -1129,6 +1154,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -1142,6 +1168,7 @@
     "test_round6.py",
     "test_round7.py",
     "test_round9.py",
+    "test_samples.py",
     "test_tilestart.py",
     "test_wallphotos.py"
    ],
@@ -1177,6 +1204,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -1190,6 +1218,7 @@
     "test_round6.py",
     "test_round7.py",
     "test_round9.py",
+    "test_samples.py",
     "test_tilestart.py",
     "test_wallphotos.py"
    ],
@@ -1220,7 +1249,7 @@
   "#f-furn-col": {
    "tests": [],
    "where": [
-    "src/furnish.js:470"
+    "src/furnish.js:471"
    ]
   },
   "#f-furn-name": {
@@ -1232,7 +1261,7 @@
   "#f-furn-rot": {
    "tests": [],
    "where": [
-    "src/furnish.js:461"
+    "src/furnish.js:462"
    ]
   },
   "#f-garea-name": {
@@ -1260,7 +1289,7 @@
   "#f-item-add": {
    "tests": [],
    "where": [
-    "src/panels.js:209"
+    "src/panels.js:211"
    ]
   },
   "#f-kit-dd": {
@@ -1291,6 +1320,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -1304,6 +1334,7 @@
     "test_round6.py",
     "test_round7.py",
     "test_round9.py",
+    "test_samples.py",
     "test_tilestart.py",
     "test_wallphotos.py"
    ],
@@ -1361,6 +1392,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -1374,6 +1406,7 @@
     "test_round6.py",
     "test_round7.py",
     "test_round9.py",
+    "test_samples.py",
     "test_tilestart.py",
     "test_wallphotos.py"
    ],
@@ -1414,6 +1447,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -1427,6 +1461,7 @@
     "test_round6.py",
     "test_round7.py",
     "test_round9.py",
+    "test_samples.py",
     "test_tilestart.py",
     "test_wallphotos.py"
    ],
@@ -1437,7 +1472,7 @@
   "#f-notes": {
    "tests": [],
    "where": [
-    "src/panels.js:200"
+    "src/panels.js:202"
    ]
   },
   "#f-place-link": {
@@ -1474,6 +1509,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -1487,6 +1523,7 @@
     "test_round6.py",
     "test_round7.py",
     "test_round9.py",
+    "test_samples.py",
     "test_tilestart.py",
     "test_wallphotos.py"
    ],
@@ -1530,10 +1567,18 @@
     "src/quantities.js:213"
    ]
   },
+  "#f-samples": {
+   "tests": [
+    "test_samples.py"
+   ],
+   "where": [
+    "src/samples.js:108"
+   ]
+  },
   "#f-shop-link": {
    "tests": [],
    "where": [
-    "src/furnish.js:495"
+    "src/furnish.js:496"
    ]
   },
   "#f-shop-price": {
@@ -1541,7 +1586,7 @@
     "test_furniture.py"
    ],
    "where": [
-    "src/furnish.js:491"
+    "src/furnish.js:492"
    ]
   },
   "#f-shop-status": {
@@ -1558,6 +1603,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -1571,17 +1617,18 @@
     "test_round6.py",
     "test_round7.py",
     "test_round9.py",
+    "test_samples.py",
     "test_tilestart.py",
     "test_wallphotos.py"
    ],
    "where": [
-    "src/furnish.js:493"
+    "src/furnish.js:494"
    ]
   },
   "#f-shop-store": {
    "tests": [],
    "where": [
-    "src/furnish.js:489"
+    "src/furnish.js:490"
    ]
   },
   "#f-st-hole": {
@@ -1595,13 +1642,13 @@
   "#f-ul-op": {
    "tests": [],
    "where": [
-    "src/panels.js:342"
+    "src/panels.js:344"
    ]
   },
   "#f-vnote": {
    "tests": [],
    "where": [
-    "src/panels.js:276"
+    "src/panels.js:278"
    ]
   },
   "#f-wall-views": {
@@ -1634,6 +1681,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -1647,6 +1695,7 @@
     "test_round6.py",
     "test_round7.py",
     "test_round9.py",
+    "test_samples.py",
     "test_tilestart.py",
     "test_wallphotos.py"
    ],
@@ -1754,6 +1803,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -1767,6 +1817,7 @@
     "test_round6.py",
     "test_round7.py",
     "test_round9.py",
+    "test_samples.py",
     "test_tilestart.py",
     "test_wallphotos.py"
    ],
@@ -1846,7 +1897,7 @@
     "test_library.py"
    ],
    "where": [
-    "src/panels.js:1018"
+    "src/panels.js:1020"
    ]
   },
   "#lib-load": {
@@ -1854,7 +1905,7 @@
     "test_library.py"
    ],
    "where": [
-    "src/panels.js:1031"
+    "src/panels.js:1033"
    ]
   },
   "#md-cat": {
@@ -1871,6 +1922,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -1884,11 +1936,12 @@
     "test_round6.py",
     "test_round7.py",
     "test_round9.py",
+    "test_samples.py",
     "test_tilestart.py",
     "test_wallphotos.py"
    ],
    "where": [
-    "src/models.js:716"
+    "src/models.js:720"
    ]
   },
   "#md-name": {
@@ -1896,7 +1949,7 @@
     "test_furniture_lib.py"
    ],
    "where": [
-    "src/models.js:715"
+    "src/models.js:719"
    ]
   },
   "#md-unit": {
@@ -1913,6 +1966,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -1926,11 +1980,12 @@
     "test_round6.py",
     "test_round7.py",
     "test_round9.py",
+    "test_samples.py",
     "test_tilestart.py",
     "test_wallphotos.py"
    ],
    "where": [
-    "src/models.js:718"
+    "src/models.js:722"
    ]
   },
   "#md-width": {
@@ -1938,7 +1993,7 @@
     "test_furniture_lib.py"
    ],
    "where": [
-    "src/models.js:726"
+    "src/models.js:730"
    ]
   },
   "#md-zup": {
@@ -1946,7 +2001,7 @@
     "test_models.py"
    ],
    "where": [
-    "src/models.js:737"
+    "src/models.js:741"
    ]
   },
   "#mi-ao": {
@@ -1954,7 +2009,7 @@
     "test_view3d.py"
    ],
    "where": [
-    "src/panels.js:664"
+    "src/panels.js:666"
    ]
   },
   "#mi-ar": {
@@ -1962,13 +2017,13 @@
     "test_round14.py"
    ],
    "where": [
-    "src/panels.js:639"
+    "src/panels.js:641"
    ]
   },
   "#mi-bake": {
    "tests": [],
    "where": [
-    "src/panels.js:658"
+    "src/panels.js:660"
    ]
   },
   "#mi-docs": {
@@ -1976,7 +2031,7 @@
     "test_cover_menus.py"
    ],
    "where": [
-    "src/panels.js:543"
+    "src/panels.js:545"
    ]
   },
   "#mi-export": {
@@ -1984,7 +2039,7 @@
     "test_cover_menus.py"
    ],
    "where": [
-    "src/panels.js:529"
+    "src/panels.js:531"
    ]
   },
   "#mi-feedback": {
@@ -1992,7 +2047,7 @@
     "test_quickwins.py"
    ],
    "where": [
-    "src/panels.js:561"
+    "src/panels.js:563"
    ]
   },
   "#mi-folder": {
@@ -2000,13 +2055,13 @@
     "test_round17.py"
    ],
    "where": [
-    "src/panels.js:532"
+    "src/panels.js:534"
    ]
   },
   "#mi-follow": {
    "tests": [],
    "where": [
-    "src/panels.js:671"
+    "src/panels.js:673"
    ]
   },
   "#mi-hpscene": {
@@ -2014,7 +2069,7 @@
     "test_cover_menus.py"
    ],
    "where": [
-    "src/panels.js:531"
+    "src/panels.js:533"
    ]
   },
   "#mi-kparts": {
@@ -2022,7 +2077,7 @@
     "test_cover_menus.py"
    ],
    "where": [
-    "src/panels.js:539"
+    "src/panels.js:541"
    ]
   },
   "#mi-load": {
@@ -2030,7 +2085,7 @@
     "test_round11.py"
    ],
    "where": [
-    "src/panels.js:644"
+    "src/panels.js:646"
    ]
   },
   "#mi-orders": {
@@ -2038,7 +2093,7 @@
     "test_orders.py"
    ],
    "where": [
-    "src/panels.js:541"
+    "src/panels.js:543"
    ]
   },
   "#mi-render": {
@@ -2046,13 +2101,13 @@
     "test_round13.py"
    ],
    "where": [
-    "src/panels.js:638"
+    "src/panels.js:640"
    ]
   },
   "#mi-render-more": {
    "tests": [],
    "where": [
-    "src/panels.js:534"
+    "src/panels.js:536"
    ]
   },
   "#ms-copy": {
@@ -2120,7 +2175,7 @@
     "test_orders.py"
    ],
    "where": [
-    "src/orders.js:294"
+    "src/orders.js:297"
    ]
   },
   "#ol-qty-reset": {
@@ -2128,7 +2183,7 @@
     "test_orders.py"
    ],
    "where": [
-    "src/orders.js:262"
+    "src/orders.js:265"
    ]
   },
   "#ol-step": {
@@ -2146,6 +2201,7 @@
     "test_orders.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -2159,11 +2215,12 @@
     "test_round6.py",
     "test_round7.py",
     "test_round9.py",
+    "test_samples.py",
     "test_tilestart.py",
     "test_wallphotos.py"
    ],
    "where": [
-    "src/orders.js:289"
+    "src/orders.js:292"
    ]
   },
   "#ord-budget": {
@@ -2171,7 +2228,7 @@
     "test_orders.py"
    ],
    "where": [
-    "src/orders.js:211"
+    "src/orders.js:214"
    ]
   },
   "#ord-room": {
@@ -2189,6 +2246,7 @@
     "test_orders.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -2202,11 +2260,12 @@
     "test_round6.py",
     "test_round7.py",
     "test_round9.py",
+    "test_samples.py",
     "test_tilestart.py",
     "test_wallphotos.py"
    ],
    "where": [
-    "src/orders.js:190"
+    "src/orders.js:193"
    ]
   },
   "#ord-show": {
@@ -2224,6 +2283,7 @@
     "test_orders.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -2237,11 +2297,12 @@
     "test_round6.py",
     "test_round7.py",
     "test_round9.py",
+    "test_samples.py",
     "test_tilestart.py",
     "test_wallphotos.py"
    ],
    "where": [
-    "src/orders.js:185"
+    "src/orders.js:188"
    ]
   },
   "#ord-soon": {
@@ -2249,7 +2310,7 @@
     "test_orders.py"
    ],
    "where": [
-    "src/orders.js:180"
+    "src/orders.js:183"
    ]
   },
   "#ord-store": {
@@ -2267,6 +2328,7 @@
     "test_orders.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -2280,11 +2342,12 @@
     "test_round6.py",
     "test_round7.py",
     "test_round9.py",
+    "test_samples.py",
     "test_tilestart.py",
     "test_wallphotos.py"
    ],
    "where": [
-    "src/orders.js:188"
+    "src/orders.js:191"
    ]
   },
   "#pdf-*": {
@@ -2308,7 +2371,7 @@
     "test_voids.py"
    ],
    "where": [
-    "src/furnish.js:560"
+    "src/furnish.js:561"
    ]
   },
   "#pt-kind-pick": {
@@ -2325,6 +2388,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -2338,6 +2402,7 @@
     "test_round6.py",
     "test_round7.py",
     "test_round9.py",
+    "test_samples.py",
     "test_tilestart.py",
     "test_wallphotos.py"
    ],
@@ -2491,6 +2556,154 @@
     "src/app.js:883"
    ]
   },
+  "#sb-add": {
+   "tests": [
+    "test_samples.py"
+   ],
+   "where": [
+    "src/samples.js:161"
+   ]
+  },
+  "#sb-all-pdf": {
+   "tests": [
+    "test_samples.py"
+   ],
+   "where": [
+    "src/samples.js:483"
+   ]
+  },
+  "#sb-camera": {
+   "tests": [
+    "test_samples.py"
+   ],
+   "where": [
+    "src/samples.js:159"
+   ]
+  },
+  "#sb-f-camera": {
+   "tests": [
+    "test_samples.py"
+   ],
+   "where": [
+    "src/samples.js:186"
+   ]
+  },
+  "#sb-f-for": {
+   "tests": [
+    "test_drawings.py",
+    "test_editing.py",
+    "test_facade.py",
+    "test_finish.py",
+    "test_furniture_lib.py",
+    "test_garden.py",
+    "test_garden_wall.py",
+    "test_library.py",
+    "test_models.py",
+    "test_openings.py",
+    "test_phone_taps.py",
+    "test_place.py",
+    "test_polyhaven.py",
+    "test_roomjump.py",
+    "test_round10.py",
+    "test_round11.py",
+    "test_round12.py",
+    "test_round13.py",
+    "test_round14.py",
+    "test_round15.py",
+    "test_round3.py",
+    "test_round37.py",
+    "test_round4.py",
+    "test_round6.py",
+    "test_round7.py",
+    "test_round9.py",
+    "test_samples.py",
+    "test_tilestart.py",
+    "test_wallphotos.py"
+   ],
+   "where": [
+    "src/samples.js:205"
+   ]
+  },
+  "#sb-f-gallery": {
+   "tests": [
+    "test_samples.py"
+   ],
+   "where": [
+    "src/samples.js:187"
+   ]
+  },
+  "#sb-f-nophoto": {
+   "tests": [
+    "test_samples.py"
+   ],
+   "where": [
+    "src/samples.js:189"
+   ]
+  },
+  "#sb-f-note": {
+   "tests": [
+    "test_samples.py"
+   ],
+   "where": [
+    "src/samples.js:216"
+   ]
+  },
+  "#sb-f-pick": {
+   "tests": [
+    "test_samples.py"
+   ],
+   "where": [
+    "src/samples.js:188"
+   ]
+  },
+  "#sb-f-price": {
+   "tests": [
+    "test_samples.py"
+   ],
+   "where": [
+    "src/samples.js:215"
+   ]
+  },
+  "#sb-gallery": {
+   "tests": [
+    "test_samples.py"
+   ],
+   "where": [
+    "src/samples.js:160"
+   ]
+  },
+  "#sb-pdf": {
+   "tests": [
+    "test_samples.py"
+   ],
+   "where": [
+    "src/samples.js:165"
+   ]
+  },
+  "#sb-pic-make": {
+   "tests": [
+    "test_samples.py"
+   ],
+   "where": [
+    "src/samples.js:129"
+   ]
+  },
+  "#sb-share": {
+   "tests": [
+    "test_samples.py"
+   ],
+   "where": [
+    "src/samples.js:166"
+   ]
+  },
+  "#sb-shop": {
+   "tests": [
+    "test_samples.py"
+   ],
+   "where": [
+    "src/samples.js:164"
+   ]
+  },
   "#search-q": {
    "tests": [
     "test_round15.py",
@@ -2507,7 +2720,7 @@
     "test_homebar.py"
    ],
    "where": [
-    "src/panels.js:985"
+    "src/panels.js:987"
    ]
   },
   "#set-openlast": {
@@ -2515,7 +2728,7 @@
     "test_quickwins.py"
    ],
    "where": [
-    "src/panels.js:979"
+    "src/panels.js:981"
    ]
   },
   "#set-show-intro": {
@@ -2523,7 +2736,7 @@
     "test_homebar.py"
    ],
    "where": [
-    "src/panels.js:984"
+    "src/panels.js:986"
    ]
   },
   "#set-speed": {
@@ -2531,13 +2744,13 @@
     "test_round11.py"
    ],
    "where": [
-    "src/panels.js:1070"
+    "src/panels.js:1072"
    ]
   },
   "#set-walk-look": {
    "tests": [],
    "where": [
-    "src/panels.js:1075"
+    "src/panels.js:1077"
    ]
   },
   "#show-*": {
@@ -2547,7 +2760,7 @@
     "test_round32.py"
    ],
    "where": [
-    "src/panels.js:615"
+    "src/panels.js:617"
    ]
   },
   "#sn-name": {
@@ -2555,7 +2768,7 @@
     "test_viewer.py"
    ],
    "where": [
-    "src/share.js:187"
+    "src/share.js:192"
    ]
   },
   "#speed-all": {
@@ -2652,6 +2865,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -2665,6 +2879,7 @@
     "test_round6.py",
     "test_round7.py",
     "test_round9.py",
+    "test_samples.py",
     "test_sun.py",
     "test_tilestart.py",
     "test_wallphotos.py"
@@ -2731,6 +2946,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -2744,6 +2960,7 @@
     "test_round6.py",
     "test_round7.py",
     "test_round9.py",
+    "test_samples.py",
     "test_tilestart.py",
     "test_wallphotos.py"
    ],
@@ -2819,6 +3036,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -2832,6 +3050,7 @@
     "test_round6.py",
     "test_round7.py",
     "test_round9.py",
+    "test_samples.py",
     "test_tilestart.py",
     "test_wallphotos.py"
    ],
@@ -2853,6 +3072,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -2866,6 +3086,7 @@
     "test_round6.py",
     "test_round7.py",
     "test_round9.py",
+    "test_samples.py",
     "test_tilestart.py",
     "test_wallphotos.py"
    ],
@@ -2909,6 +3130,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -2922,6 +3144,7 @@
     "test_round6.py",
     "test_round7.py",
     "test_round9.py",
+    "test_samples.py",
     "test_tilestart.py",
     "test_wallphotos.py"
    ],
@@ -2949,6 +3172,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -2962,6 +3186,7 @@
     "test_round6.py",
     "test_round7.py",
     "test_round9.py",
+    "test_samples.py",
     "test_tilestart.py",
     "test_wallphotos.py"
    ],
@@ -3090,6 +3315,7 @@
     "test_models.py",
     "test_phone.py",
     "test_phone_taps.py",
+    "test_polyhaven.py",
     "test_round11.py",
     "test_round3.py",
     "test_round6.py",
@@ -3130,6 +3356,7 @@
     "test_round5.py",
     "test_round8.py",
     "test_round9.py",
+    "test_samples.py",
     "test_tasks.py",
     "test_tiles3d.py",
     "test_view3d.py",
@@ -3201,7 +3428,7 @@
   "btn:Add furniture": {
    "tests": [],
    "where": [
-    "src/furnish.js:527"
+    "src/furnish.js:528"
    ]
   },
   "btn:Add photo": {
@@ -3249,7 +3476,7 @@
   "btn:Ask to protect storage": {
    "tests": [],
    "where": [
-    "src/panels.js:989"
+    "src/panels.js:991"
    ]
   },
   "btn:Back to the size of the model": {
@@ -3340,6 +3567,7 @@
     "test_round25.py",
     "test_round26.py",
     "test_round29.py",
+    "test_samples.py",
     "test_sun.py",
     "test_tilestart.py",
     "test_voids.py",
@@ -3368,7 +3596,7 @@
     "test_view3d.py"
    ],
    "where": [
-    "src/furnish.js:475"
+    "src/furnish.js:476"
    ]
   },
   "btn:Colour library": {
@@ -3376,7 +3604,7 @@
     "test_view3d.py"
    ],
    "where": [
-    "src/furnish.js:476"
+    "src/furnish.js:477"
    ]
   },
   "btn:Connect to a point": {
@@ -3400,8 +3628,8 @@
     "test_voids.py"
    ],
    "where": [
-    "src/furnish.js:484",
-    "src/furnish.js:514",
+    "src/furnish.js:485",
+    "src/furnish.js:515",
     "src/garden.js:641"
    ]
   },
@@ -3477,8 +3705,8 @@
     "test_cover_menus.py"
    ],
    "where": [
-    "src/furnish.js:482",
-    "src/furnish.js:513",
+    "src/furnish.js:483",
+    "src/furnish.js:514",
     "src/garden.js:640"
    ]
   },
@@ -3486,6 +3714,14 @@
    "tests": [],
    "where": [
     "src/tour.js:313"
+   ]
+  },
+  "btn:Edit": {
+   "tests": [
+    "test_samples.py"
+   ],
+   "where": [
+    "src/samples.js:147"
    ]
   },
   "btn:Export": {
@@ -3633,6 +3869,7 @@
   "btn:Next photo": {
    "tests": [],
    "where": [
+    "src/samples.js:253",
     "src/wallviews.js:665"
    ]
   },
@@ -3721,6 +3958,7 @@
   "btn:Previous photo": {
    "tests": [],
    "where": [
+    "src/samples.js:252",
     "src/wallviews.js:664"
    ]
   },
@@ -3773,7 +4011,7 @@
   "btn:Remove the library from this device?": {
    "tests": [],
    "where": [
-    "src/panels.js:1013"
+    "src/panels.js:1015"
    ]
   },
   "btn:Remove the plot?": {
@@ -3813,8 +4051,8 @@
     "test_furniture.py"
    ],
    "where": [
-    "src/furnish.js:483",
-    "src/furnish.js:511"
+    "src/furnish.js:484",
+    "src/furnish.js:512"
    ]
   },
   "btn:Save the {n} selected as a set": {
@@ -3843,7 +4081,7 @@
   "btn:Sets": {
    "tests": [],
    "where": [
-    "src/furnish.js:528"
+    "src/furnish.js:529"
    ]
   },
   "btn:Settings": {
@@ -3858,18 +4096,19 @@
   "btn:Shopping list": {
    "tests": [],
    "where": [
-    "src/furnish.js:529"
+    "src/furnish.js:530"
    ]
   },
   "btn:Show photo": {
    "tests": [
     "test_round12.py",
+    "test_samples.py",
     "test_wallphotos.py"
    ],
    "where": [
     "src/diary.js:84",
     "src/notes.js:119",
-    "src/wallviews.js:635"
+    "src/samples.js:137"
    ]
   },
   "btn:Split in two": {
@@ -3889,7 +4128,7 @@
     "test_orders.py"
    ],
    "where": [
-    "src/orders.js:240"
+    "src/orders.js:243"
    ]
   },
   "btn:Step": {
@@ -3959,26 +4198,26 @@
   "btn:Turn 90°": {
    "tests": [],
    "where": [
-    "src/furnish.js:512",
+    "src/furnish.js:513",
     "src/stairs.js:208"
    ]
   },
   "btn:Turn around": {
    "tests": [],
    "where": [
-    "src/models.js:763"
+    "src/models.js:767"
    ]
   },
   "btn:Turn left": {
    "tests": [],
    "where": [
-    "src/models.js:763"
+    "src/models.js:767"
    ]
   },
   "btn:Turn left 90°": {
    "tests": [],
    "where": [
-    "src/furnish.js:465"
+    "src/furnish.js:466"
    ]
   },
   "btn:Turn right": {
@@ -3986,13 +4225,13 @@
     "test_models.py"
    ],
    "where": [
-    "src/models.js:763"
+    "src/models.js:767"
    ]
   },
   "btn:Turn right 90°": {
    "tests": [],
    "where": [
-    "src/furnish.js:466"
+    "src/furnish.js:467"
    ]
   },
   "btn:Up the other way": {
@@ -4051,7 +4290,7 @@
   "btn:all / none": {
    "tests": [],
    "where": [
-    "src/merge.js:141"
+    "src/merge.js:143"
    ]
   },
   "btn:p. {n}": {
@@ -4088,8 +4327,8 @@
     "test_cover_menus.py"
    ],
    "where": [
-    "src/panels.js:518",
-    "src/panels.js:563"
+    "src/panels.js:520",
+    "src/panels.js:565"
    ]
   },
   "menu:Automatic backup into a folder…": {
@@ -4115,7 +4354,7 @@
     "test_round15.py"
    ],
    "where": [
-    "src/panels.js:540"
+    "src/panels.js:542"
    ]
   },
   "menu:Build": {
@@ -4133,7 +4372,7 @@
     "test_view3d.py"
    ],
    "where": [
-    "src/panels.js:546"
+    "src/panels.js:548"
    ]
   },
   "menu:Compare": {
@@ -4150,7 +4389,7 @@
     "test_sidebyside.py"
    ],
    "where": [
-    "src/panels.js:695"
+    "src/panels.js:697"
    ]
   },
   "menu:Continue backup": {
@@ -4162,7 +4401,7 @@
   "menu:Copy into a new version": {
    "tests": [],
    "where": [
-    "src/panels.js:694"
+    "src/panels.js:696"
    ]
   },
   "menu:Copy this layout": {
@@ -4188,8 +4427,8 @@
     "test_cover_menus.py"
    ],
    "where": [
-    "src/panels.js:514",
-    "src/panels.js:544"
+    "src/panels.js:516",
+    "src/panels.js:546"
    ]
   },
   "menu:Duplicate": {
@@ -4216,7 +4455,7 @@
     "test_cover_menus.py"
    ],
    "where": [
-    "src/panels.js:530"
+    "src/panels.js:532"
    ]
   },
   "menu:Front view": {
@@ -4240,7 +4479,7 @@
     "test_cover_menus.py"
    ],
    "where": [
-    "src/panels.js:560"
+    "src/panels.js:562"
    ]
   },
   "menu:Home view": {
@@ -4257,7 +4496,7 @@
     "test_merge.py"
    ],
    "where": [
-    "src/panels.js:535"
+    "src/panels.js:537"
    ]
   },
   "menu:Make a save point": {
@@ -4265,7 +4504,7 @@
     "test_cover_menus.py"
    ],
    "where": [
-    "src/panels.js:526"
+    "src/panels.js:528"
    ]
   },
   "menu:Merge a copy of this house…": {
@@ -4274,7 +4513,7 @@
     "test_safety1.py"
    ],
    "where": [
-    "src/panels.js:536"
+    "src/panels.js:538"
    ]
   },
   "menu:Move to trash": {
@@ -4283,7 +4522,7 @@
    ],
    "where": [
     "src/app.js:276",
-    "src/panels.js:699"
+    "src/panels.js:701"
    ]
   },
   "menu:New empty layout": {
@@ -4299,7 +4538,7 @@
     "test_cover_menus.py"
    ],
    "where": [
-    "src/panels.js:525"
+    "src/panels.js:527"
    ]
   },
   "menu:Open": {
@@ -4324,8 +4563,8 @@
     "test_cover_menus.py"
    ],
    "where": [
-    "src/panels.js:515",
-    "src/panels.js:545"
+    "src/panels.js:517",
+    "src/panels.js:547"
    ]
   },
   "menu:Quantities and materials…": {
@@ -4333,7 +4572,7 @@
     "test_quantities.py"
    ],
    "where": [
-    "src/panels.js:538"
+    "src/panels.js:540"
    ]
   },
   "menu:Rename": {
@@ -4342,7 +4581,7 @@
    ],
    "where": [
     "src/app.js:272",
-    "src/panels.js:693"
+    "src/panels.js:695"
    ]
   },
   "menu:Rename or delete…": {
@@ -4356,7 +4595,7 @@
     "test_cover_menus.py"
    ],
    "where": [
-    "src/panels.js:549"
+    "src/panels.js:551"
    ]
   },
   "menu:Rename this layout": {
@@ -4394,8 +4633,8 @@
    "tests": [],
    "where": [
     "src/notes.js:194",
-    "src/panels.js:513",
-    "src/panels.js:533"
+    "src/panels.js:515",
+    "src/panels.js:535"
    ]
   },
   "menu:Save points and autosaves…": {
@@ -4403,7 +4642,7 @@
     "test_cover_menus.py"
    ],
    "where": [
-    "src/panels.js:527"
+    "src/panels.js:529"
    ]
   },
   "menu:Save this view…": {
@@ -4419,13 +4658,13 @@
     "test_round15.py"
    ],
    "where": [
-    "src/panels.js:558"
+    "src/panels.js:560"
    ]
   },
   "menu:Send notes back…": {
    "tests": [],
    "where": [
-    "src/panels.js:512"
+    "src/panels.js:514"
    ]
   },
   "menu:Settings": {
@@ -4434,8 +4673,8 @@
     "test_quickwins.py"
    ],
    "where": [
-    "src/panels.js:516",
-    "src/panels.js:562"
+    "src/panels.js:518",
+    "src/panels.js:564"
    ]
   },
   "menu:Side by side": {
@@ -4453,7 +4692,7 @@
     "test_cover_menus.py"
    ],
    "where": [
-    "src/panels.js:548"
+    "src/panels.js:550"
    ]
   },
   "menu:Task board…": {
@@ -4461,7 +4700,7 @@
     "test_cover_menus.py"
    ],
    "where": [
-    "src/panels.js:542"
+    "src/panels.js:544"
    ]
   },
   "menu:This page belongs to a storey…": {
@@ -4493,7 +4732,7 @@
     "test_cover_menus.py"
    ],
    "where": [
-    "src/panels.js:550"
+    "src/panels.js:552"
    ]
   },
   "menu:Use High": {
@@ -4523,7 +4762,7 @@
     "test_cover_menus.py"
    ],
    "where": [
-    "src/panels.js:524"
+    "src/panels.js:526"
    ]
   }
  },
@@ -5351,8 +5590,8 @@
   "src/furnish.js": [
    288,
    310,
-   508,
-   537
+   509,
+   538
   ],
   "src/garden.js": [
    521,
@@ -5382,8 +5621,8 @@
    374
   ],
   "src/models.js": [
-   553,
-   589
+   555,
+   591
   ],
   "src/modes.js": [
    34,
@@ -5400,9 +5639,9 @@
    309
   ],
   "src/orders.js": [
-   179,
-   241,
-   277
+   182,
+   244,
+   280
   ],
   "src/panels.js": [
    80,
@@ -5414,43 +5653,43 @@
    150,
    155,
    189,
-   207,
-   215,
-   227,
-   261,
-   270,
-   280,
-   316,
-   339,
-   347,
-   348,
+   209,
+   217,
+   229,
+   263,
+   272,
+   282,
+   318,
+   341,
    349,
    350,
    351,
-   571,
-   572,
-   576,
-   584,
-   595,
-   608,
-   690,
-   691,
-   715,
-   716,
-   783,
-   796,
-   797,
-   850,
-   851,
-   854,
-   912,
-   916,
-   964,
-   968,
-   1044,
-   1064,
-   1078,
-   1090
+   352,
+   353,
+   573,
+   574,
+   578,
+   586,
+   597,
+   610,
+   692,
+   693,
+   717,
+   718,
+   785,
+   798,
+   799,
+   852,
+   853,
+   856,
+   914,
+   918,
+   966,
+   970,
+   1046,
+   1066,
+   1080,
+   1092
   ],
   "src/pdfplans.js": [
    239
@@ -5462,6 +5701,10 @@
   "src/render.js": [
    506,
    576
+  ],
+  "src/samples.js": [
+   208,
+   477
   ],
   "src/search.js": [
    98

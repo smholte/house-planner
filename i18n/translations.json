@@ -12690,5 +12690,213 @@
  "Powered by Poly Haven": [
   "Mogelijk gemaakt door Poly Haven",
   "Drevet av Poly Haven"
+ ],
+ "Built with three.js (MIT) and pdf.js (Apache 2.0). 3D furniture models: Furniture Kit by Kenney (www.kenney.nl), CC0. Font: Barlow (OFL).": [
+  "Gemaakt met three.js (MIT) en pdf.js (Apache 2.0). 3D-meubelmodellen: Furniture Kit van Kenney (www.kenney.nl), CC0. Lettertype: Barlow (OFL).",
+  "Laget med three.js (MIT) og pdf.js (Apache 2.0). 3D-møbelmodeller: Furniture Kit fra Kenney (www.kenney.nl), CC0. Skrift: Barlow (OFL)."
+ ],
+ "3D picture of {r}": [
+  "3D-beeld van {r}",
+  "3D-bilde av {r}"
+ ],
+ "3D picture of {v}, {d}": [
+  "3D-beeld van {v}, {d}",
+  "3D-bilde av {v}, {d}"
+ ],
+ "3D pictures of the sample boards": [
+  "3D-beelden van de stalenborden",
+  "3D-bilder av prøvetavlene"
+ ],
+ "A small picture of the room in 3D with the finishes chosen in the app, beside the samples.": [
+  "Een klein 3D-beeld van de ruimte met de afwerking die je in de app koos, naast de stalen.",
+  "Et lite 3D-bilde av rommet med overflatene valgt i appen, ved siden av prøvene."
+ ],
+ "Add sample": [
+  "Staal toevoegen",
+  "Legg til prøve"
+ ],
+ "Chosen": [
+  "Gekozen",
+  "Valgt"
+ ],
+ "Chosen in the app": [
+  "Gekozen in de app",
+  "Valgt i appen"
+ ],
+ "Code": [
+  "Code",
+  "Kode"
+ ],
+ "Delete sample": [
+  "Staal verwijderen",
+  "Slett prøve"
+ ],
+ "Delete the sample “{n}” and its photo?": [
+  "Het staal “{n}” en de foto ervan verwijderen?",
+  "Slette prøven «{n}» og bildet av den?"
+ ],
+ "Edit": [
+  "Wijzigen",
+  "Endre"
+ ],
+ "Full screen (in the shop)": [
+  "Schermvullend (in de winkel)",
+  "Fullskjerm (i butikken)"
+ ],
+ "In the app:": [
+  "In de app:",
+  "I appen:"
+ ],
+ "In the shop: take a photo of the sample, write its name and code (RAL, NCS, article number) and the shop. Mark it chosen, maybe or no.": [
+  "In de winkel: maak een foto van het staal, schrijf de naam en code (RAL, NCS, artikelnummer) en de winkel erbij. Zet het op gekozen, misschien of nee.",
+  "I butikken: ta et bilde av prøven, skriv navn og kode (RAL, NCS, varenummer) og butikken. Merk den valgt, kanskje eller nei."
+ ],
+ "Make 3D picture": [
+  "3D-beeld maken",
+  "Lag 3D-bilde"
+ ],
+ "Make it again": [
+  "Opnieuw maken",
+  "Lag på nytt"
+ ],
+ "Making the 3D picture…": [
+  "3D-beeld maken…",
+  "Lager 3D-bildet…"
+ ],
+ "Making the picture…": [
+  "Afbeelding maken…",
+  "Lager bildet…"
+ ],
+ "Maybe": [
+  "Misschien",
+  "Kanskje"
+ ],
+ "New sample": [
+  "Nieuw staal",
+  "Ny prøve"
+ ],
+ "No 3D picture yet.": [
+  "Nog geen 3D-beeld.",
+  "Ikke noe 3D-bilde ennå."
+ ],
+ "No photo yet": [
+  "Nog geen foto",
+  "Ikke noe bilde ennå"
+ ],
+ "No sample for this yet.": [
+  "Hier nog geen staal van.",
+  "Ingen prøve av dette ennå."
+ ],
+ "No samples yet.": [
+  "Nog geen stalen.",
+  "Ingen prøver ennå."
+ ],
+ "No samples yet. Open a room and its Sample board to add the first one.": [
+  "Nog geen stalen. Open een ruimte en het Stalenbord om het eerste toe te voegen.",
+  "Ingen prøver ennå. Åpne et rom og prøvetavla for å legge til den første."
+ ],
+ "No samples yet. Photograph a tile, a paint card or a front in the shop and keep it here, next to what you chose in the app.": [
+  "Nog geen stalen. Fotografeer in de winkel een tegel, een kleurstaal of een keukenfront en bewaar het hier, naast wat je in de app koos.",
+  "Ingen prøver ennå. Ta bilde av en flis, et fargekort eller en kjøkkenfront i butikken og ta vare på det her, ved siden av det du valgte i appen."
+ ],
+ "PDF": [
+  "PDF",
+  "PDF"
+ ],
+ "PDF of all boards": [
+  "PDF van alle borden",
+  "PDF av alle tavlene"
+ ],
+ "Picture to share": [
+  "Afbeelding om te delen",
+  "Bilde å dele"
+ ],
+ "Price (€)": [
+  "Prijs (€)",
+  "Pris (€)"
+ ],
+ "RAL 9010, NCS S 0502-Y, article number": [
+  "RAL 9010, NCS S 0502-Y, artikelnummer",
+  "RAL 9010, NCS S 0502-Y, varenummer"
+ ],
+ "Sample": [
+  "Staal",
+  "Prøve"
+ ],
+ "Sample added to {r}.": [
+  "Staal toegevoegd aan {r}.",
+  "Prøve lagt til {r}."
+ ],
+ "Sample board": [
+  "Stalenbord",
+  "Prøvetavle"
+ ],
+ "Sample board · {r}": [
+  "Stalenbord · {r}",
+  "Prøvetavle · {r}"
+ ],
+ "Sample boards": [
+  "Stalenborden",
+  "Prøvetavler"
+ ],
+ "Sample of": [
+  "Staal van",
+  "Prøve av"
+ ],
+ "Sample saved.": [
+  "Staal bewaard.",
+  "Prøven er lagret."
+ ],
+ "Samples: {n} · chosen: {c}": [
+  "Stalen: {n} · gekozen: {c}",
+  "Prøver: {n} · valgt: {c}"
+ ],
+ "Status": [
+  "Status",
+  "Status"
+ ],
+ "The 3D picture could not be made.": [
+  "Het 3D-beeld kon niet worden gemaakt.",
+  "3D-bildet kunne ikke lages."
+ ],
+ "Website": [
+  "Website",
+  "Nettside"
+ ],
+ "e.g. Mosa Terra Beige 30 × 60": [
+  "bijv. Mosa Terra Beige 30 × 60",
+  "f.eks. Mosa Terra Beige 30 × 60"
+ ],
+ "e.g. matt, 2 boxes left, ask about the price per m²": [
+  "bijv. mat, nog 2 dozen, vragen naar de prijs per m²",
+  "f.eks. matt, 2 esker igjen, spør om prisen per m²"
+ ],
+ "e.g. the tile shop in town": [
+  "bijv. de tegelzaak in het dorp",
+  "f.eks. flisbutikken i byen"
+ ],
+ "full height": [
+  "tot het plafond",
+  "helt til taket"
+ ],
+ "no samples": [
+  "geen stalen",
+  "ingen prøver"
+ ],
+ "one wall": [
+  "één wand",
+  "én vegg"
+ ],
+ "optional": [
+  "optioneel",
+  "valgfritt"
+ ],
+ "samples": [
+  "stalen",
+  "prover"
+ ],
+ "to {h}": [
+  "tot {h}",
+  "til {h}"
  ]
 }

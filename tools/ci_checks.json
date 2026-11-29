@@ -79,6 +79,7 @@
   "test_round8.py": 13,
   "test_round9.py": 23,
   "test_safety1.py": 26,
+  "test_samples.py": 56,
   "test_sidebyside.py": 34,
   "test_site3d.py": 18,
   "test_sun.py": 18,
