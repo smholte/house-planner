@@ -12,6 +12,8 @@ const PLAN_SCALES = [20, 50, 100, 200, 500];
 function pdfText(str) {
   const map = { '€': 0x80, '‚': 0x82, '„': 0x84, '…': 0x85, '‘': 0x91, '’': 0x92, '“': 0x93, '”': 0x94, '•': 0x95, '–': 0x96, '—': 0x97, '™': 0x99 };
   let out = '';
+  // (arrows and signs Helvetica lacks, written out)
+  str = String(str).replace(/→/g, '->').replace(/←/g, '<-').replace(/≤/g, '<=').replace(/≥/g, '>=').replace(/−/g, '-').replace(/Σ/g, 'tot.');
   for (const ch of String(str)) {
     const c = ch.codePointAt(0);
     const b = map[ch] ?? (c < 256 ? c : 63);
@@ -29,7 +31,7 @@ class PdfWriter {
   constructor() { this.pages = []; }
   /** a page w × h mm; returns a drawing context in mm with the origin at the top left */
   page(wmm, hmm) {
-    const pg = { w: wmm, h: hmm, ops: [], images: [] };
+    const pg = { w: wmm, h: hmm, ops: [], images: [], ctx: null };
     this.pages.push(pg);
     const X = x => (x * PT).toFixed(2), Y = y => ((hmm - y) * PT).toFixed(2);
     const ctx = {
@@ -53,6 +55,7 @@ class PdfWriter {
         if (opt.stroke) pg.ops.push(`${opt.stroke.join(' ')} RG ${((opt.w || 0.25) * PT).toFixed(2)} w ${d} S`);
       },
     };
+    pg.ctx = ctx;   // (to write on a page later: page numbers)
     return ctx;
   }
   /** the file */
@@ -102,17 +105,20 @@ async function canvasJpeg(cv, q = 0.9) {
 }
 
 Object.assign(app, {
-  /** a storey's floor plan drawn at `scale` into a picture of wmm × hmm (px per mm: ppmm), plain black and white */
+  /** a storey's floor plan drawn at `scale` into a picture of wmm × hmm (px per mm: ppmm), plain black and white;
+   *  opt.version (default: the one shown), opt.plan (that version's plan changed, e.g. only some points), opt.diff +
+   *  opt.basePlan (the changes against another version, as the Changes view draws them) */
   async planPicture(st, wmm, hmm, scale, opt = {}) {
     const ppmm = opt.ppmm || 4, k = opt.k || 2;
     const W = Math.round(wmm * ppmm), H = Math.round(hmm * ppmm);
     const host = h('div', { class: 'plan-print-host', 'aria-hidden': 'true', style: { position: 'fixed', left: '-14000px', top: '0', width: W + 'px', height: H + 'px' } });
     document.body.appendChild(host);
     const v = new PlanView(host, this, { print: true });
-    const p = this.project, ver = this.shownVersion();
+    const p = this.project, ver = opt.version || this.shownVersion(), plan = opt.plan || ver.plan;
     const ex = this.entryExtras(st, 'main');
     const low = lowestStorey(p);
-    const en = { storey: st, plan: ver.plan, offset: [0, 0], edit: false, bbox: this.storeyBBox([ver.plan], st, false), versionId: ver.id, fixtures: this.shell && this.shell.fixtures2d[st.id], furniture: opt.furniture ? ex.furniture : [], faintFurn: false, upperId: ex.upperId };
+    const en = { storey: st, plan, offset: [0, 0], edit: false, bbox: this.storeyBBox([plan], st, false), versionId: ver.id, fixtures: this.shell && this.shell.fixtures2d[st.id], furniture: opt.furniture ? ex.furniture : [], faintFurn: false, upperId: ex.upperId };
+    if (opt.diff && opt.basePlan) Object.assign(en, { diff: opt.diff, basePlan: opt.basePlan });
     if (opt.garden && p.site && low && low.id === st.id) Object.assign(en, { site: p.site });
     const theme = document.documentElement.dataset.theme;
     let img;

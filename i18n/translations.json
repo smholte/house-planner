@@ -12494,5 +12494,393 @@
  "Use where I am now": [
   "Gebruik waar ik nu ben",
   "Bruk der jeg er nå"
+ ],
+ "Adhesive": [
+  "Lijm",
+  "Lim"
+ ],
+ "Adhesive and grout are estimates: adhesive {a} kg/m² on walls, {b} kg/m² on floors ({c} for tiles of 60 cm and more); grout by the joint, {d} mm deep on walls and {e} mm on floors. The bag's own figures count.": [
+  "Tegellijm en voegmiddel zijn schattingen: lijm {a} kg/m² op wanden, {b} kg/m² op vloeren ({c} voor tegels van 60 cm en groter); voegmiddel naar de voeg, {d} mm diep op wanden en {e} mm op vloeren. De gegevens op de zak gelden.",
+  "Flislim og fugemasse er anslag: lim {a} kg/m² på vegger, {b} kg/m² på gulv ({c} for fliser på 60 cm og mer); fugemasse etter fugen, {d} mm dyp på vegger og {e} mm på gulv. Tallene på sekken gjelder."
+ ],
+ "All trades": [
+  "Alle vakmensen",
+  "Alle fag"
+ ],
+ "Before a wall goes: is it load-bearing? Ask the builder or the constructor – the app does not know.": [
+  "Voordat een wand eruit gaat: is hij dragend? Vraag het de aannemer of de constructeur – de app weet het niet.",
+  "Før en vegg rives: er den bærende? Spør entreprenøren eller konstruktøren – appen vet det ikke."
+ ],
+ "Between": [
+  "Tussen",
+  "Mellom"
+ ],
+ "Changes against the Original": [
+  "Wijzigingen ten opzichte van het origineel",
+  "Endringer mot originalen"
+ ],
+ "Connection points and units": [
+  "Aansluitpunten en toestellen",
+  "Tilkoblingspunkter og enheter"
+ ],
+ "Connection points in the kitchen": [
+  "Aansluitpunten in de keuken",
+  "Tilkoblingspunkter på kjøkkenet"
+ ],
+ "Connection points, own groups and units": [
+  "Aansluitpunten, eigen groepen en toestellen",
+  "Tilkoblingspunkter, egne kurser og enheter"
+ ],
+ "Doors and openings to fill in (dichtzetten)": [
+  "Deuren en sparingen dichtzetten",
+  "Dører og åpninger som tettes (mures igjen)"
+ ],
+ "Each trade gets only his part: plans, wall views, sizes, quantities and the notes marked for him.": [
+  "Elke vakman krijgt alleen zijn deel: plattegronden, wandaanzichten, maten, hoeveelheden en de notities voor hem.",
+  "Hvert fag får bare sin del: plantegninger, veggoppriss, mål, mengder og notatene merket for det."
+ ],
+ "Electrician": [
+  "Elektricien",
+  "Elektriker"
+ ],
+ "Floor heating zones and the check": [
+  "Vloerverwarmingsgroepen en de controle",
+  "Gulvvarmesoner og kontrollen"
+ ],
+ "For a trade": [
+  "Voor een vakman",
+  "For et fag"
+ ],
+ "For whom": [
+  "Voor wie",
+  "For hvem"
+ ],
+ "Grout": [
+  "Voeg",
+  "Fuge"
+ ],
+ "Grout (estimate)": [
+  "Voegmiddel (schatting)",
+  "Fugemasse (anslag)"
+ ],
+ "Heights in the lists: from the finished floor to the middle of the box (a unit: its underside).": [
+  "Hoogtes in de lijsten: vanaf de afgewerkte vloer tot het midden van de inbouwdoos (een toestel: de onderkant).",
+  "Høyder i listene: fra ferdig gulv til midten av boksen (en enhet: undersiden)."
+ ],
+ "Hidden pipes and cables (building diary)": [
+  "Weggewerkte leidingen (bouwdagboek)",
+  "Skjulte rør og kabler (byggedagbok)"
+ ],
+ "ISSO 49: at most 0.15 m²K/W, advised 0.10 or less.": [
+  "ISSO 49: hoogstens 0,15 m²K/W, aanbevolen 0,10 of minder.",
+  "ISSO 49: høyst 0,15 m²K/W, anbefalt 0,10 eller mindre."
+ ],
+ "In the wall between": [
+  "In de wand tussen",
+  "I veggen mellom"
+ ],
+ "Inside wall": [
+  "Binnenwand",
+  "Innervegg"
+ ],
+ "It then goes on that trade's sheet (⋯ → Sheets for a trade).": [
+  "Dan komt hij op het blad van die vakman (⋯ → Bladen per vakman).",
+  "Det kommer da på arket for det faget (⋯ → Ark per fag)."
+ ],
+ "Kitchen fitter": [
+  "Keukenmonteur",
+  "Kjøkkenmontør"
+ ],
+ "Label": [
+  "Label",
+  "Merke"
+ ],
+ "Legend and totals": [
+  "Legenda en totalen",
+  "Tegnforklaring og summer"
+ ],
+ "Make the sheets": [
+  "Maak de bladen",
+  "Lag arkene"
+ ],
+ "Materials for these rooms": [
+  "Materialen voor deze ruimtes",
+  "Materialer for disse rommene"
+ ],
+ "New doors, windows and openings": [
+  "Nieuwe deuren, ramen en sparingen",
+  "Nye dører, vinduer og åpninger"
+ ],
+ "New room": [
+  "Nieuwe ruimte",
+  "Nytt rom"
+ ],
+ "New walls": [
+  "Nieuwe wanden",
+  "Nye vegger"
+ ],
+ "No notes marked for this trade. (In a note: For a trade.)": [
+  "Geen notities voor deze vakman. (In een notitie: Voor een vakman.)",
+  "Ingen notater merket for dette faget. (I et notat: For et fag.)"
+ ],
+ "No paint or floors in these rooms.": [
+  "Geen verf of vloeren in deze ruimtes.",
+  "Ingen maling eller gulv i disse rommene."
+ ],
+ "No prices on these sheets. Mark a note or a task-board step for a trade and it goes on his sheet.": [
+  "Geen prijzen op deze bladen. Zet een notitie of een stap van het takenbord op een vakman, dan komt hij op zijn blad.",
+  "Ingen priser på disse arkene. Merk et notat eller et trinn på oppgavetavla for et fag, så kommer det på arket."
+ ],
+ "No rooms with work for this trade in this version.": [
+  "Geen ruimtes met werk voor deze vakman in deze versie.",
+  "Ingen rom med arbeid for dette faget i denne versjonen."
+ ],
+ "No task-board steps marked for this trade. (Task board → Phases and steps.)": [
+  "Geen stappen van het takenbord voor deze vakman. (Takenbord → Fases en stappen.)",
+  "Ingen trinn på oppgavetavla merket for dette faget. (Oppgavetavle → Faser og trinn.)"
+ ],
+ "No tiles in these rooms.": [
+  "Geen tegels in deze ruimtes.",
+  "Ingen fliser i disse rommene."
+ ],
+ "No trade": [
+  "Geen vakman",
+  "Intet fag"
+ ],
+ "None in these rooms.": [
+  "Geen in deze ruimtes.",
+  "Ingen i disse rommene."
+ ],
+ "None.": [
+  "Geen.",
+  "Ingen."
+ ],
+ "Notes for you": [
+  "Notities voor u",
+  "Notater til deg"
+ ],
+ "One PDF per trade": [
+  "Eén pdf per vakman",
+  "Én PDF per fag"
+ ],
+ "One PDF with a part per trade": [
+  "Eén pdf met een deel per vakman",
+  "Én PDF med en del per fag"
+ ],
+ "Outside wall": [
+  "Buitenwand",
+  "Yttervegg"
+ ],
+ "Paint for {n} coats; the rates are in Quantities and materials.": [
+  "Verf voor {n} lagen; de verbruiken staan bij Hoeveelheden en materialen.",
+  "Maling for {n} strøk; forbruket står under Mengder og materialer."
+ ],
+ "Painter / floor layer": [
+  "Schilder / vloerlegger",
+  "Maler / gulvlegger"
+ ],
+ "Partition wall": [
+  "Scheidingswand",
+  "Skillevegg"
+ ],
+ "Pick at least one room.": [
+  "Kies minstens één ruimte.",
+  "Velg minst ett rom."
+ ],
+ "Pick at least one trade.": [
+  "Kies minstens één vakman.",
+  "Velg minst ett fag."
+ ],
+ "Pick rooms": [
+  "Ruimtes kiezen",
+  "Velg rom"
+ ],
+ "Pieces in the grid": [
+  "Stukken in het raster",
+  "Biter i rutenettet"
+ ],
+ "Planned – check on site": [
+  "Gepland – controleer op de bouw",
+  "Planlagt – kontroller på stedet"
+ ],
+ "Plumber / heating": [
+  "Installateur (water en verwarming)",
+  "Rørlegger / varme"
+ ],
+ "Ready: {f} files, {n} pages, {s}.": [
+  "Klaar: {f} bestanden, {n} pagina's, {s}.",
+  "Ferdig: {f} filer, {n} sider, {s}."
+ ],
+ "Red: new walls, doors and windows. Yellow, dashed: walls that go (slopen).": [
+  "Rood: nieuwe wanden, deuren en ramen. Geel, gestreept: sloop.",
+  "Rødt: nye vegger, dører og vinduer. Gult, stiplet: vegger som rives."
+ ],
+ "Room goes": [
+  "Ruimte vervalt",
+  "Rommet går ut"
+ ],
+ "Rooms affected": [
+  "Betrokken ruimtes",
+  "Berørte rom"
+ ],
+ "Share": [
+  "Delen",
+  "Del"
+ ],
+ "Sheets for a trade": [
+  "Bladen per vakman",
+  "Ark per fag"
+ ],
+ "Sheets for a trade…": [
+  "Bladen per vakman…",
+  "Ark per fag…"
+ ],
+ "Size (w × h)": [
+  "Maat (b × h)",
+  "Mål (b × h)"
+ ],
+ "Still to do": [
+  "Nog te doen",
+  "Gjenstår"
+ ],
+ "Switches and sockets in this version: {c}": [
+  "Schakelaars en stopcontacten in deze versie: {c}",
+  "Brytere og stikkontakter i denne versjonen: {c}"
+ ],
+ "There is no kitchen in these rooms in the furniture layout {l}.": [
+  "Er staat geen keuken in deze ruimtes in de inrichting {l}.",
+  "Det er ikke noe kjøkken i disse rommene i møbleringen {l}."
+ ],
+ "These sheets show the plan as drawn in House Planner, not the house as built. Measure on site before you order, cut or drill. Load-bearing walls, permits and the builder's details: ask the builder – the app warns, it never decides.": [
+  "Deze bladen tonen het plan zoals getekend in House Planner, niet het huis zoals gebouwd. Meet op de bouw voordat u bestelt, zaagt of boort. Dragende wanden, vergunningen en de details van de aannemer: vraag het de aannemer – de app waarschuwt, hij beslist nooit.",
+  "Disse arkene viser planen slik den er tegnet i House Planner, ikke huset slik det er bygget. Mål på stedet før du bestiller, kapper eller borer. Bærende vegger, tillatelser og entreprenørens detaljer: spør entreprenøren – appen advarer, den bestemmer aldri."
+ ],
+ "This is the Original: there are no changes to make.": [
+  "Dit is het origineel: er hoeft niets te veranderen.",
+  "Dette er originalen: det er ingen endringer å gjøre."
+ ],
+ "This version has no changes against the Original.": [
+  "Deze versie heeft geen wijzigingen ten opzichte van het origineel.",
+  "Denne versjonen har ingen endringer mot originalen."
+ ],
+ "Tile adhesive (estimate)": [
+  "Tegellijm (schatting)",
+  "Flislim (anslag)"
+ ],
+ "Tiler": [
+  "Tegelzetter",
+  "Flislegger"
+ ],
+ "Tiles (the tiler)": [
+  "Tegels (de tegelzetter)",
+  "Fliser (flisleggeren)"
+ ],
+ "Tiles per room": [
+  "Tegels per ruimte",
+  "Fliser per rom"
+ ],
+ "Wall builder / carpenter": [
+  "Timmerman / wandenbouwer",
+  "Tømrer (vegger)"
+ ],
+ "Wall views": [
+  "Wandaanzichten",
+  "Veggoppriss"
+ ],
+ "Walls that go (slopen)": [
+  "Wanden die eruit gaan (sloop)",
+  "Vegger som rives"
+ ],
+ "Water, drains and heating": [
+  "Water, afvoer en verwarming",
+  "Vann, avløp og varme"
+ ],
+ "What changes": [
+  "Wat verandert",
+  "Hva endres"
+ ],
+ "Where the trade has work": [
+  "Waar de vakman werk heeft",
+  "Der faget har arbeid"
+ ],
+ "Your steps on the task board": [
+  "Uw stappen op het takenbord",
+  "Dine trinn på oppgavetavla"
+ ],
+ "electrician": [
+  "elektricien",
+  "elektriker"
+ ],
+ "full height": [
+  "tot het plafond",
+  "full høyde"
+ ],
+ "kitchen fitter": [
+  "keukenmonteur",
+  "kjokkenmontor"
+ ],
+ "no work found in this version": [
+  "geen werk in deze versie",
+  "ikke noe arbeid i denne versjonen"
+ ],
+ "outside": [
+  "buiten",
+  "ute"
+ ],
+ "painter": [
+  "schilder",
+  "maler"
+ ],
+ "plumber": [
+  "installateur",
+  "rorlegger"
+ ],
+ "sill {h} mm": [
+  "borstwering {h} mm",
+  "brystning {h} mm"
+ ],
+ "tiler": [
+  "tegelzetter",
+  "flislegger"
+ ],
+ "to {h}": [
+  "tot {h}",
+  "til {h}"
+ ],
+ "too insulating for floor heating": [
+  "te isolerend voor vloerverwarming",
+  "for isolerende for gulvvarme"
+ ],
+ "trades": [
+  "vakmensen",
+  "fag"
+ ],
+ "wall builder": [
+  "timmerman",
+  "tomrer"
+ ],
+ "{a} of {b}: {l} …": [
+  "{a} van {b}: {l} …",
+  "{a} av {b}: {l} …"
+ ],
+ "{n} rooms": [
+  "{n} ruimtes",
+  "{n} rom"
+ ],
+ "{w} whole, {c} cut": [
+  "{w} heel, {c} gezaagd",
+  "{w} hele, {c} kappet"
+ ],
+ "the screed as it is": [
+  "de dekvloer zoals hij is",
+  "avrettingen som den er"
+ ],
+ "Not in a room – check where it goes": [
+  "Niet in een ruimte – controleer waar hij komt",
+  "Ikke i et rom – sjekk hvor det skal"
+ ],
+ "A PDF for the tiler, the electrician, the kitchen fitter … with only his part.": [
+  "Een pdf voor de tegelzetter, de elektricien, de keukenmonteur … met alleen zijn deel.",
+  "En PDF til flisleggeren, elektrikeren, kjøkkenmontøren … med bare sin del."
  ]
 }

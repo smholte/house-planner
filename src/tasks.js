@@ -168,7 +168,10 @@ Object.assign(app, {
         x.steps.forEach((s, j) => {
           const si = h('input', { class: 'input sm', value: s.name, 'aria-label': t('Step') });
           si.addEventListener('input', () => { s.name = si.value; });
-          box.appendChild(h('div', { class: 'tp-row step' }, h('span'), si, h('button', { class: 'btn ghost icon sm', 'aria-label': t('Remove step'), onclick: () => { x.steps.splice(j, 1); paint(); } }, icon('close'))));
+          // the trade that does it (task 0062: the step then goes on his sheet; an optional s.trade)
+          const tr = h('select', { class: 'select sm tp-trade', 'aria-label': t('For a trade') }, h('option', { value: '' }, t('No trade')), ...TRADES.map(T => h('option', { value: T.k, selected: s.trade === T.k }, t(T.name))));
+          tr.addEventListener('change', () => { if (tr.value) s.trade = tr.value; else delete s.trade; });
+          box.appendChild(h('div', { class: 'tp-row step' }, h('span'), h('div', { class: 'tp-step-fields' }, si, tr), h('button', { class: 'btn ghost icon sm', 'aria-label': t('Remove step'), onclick: () => { x.steps.splice(j, 1); paint(); } }, icon('close'))));
         });
         box.appendChild(h('div', { class: 'tp-row step' }, h('span'), h('button', { class: 'btn sm ghost tp-add-step', onclick: () => { x.steps.push({ id: uid('st_'), name: t('New step'), who: '' }); paint(); } }, icon('plus'), t('Step'))));
         body.appendChild(box);
