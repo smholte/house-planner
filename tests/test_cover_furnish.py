@@ -100,7 +100,7 @@ def details(p, phone, theme):
     n1 = pg.evaluate("() => window.__hp.app.project.furniture.sets.length")
     check(f'{tag}: Save the selected as a set makes a set', n1 == n0 + 1, (n0, n1))
     SETS = "() => window.__hp.app.project.furniture.sets.map(s => s.name)"
-    pg.evaluate("() => window.__hp.app.setsSheet()"); pg.wait_for_selector('#sheet-root .scrim:last-child .set-row')
+    pg.evaluate("() => { window.__hp.app.setsSheet(); }"); pg.wait_for_selector('#sheet-root .scrim:last-child .set-row')
     press(pg, phone, '#sheet-root .scrim:last-child button[aria-label="Rename set"]:last-of-type')
     dialog_input(pg, phone, 'Renamed set')
     check(f'{tag}: Rename set renames it', 'Renamed set' in pg.evaluate(SETS), pg.evaluate(SETS))
