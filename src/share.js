@@ -92,6 +92,11 @@ Object.assign(app, {
     if (!o.drawings) c.underlays = {};
     // what things cost stays at home, and so do the documents (quotes, drawings with your name)
     delete c.budget;
+    // the sample boards go along, without what the samples cost (task 0065)
+    // (only the rooms in the copy, and no name of a version left out)
+    const roomsIn = new Set(c.versions.flatMap(v => v.plan.rooms.map(r => r.id)));
+    if (c.samples) { c.samples = c.samples.filter(x => roomsIn.has(x.room)); for (const x of c.samples) delete x.price; }
+    if (c.samplePics) { c.samplePics = c.samplePics.filter(x => roomsIn.has(x.room)); for (const x of c.samplePics) if (!vids.has(x.versionId)) delete x.versionName; }
     delete c.docs;
     // baked light is far too big for a page to look at (task 0032), and the scenes sent to Fresing Render stay at home
     for (const v of c.versions) delete v.bake;
