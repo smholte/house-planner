@@ -1,0 +1,54 @@
+name: Fetch ambientCG pictures
+
+# By hand (task 0066): Actions → "Fetch ambientCG pictures" → Run workflow, on the branch that should get the pictures.
+# Until this file is on main the Run button is not offered for it: a push to a branch whose newest commit message holds
+# [fetch ambientcg] starts it too (never with the normal Tests – a "[fetch ambientcg]" push is also a normal push, its
+# Tests run is cancelled by the next push).
+# The chat machines cannot reach ambientcg.com, GitHub's runners can: this fetches the 2K pictures of every set the library
+# has and of the new materials (CC0), makes the 1K / 2K pictures (tools/ambientcg.py), the KTX2 copies, and commits the result.
+# The app never calls ambientCG.
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[fetch ambientcg]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Tools
+        run: |
+          npm ci --prefix tools
+          bash tools/web_setup.sh
+      - name: Fetch from ambientCG
+        run: python3 tools/ambientcg.py fetch /tmp/acg
+      - name: Make the 1K / 2K pictures and the new sets
+        run: python3 tools/ambientcg.py import /tmp/acg
+      - name: KTX2 copies and checks
+        run: |
+          python3 tools/build-library.py --gpu
+          python3 tools/build-library.py --check
+          python3 tools/ambientcg.py --check
+      - name: Commit to this branch
+        run: |
+          git config user.name "ambientcg-fetch"
+          git config user.email "actions@users.noreply.github.com"
+          git add build/library build/ambientcg.json
+          git commit -m "Task 0066: ambientCG 1K / 2K pictures and new sets fetched and packed (workflow run ${{ github.run_id }})" || echo "nothing new"
+          git push origin HEAD:${{ github.ref_name }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ambientcg-fetch
+          path: /tmp/acg/chosen.json

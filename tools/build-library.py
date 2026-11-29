@@ -117,8 +117,9 @@ def import_textures(tex, lib=LIB):
 
 
 def make_gpu(lib=LIB):
-    """KTX2 copies of the pictures used as they are (node tools/lib-ktx2.mjs), each made from the largest picture of
-    its map; one already made from the same picture is kept"""
+    """KTX2 copies of the pictures used as they are (node tools/lib-ktx2.mjs), each made from the SMALLEST (base) picture of
+    its map – phones ask for KTX2 at 512 px (task 0066: the larger 1K / 2K pictures stay plain JPEG, for the PC); one already made
+    from the same picture is kept"""
     man = load(lib)
     jobs, todo = [], []
     tmp = os.path.join(ROOT, 'dist', 'ktx2-tmp')
@@ -130,7 +131,7 @@ def make_gpu(lib=LIB):
         for k in GPU_KINDS:
             if k not in it['maps']:
                 continue
-            src = max(it['maps'][k], key=lambda v: v['px'])
+            src = min(it['maps'][k], key=lambda v: v['px'])
             have = it['gpu'].get(k)
             if have and have[0].get('from') == src['f'] and os.path.exists(os.path.join(lib, have[0]['f'])):
                 continue
