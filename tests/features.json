@@ -73,6 +73,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -124,6 +125,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -239,6 +241,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -288,6 +291,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -324,6 +328,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -445,6 +450,7 @@
     "test_homebar.py",
     "test_library.py",
     "test_pictures.py",
+    "test_polyhaven.py",
     "test_round21.py",
     "test_web.py"
    ],
@@ -746,6 +752,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -778,7 +785,7 @@
   "#cat-lib-load": {
    "tests": [],
    "where": [
-    "src/models.js:583"
+    "src/models.js:585"
    ]
   },
   "#diary-add": {
@@ -909,6 +916,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -950,6 +958,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -986,6 +995,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -1027,6 +1037,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -1062,6 +1073,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -1097,6 +1109,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -1132,6 +1145,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -1181,6 +1195,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -1225,7 +1240,7 @@
   "#f-furn-col": {
    "tests": [],
    "where": [
-    "src/furnish.js:470"
+    "src/furnish.js:471"
    ]
   },
   "#f-furn-name": {
@@ -1237,7 +1252,7 @@
   "#f-furn-rot": {
    "tests": [],
    "where": [
-    "src/furnish.js:461"
+    "src/furnish.js:462"
    ]
   },
   "#f-garea-name": {
@@ -1296,6 +1311,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -1367,6 +1383,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -1421,6 +1438,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -1482,6 +1500,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -1550,7 +1569,7 @@
   "#f-shop-link": {
    "tests": [],
    "where": [
-    "src/furnish.js:495"
+    "src/furnish.js:496"
    ]
   },
   "#f-shop-price": {
@@ -1558,7 +1577,7 @@
     "test_furniture.py"
    ],
    "where": [
-    "src/furnish.js:491"
+    "src/furnish.js:492"
    ]
   },
   "#f-shop-status": {
@@ -1575,6 +1594,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -1593,13 +1613,13 @@
     "test_wallphotos.py"
    ],
    "where": [
-    "src/furnish.js:493"
+    "src/furnish.js:494"
    ]
   },
   "#f-shop-store": {
    "tests": [],
    "where": [
-    "src/furnish.js:489"
+    "src/furnish.js:490"
    ]
   },
   "#f-st-hole": {
@@ -1652,6 +1672,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -1773,6 +1794,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -1891,6 +1913,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -1909,7 +1932,7 @@
     "test_wallphotos.py"
    ],
    "where": [
-    "src/models.js:716"
+    "src/models.js:720"
    ]
   },
   "#md-name": {
@@ -1917,7 +1940,7 @@
     "test_furniture_lib.py"
    ],
    "where": [
-    "src/models.js:715"
+    "src/models.js:719"
    ]
   },
   "#md-unit": {
@@ -1934,6 +1957,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -1952,7 +1976,7 @@
     "test_wallphotos.py"
    ],
    "where": [
-    "src/models.js:718"
+    "src/models.js:722"
    ]
   },
   "#md-width": {
@@ -1960,7 +1984,7 @@
     "test_furniture_lib.py"
    ],
    "where": [
-    "src/models.js:726"
+    "src/models.js:730"
    ]
   },
   "#md-zup": {
@@ -1968,7 +1992,7 @@
     "test_models.py"
    ],
    "where": [
-    "src/models.js:737"
+    "src/models.js:741"
    ]
   },
   "#mi-ao": {
@@ -2150,7 +2174,7 @@
     "test_voids.py"
    ],
    "where": [
-    "src/furnish.js:560"
+    "src/furnish.js:561"
    ]
   },
   "#pt-kind-pick": {
@@ -2167,6 +2191,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -2380,6 +2405,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -2642,6 +2668,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -2722,6 +2749,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -2811,6 +2839,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -2846,6 +2875,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -2903,6 +2933,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -2944,6 +2975,7 @@
     "test_openings.py",
     "test_phone_taps.py",
     "test_place.py",
+    "test_polyhaven.py",
     "test_roomjump.py",
     "test_round10.py",
     "test_round11.py",
@@ -3086,6 +3118,7 @@
     "test_models.py",
     "test_phone.py",
     "test_phone_taps.py",
+    "test_polyhaven.py",
     "test_round11.py",
     "test_round3.py",
     "test_round6.py",
@@ -3197,7 +3230,7 @@
   "btn:Add furniture": {
    "tests": [],
    "where": [
-    "src/furnish.js:527"
+    "src/furnish.js:528"
    ]
   },
   "btn:Add photo": {
@@ -3364,7 +3397,7 @@
     "test_view3d.py"
    ],
    "where": [
-    "src/furnish.js:475"
+    "src/furnish.js:476"
    ]
   },
   "btn:Colour library": {
@@ -3372,7 +3405,7 @@
     "test_view3d.py"
    ],
    "where": [
-    "src/furnish.js:476"
+    "src/furnish.js:477"
    ]
   },
   "btn:Connect to a point": {
@@ -3396,8 +3429,8 @@
     "test_voids.py"
    ],
    "where": [
-    "src/furnish.js:484",
-    "src/furnish.js:514",
+    "src/furnish.js:485",
+    "src/furnish.js:515",
     "src/garden.js:641"
    ]
   },
@@ -3473,8 +3506,8 @@
     "test_cover_menus.py"
    ],
    "where": [
-    "src/furnish.js:482",
-    "src/furnish.js:513",
+    "src/furnish.js:483",
+    "src/furnish.js:514",
     "src/garden.js:640"
    ]
   },
@@ -3819,8 +3852,8 @@
     "test_furniture.py"
    ],
    "where": [
-    "src/furnish.js:483",
-    "src/furnish.js:511"
+    "src/furnish.js:484",
+    "src/furnish.js:512"
    ]
   },
   "btn:Save the {n} selected as a set": {
@@ -3849,7 +3882,7 @@
   "btn:Sets": {
    "tests": [],
    "where": [
-    "src/furnish.js:528"
+    "src/furnish.js:529"
    ]
   },
   "btn:Settings": {
@@ -3864,7 +3897,7 @@
   "btn:Shopping list": {
    "tests": [],
    "where": [
-    "src/furnish.js:529"
+    "src/furnish.js:530"
    ]
   },
   "btn:Show photo": {
@@ -3958,26 +3991,26 @@
   "btn:Turn 90°": {
    "tests": [],
    "where": [
-    "src/furnish.js:512",
+    "src/furnish.js:513",
     "src/stairs.js:208"
    ]
   },
   "btn:Turn around": {
    "tests": [],
    "where": [
-    "src/models.js:763"
+    "src/models.js:767"
    ]
   },
   "btn:Turn left": {
    "tests": [],
    "where": [
-    "src/models.js:763"
+    "src/models.js:767"
    ]
   },
   "btn:Turn left 90°": {
    "tests": [],
    "where": [
-    "src/furnish.js:465"
+    "src/furnish.js:466"
    ]
   },
   "btn:Turn right": {
@@ -3985,13 +4018,13 @@
     "test_models.py"
    ],
    "where": [
-    "src/models.js:763"
+    "src/models.js:767"
    ]
   },
   "btn:Turn right 90°": {
    "tests": [],
    "where": [
-    "src/furnish.js:466"
+    "src/furnish.js:467"
    ]
   },
   "btn:Up the other way": {
@@ -5350,8 +5383,8 @@
   "src/furnish.js": [
    288,
    310,
-   508,
-   537
+   509,
+   538
   ],
   "src/garden.js": [
    521,
@@ -5381,8 +5414,8 @@
    374
   ],
   "src/models.js": [
-   553,
-   589
+   555,
+   591
   ],
   "src/modes.js": [
    34,
