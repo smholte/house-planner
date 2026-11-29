@@ -399,8 +399,12 @@ Object.assign(app, {
     for (const x of perRoom) { if (!x.rows.length) continue; rowsAll.push(Object.assign([`${x.r.name} (${x.st.name})`, '', '', '', '', ''], { bold: true })); rowsAll.push(...x.rows); }
     if (rowsAll.length) doc.table(cols, rowsAll); else doc.para(t('No tiles in these rooms.'));
     if (sum.size) {
+      // the tiles as the quantities list adds them up (all pieces first, the extra once), then adhesive and grout
+      const ids = new Set(rooms.map(x => x.r.id));
+      const Q = houseQuantities(p, { ...plan, rooms: plan.rooms.filter(r => ids.has(r.id)) });
+      const tq = Q.materials.filter(m => String(m.key).startsWith('tiles|') || (m.group === 'floor' && /^floor\|/.test(m.key) && floorSpec({ material: m.key.split('|')[1] }).kind === 'tile'));
       doc.h2(t('Together'));
-      doc.table([{ label: t('What'), w: 4 }, { label: t('Amount'), w: 1, align: 'right' }], [...sum.values()].map(g => [g.what, g.unit === 'kg' ? fmtKg(g.n) : g.unit === 'm²' ? fmtArea(g.n) : g.n + ' ' + g.unit]));
+      doc.table([{ label: t('What'), w: 2.6 }, { label: t('Details'), w: 4 }, { label: t('Amount'), w: 1, align: 'right' }], [...tq.map(m => [m.what, m.detail || '', m.show]), ...['glue', 'grout'].filter(k => sum.has(k)).map(k => [sum.get(k).what, '', fmtKg(sum.get(k).n)])]);
     }
     doc.para(t('Adhesive and grout are estimates: adhesive {a} kg/m² on walls, {b} kg/m² on floors ({c} for tiles of 60 cm and more); grout by the joint, {d} mm deep on walls and {e} mm on floors. The bag\'s own figures count.', { a: TILE_GLUE.wall, b: TILE_GLUE.floor, c: TILE_GLUE.big, d: TILE_DEPTH.wall, e: TILE_DEPTH.floor }), { size: 8, color: [0.35, 0.38, 0.4] });
     // per room: the tiled floor from its start, each tiled wall with the grid and the cuts, the photos of the bare walls
