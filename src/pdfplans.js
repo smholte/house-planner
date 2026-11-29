@@ -119,7 +119,7 @@ Object.assign(app, {
     try {
       document.documentElement.dataset.theme = 'light';
       v.W = W; v.H = H; v.svg.setAttribute('width', W); v.svg.setAttribute('height', H);
-      v.setSpec({ entries: [en], editable: false, selection: null, colorBy: opt.colour ? 'floor' : 'none', labels: true, dims: opt.dims !== false, mode: 'build', tool: 'select', installs: !!opt.installs, print: true });
+      v.setSpec({ entries: [en], editable: false, selection: null, colorBy: opt.colour ? 'floor' : 'none', labels: true, dims: opt.dims !== false, mode: 'build', tool: 'select', installs: !!opt.installs, keptMeasures: !!opt.measures, print: true });
       // centre the drawing: 1 m = 1000 / scale mm
       const bb = opt.bbox || en.bbox || { minX: 0, minY: 0, maxX: 10, maxY: 10 };
       const s2 = 1000 / scale * ppmm;
@@ -184,7 +184,7 @@ Object.assign(app, {
         if (pg.kind === 'site') bb = bboxOfPoints(p.site.plot.concat([[bb.minX, bb.minY], [bb.maxX, bb.maxY]]));
         const pad = pg.kind === 'site' ? 2 : 1.6;   // room for the dimension lines
         scale = pickScale(bb.maxX - bb.minX + pad * 2, bb.maxY - bb.minY + pad * 2);
-        const cv = await this.planPicture(st, DW, DH, scale, { bbox: bb, dims: pg.kind === 'plan' && o.dims !== false, furniture: pg.kind === 'plan' && o.furniture, installs: pg.kind === 'plan' && o.installs, colour: o.colour, garden: pg.kind === 'site' });
+        const cv = await this.planPicture(st, DW, DH, scale, { bbox: bb, dims: pg.kind === 'plan' && o.dims !== false, furniture: pg.kind === 'plan' && o.furniture, installs: pg.kind === 'plan' && o.installs, measures: pg.kind === 'plan' && o.measures, colour: o.colour, garden: pg.kind === 'site' });
         c.image(await canvasJpeg(cv), cv.width, cv.height, M + 3, M + 3, DW, DH);
         north = !!p.site;
         title = pg.kind === 'site' ? t('Plot and garden') : t('Floor plan') + ' ' + st.name;
@@ -228,7 +228,7 @@ Object.assign(app, {
 
   async plansPdfSheet() {
     const list = this.pdfPageList();
-    const st = this._pdfSt || (this._pdfSt = { paper: 'A3', scale: 'auto', dims: true, furniture: false, installs: false, colour: false, off: [] });
+    const st = this._pdfSt || (this._pdfSt = { paper: 'A3', scale: 'auto', dims: true, furniture: false, installs: false, colour: false, measures: false, off: [] });
     const body = h('div', { class: 'pdfplans' });
     const pageBox = h('div', { class: 'pdf-pages' });
     for (const it of list) {
@@ -256,7 +256,7 @@ Object.assign(app, {
       h('div', { class: 'field' }, h('span', { class: 'flabel' }, t('Pages')), pageBox),
       h('div', { class: 'field-row' }, h('div', { class: 'field' }, h('span', { class: 'flabel' }, t('Paper (landscape)')), seg('pdf-paper', [['A4', 'A4'], ['A3', 'A3']], 'paper')),
         h('div', { class: 'field' }, h('span', { class: 'flabel' }, t('Scale')), seg('pdf-scale', [['auto', t('Largest that fits')], [50, '1:50'], [100, '1:100'], [200, '1:200']], 'scale'))),
-      h('div', { class: 'pdf-opts' }, opt('dims', t('Dimensions')), opt('furniture', t('Furniture')), opt('installs', t('Electrics')), opt('colour', t('Colours'))),
+      h('div', { class: 'pdf-opts' }, opt('dims', t('Dimensions')), opt('furniture', t('Furniture')), opt('installs', t('Electrics')), opt('colour', t('Colours')), opt('measures', t('Kept measures'))),
       status, h('div', { class: 'actions' }, make));
     await UI.dialog({ title: t('Plans as PDF, to scale'), body, wide: true, enterKey: false, actions: [] });
     this.dropDrawingView();
