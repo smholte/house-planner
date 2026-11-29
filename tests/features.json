@@ -2,8 +2,8 @@
  "note": "Every action a person can take in the app (task 0047), found in src/ by tools/ui_inventory.py, with the public test files that press it. not_yet_tested: today's gaps – lane, size S/M/L, the task that tests it; it only shrinks. no_stable_id: buttons whose text is made at run time (lines in each file) – a follow-up gives them an id. Written by: python3 tools/ui_inventory.py --write",
  "counts": {
   "actions": 457,
-  "tested": 308,
-  "not_yet_tested": 149,
+  "tested": 339,
+  "not_yet_tested": 118,
   "no_stable_id": 169
  },
  "actions": {
@@ -61,6 +61,7 @@
   },
   "#ar-room": {
    "tests": [
+    "test_cover_furnish.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -113,6 +114,7 @@
   },
   "#ar-storey": {
    "tests": [
+    "test_cover_furnish.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -229,6 +231,7 @@
   "#bi-cat": {
    "tests": [
     "test_budget.py",
+    "test_cover_furnish.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -279,6 +282,7 @@
   },
   "#bi-room": {
    "tests": [
+    "test_cover_furnish.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -316,6 +320,7 @@
   "#bi-ver": {
    "tests": [
     "test_budget.py",
+    "test_cover_furnish.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -740,6 +745,7 @@
   "#bud-cmp": {
    "tests": [
     "test_budget.py",
+    "test_cover_furnish.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -807,6 +813,7 @@
   "#dlg-input": {
    "tests": [
     "test_budget.py",
+    "test_cover_furnish.py",
     "test_cover_menus.py",
     "test_furniture.py",
     "test_notes.py",
@@ -904,6 +911,7 @@
   },
   "#f-ceil-fin": {
    "tests": [
+    "test_cover_furnish.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -946,6 +954,7 @@
   },
   "#f-compare-base": {
    "tests": [
+    "test_cover_furnish.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -983,6 +992,7 @@
   },
   "#f-ddoc": {
    "tests": [
+    "test_cover_furnish.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -1025,6 +1035,7 @@
   },
   "#f-doc-draw-storey": {
    "tests": [
+    "test_cover_furnish.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -1061,6 +1072,7 @@
   },
   "#f-doc-storey": {
    "tests": [
+    "test_cover_furnish.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -1097,6 +1109,7 @@
   },
   "#f-elec-color": {
    "tests": [
+    "test_cover_furnish.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -1133,6 +1146,7 @@
   },
   "#f-fh-under": {
    "tests": [
+    "test_cover_furnish.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -1183,6 +1197,7 @@
   },
   "#f-floor-mat": {
    "tests": [
+    "test_cover_furnish.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -1238,19 +1253,25 @@
    ]
   },
   "#f-furn-col": {
-   "tests": [],
+   "tests": [
+    "test_cover_furnish.py"
+   ],
    "where": [
     "src/furnish.js:471"
    ]
   },
   "#f-furn-name": {
-   "tests": [],
+   "tests": [
+    "test_cover_furnish.py"
+   ],
    "where": [
     "src/furnish.js:426"
    ]
   },
   "#f-furn-rot": {
-   "tests": [],
+   "tests": [
+    "test_cover_furnish.py"
+   ],
    "where": [
     "src/furnish.js:462"
    ]
@@ -1292,13 +1313,16 @@
    ]
   },
   "#f-kit-grain": {
-   "tests": [],
+   "tests": [
+    "test_cover_furnish.py"
+   ],
    "where": [
     "src/kitchen.js:786"
    ]
   },
   "#f-kit-kind": {
    "tests": [
+    "test_cover_furnish.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -1342,7 +1366,9 @@
    ]
   },
   "#f-kit-parts": {
-   "tests": [],
+   "tests": [
+    "test_cover_furnish.py"
+   ],
    "where": [
     "src/kitchen.js:635"
    ]
@@ -1356,7 +1382,9 @@
    ]
   },
   "#f-kit-w": {
-   "tests": [],
+   "tests": [
+    "test_cover_furnish.py"
+   ],
    "where": [
     "src/kitchen.js:678"
    ]
@@ -1371,6 +1399,7 @@
   },
   "#f-note-lay": {
    "tests": [
+    "test_cover_furnish.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -1426,6 +1455,7 @@
   },
   "#f-note-ver": {
    "tests": [
+    "test_cover_furnish.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -1488,6 +1518,7 @@
   },
   "#f-pt-kind": {
    "tests": [
+    "test_cover_furnish.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -1567,7 +1598,9 @@
    ]
   },
   "#f-shop-link": {
-   "tests": [],
+   "tests": [
+    "test_cover_furnish.py"
+   ],
    "where": [
     "src/furnish.js:496"
    ]
@@ -1582,6 +1615,7 @@
   },
   "#f-shop-status": {
    "tests": [
+    "test_cover_furnish.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -1617,7 +1651,9 @@
    ]
   },
   "#f-shop-store": {
-   "tests": [],
+   "tests": [
+    "test_cover_furnish.py"
+   ],
    "where": [
     "src/furnish.js:490"
    ]
@@ -1660,6 +1696,7 @@
   },
   "#f-zone": {
    "tests": [
+    "test_cover_furnish.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -1782,6 +1819,7 @@
   },
   "#fs-at": {
    "tests": [
+    "test_cover_furnish.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -1901,6 +1939,7 @@
   },
   "#md-cat": {
    "tests": [
+    "test_cover_furnish.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -1945,6 +1984,7 @@
   },
   "#md-unit": {
    "tests": [
+    "test_cover_furnish.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -2179,6 +2219,7 @@
   },
   "#pt-kind-pick": {
    "tests": [
+    "test_cover_furnish.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -2393,6 +2434,7 @@
   },
   "#sb-f-for": {
    "tests": [
+    "test_cover_furnish.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -2656,6 +2698,7 @@
   },
   "#sunh-day": {
    "tests": [
+    "test_cover_furnish.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -2737,6 +2780,7 @@
   },
   "#tb-phase-pick": {
    "tests": [
+    "test_cover_furnish.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -2827,6 +2871,7 @@
   },
   "#ts-x-*": {
    "tests": [
+    "test_cover_furnish.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -2863,6 +2908,7 @@
   },
   "#ts-y-*": {
    "tests": [
+    "test_cover_furnish.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -2921,6 +2967,7 @@
   },
   "#ve-lay": {
    "tests": [
+    "test_cover_furnish.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -2963,6 +3010,7 @@
   },
   "#ve-ver": {
    "tests": [
+    "test_cover_furnish.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -3110,6 +3158,7 @@
   },
   "[data-mode=furnish]": {
    "tests": [
+    "test_cover_furnish.py",
     "test_editing.py",
     "test_furniture.py",
     "test_furniture_lib.py",
@@ -3198,6 +3247,7 @@
   "btn:Add": {
    "tests": [
     "test_budget.py",
+    "test_cover_furnish.py",
     "test_notes.py",
     "test_viewer.py"
    ],
@@ -3222,13 +3272,17 @@
    ]
   },
   "btn:Add an appliance": {
-   "tests": [],
+   "tests": [
+    "test_cover_furnish.py"
+   ],
    "where": [
     "src/kitchen.js:726"
    ]
   },
   "btn:Add furniture": {
-   "tests": [],
+   "tests": [
+    "test_cover_furnish.py"
+   ],
    "where": [
     "src/furnish.js:528"
    ]
@@ -3327,7 +3381,9 @@
    ]
   },
   "btn:Change this unit": {
-   "tests": [],
+   "tests": [
+    "test_cover_furnish.py"
+   ],
    "where": [
     "src/kitchen.js:644"
    ]
@@ -3353,6 +3409,7 @@
   "btn:Close": {
    "tests": [
     "test_backup.py",
+    "test_cover_furnish.py",
     "test_drawings.py",
     "test_library.py",
     "test_oldfile.py",
@@ -3385,7 +3442,9 @@
    ]
   },
   "btn:Close off under the worktop": {
-   "tests": [],
+   "tests": [
+    "test_cover_furnish.py"
+   ],
    "where": [
     "src/kitchen.js:713"
    ]
@@ -3423,6 +3482,7 @@
   "btn:Delete": {
    "tests": [
     "test_budget.py",
+    "test_cover_furnish.py",
     "test_install.py",
     "test_models.py",
     "test_round11.py",
@@ -3473,7 +3533,9 @@
    ]
   },
   "btn:Delete set": {
-   "tests": [],
+   "tests": [
+    "test_cover_furnish.py"
+   ],
    "where": [
     "src/furnish.js:346"
    ]
@@ -3568,6 +3630,7 @@
   },
   "btn:Furniture layout": {
    "tests": [
+    "test_cover_furnish.py",
     "test_furniture.py"
    ],
    "where": [
@@ -3650,13 +3713,17 @@
    ]
   },
   "btn:Move left": {
-   "tests": [],
+   "tests": [
+    "test_cover_furnish.py"
+   ],
    "where": [
     "src/kitchen.js:645"
    ]
   },
   "btn:Move right": {
-   "tests": [],
+   "tests": [
+    "test_cover_furnish.py"
+   ],
    "where": [
     "src/kitchen.js:646"
    ]
@@ -3771,6 +3838,7 @@
   },
   "btn:Remove": {
    "tests": [
+    "test_cover_furnish.py",
     "test_library.py"
    ],
    "where": [
@@ -3822,13 +3890,17 @@
    ]
   },
   "btn:Remove unit": {
-   "tests": [],
+   "tests": [
+    "test_cover_furnish.py"
+   ],
    "where": [
     "src/kitchen.js:647"
    ]
   },
   "btn:Rename set": {
-   "tests": [],
+   "tests": [
+    "test_cover_furnish.py"
+   ],
    "where": [
     "src/furnish.js:345"
    ]
@@ -3842,7 +3914,9 @@
    ]
   },
   "btn:Run around the corner, right": {
-   "tests": [],
+   "tests": [
+    "test_cover_furnish.py"
+   ],
    "where": [
     "src/kitchen.js:772"
    ]
@@ -3857,7 +3931,9 @@
    ]
   },
   "btn:Save the {n} selected as a set": {
-   "tests": [],
+   "tests": [
+    "test_cover_furnish.py"
+   ],
    "where": [
     "src/furnish.js:337"
    ]
@@ -3880,7 +3956,9 @@
    ]
   },
   "btn:Sets": {
-   "tests": [],
+   "tests": [
+    "test_cover_furnish.py"
+   ],
    "where": [
     "src/furnish.js:529"
    ]
@@ -3895,7 +3973,9 @@
    ]
   },
   "btn:Shopping list": {
-   "tests": [],
+   "tests": [
+    "test_cover_furnish.py"
+   ],
    "where": [
     "src/furnish.js:530"
    ]
@@ -3913,7 +3993,9 @@
    ]
   },
   "btn:Split in two": {
-   "tests": [],
+   "tests": [
+    "test_cover_furnish.py"
+   ],
    "where": [
     "src/kitchen.js:733"
    ]
@@ -3989,7 +4071,9 @@
    ]
   },
   "btn:Turn 90°": {
-   "tests": [],
+   "tests": [
+    "test_cover_furnish.py"
+   ],
    "where": [
     "src/furnish.js:513",
     "src/stairs.js:208"
@@ -4002,19 +4086,24 @@
    ]
   },
   "btn:Turn left": {
-   "tests": [],
+   "tests": [
+    "test_cover_furnish.py"
+   ],
    "where": [
     "src/models.js:767"
    ]
   },
   "btn:Turn left 90°": {
-   "tests": [],
+   "tests": [
+    "test_cover_furnish.py"
+   ],
    "where": [
     "src/furnish.js:466"
    ]
   },
   "btn:Turn right": {
    "tests": [
+    "test_cover_furnish.py",
     "test_models.py"
    ],
    "where": [
@@ -4022,7 +4111,9 @@
    ]
   },
   "btn:Turn right 90°": {
-   "tests": [],
+   "tests": [
+    "test_cover_furnish.py"
+   ],
    "where": [
     "src/furnish.js:467"
    ]
@@ -4036,7 +4127,9 @@
    ]
   },
   "btn:Ventilation grilles above": {
-   "tests": [],
+   "tests": [
+    "test_cover_furnish.py"
+   ],
    "where": [
     "src/kitchen.js:711"
    ]
@@ -4048,7 +4141,9 @@
    ]
   },
   "btn:Wall cabinet above": {
-   "tests": [],
+   "tests": [
+    "test_cover_furnish.py"
+   ],
    "where": [
     "src/kitchen.js:730"
    ]
@@ -4198,7 +4293,9 @@
    ]
   },
   "menu:Copy this layout": {
-   "tests": [],
+   "tests": [
+    "test_cover_furnish.py"
+   ],
    "where": [
     "src/furnish.js:37"
    ]
@@ -4210,7 +4307,9 @@
    ]
   },
   "menu:Delete this layout": {
-   "tests": [],
+   "tests": [
+    "test_cover_furnish.py"
+   ],
    "where": [
     "src/furnish.js:39"
    ]
@@ -4370,6 +4469,7 @@
   },
   "menu:Rename": {
    "tests": [
+    "test_cover_furnish.py",
     "test_cover_menus.py"
    ],
    "where": [
@@ -4392,13 +4492,16 @@
    ]
   },
   "menu:Rename this layout": {
-   "tests": [],
+   "tests": [
+    "test_cover_furnish.py"
+   ],
    "where": [
     "src/furnish.js:38"
    ]
   },
   "menu:Rename…": {
    "tests": [
+    "test_cover_furnish.py",
     "test_cover_menus.py"
    ],
    "where": [
@@ -4685,21 +4788,6 @@
    "size": "S",
    "task": "0047 (gap found; the lead makes the lane task)"
   },
-  "#f-furn-col": {
-   "lane": "Furnish",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "#f-furn-name": {
-   "lane": "Furnish",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "#f-furn-rot": {
-   "lane": "Furnish",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
   "#f-garea-name": {
    "lane": "Site",
    "size": "S",
@@ -4707,21 +4795,6 @@
   },
   "#f-item-add": {
    "lane": "Shared (app, panels, ui)",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "#f-kit-grain": {
-   "lane": "Furnish",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "#f-kit-parts": {
-   "lane": "Furnish",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "#f-kit-w": {
-   "lane": "Furnish",
    "size": "S",
    "task": "0047 (gap found; the lead makes the lane task)"
   },
@@ -4747,16 +4820,6 @@
   },
   "#f-room-name": {
    "lane": "Shared (app, panels, ui)",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "#f-shop-link": {
-   "lane": "Furnish",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "#f-shop-store": {
-   "lane": "Furnish",
    "size": "S",
    "task": "0047 (gap found; the lead makes the lane task)"
   },
@@ -4900,16 +4963,6 @@
    "size": "S",
    "task": "0047 (gap found; the lead makes the lane task)"
   },
-  "btn:Add an appliance": {
-   "lane": "Furnish",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "btn:Add furniture": {
-   "lane": "Furnish",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
   "btn:Again": {
    "lane": "3D",
    "size": "M",
@@ -4950,11 +5003,6 @@
    "size": "M",
    "task": "0047 (gap found; the lead makes the lane task)"
   },
-  "btn:Change this unit": {
-   "lane": "Furnish",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
   "btn:Check again": {
    "lane": "Furnish",
    "size": "S",
@@ -4971,11 +5019,6 @@
    "task": "0047 (gap found; the lead makes the lane task)"
   },
   "btn:Close compare": {
-   "lane": "Furnish",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "btn:Close off under the worktop": {
    "lane": "Furnish",
    "size": "S",
    "task": "0047 (gap found; the lead makes the lane task)"
@@ -5013,11 +5056,6 @@
   "btn:Delete route": {
    "lane": "3D",
    "size": "M",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "btn:Delete set": {
-   "lane": "Furnish",
-   "size": "S",
    "task": "0047 (gap found; the lead makes the lane task)"
   },
   "btn:Delete stair": {
@@ -5058,16 +5096,6 @@
   "btn:Later": {
    "lane": "Shared (app, panels, ui)",
    "size": "M",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "btn:Move left": {
-   "lane": "Furnish",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "btn:Move right": {
-   "lane": "Furnish",
-   "size": "S",
    "task": "0047 (gap found; the lead makes the lane task)"
   },
   "btn:New route": {
@@ -5145,41 +5173,6 @@
    "size": "S",
    "task": "0047 (gap found; the lead makes the lane task)"
   },
-  "btn:Remove unit": {
-   "lane": "Furnish",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "btn:Rename set": {
-   "lane": "Furnish",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "btn:Run around the corner, right": {
-   "lane": "Furnish",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "btn:Save the {n} selected as a set": {
-   "lane": "Furnish",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "btn:Sets": {
-   "lane": "Furnish",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "btn:Shopping list": {
-   "lane": "Furnish",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "btn:Split in two": {
-   "lane": "Furnish",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
   "btn:Start a new line": {
    "lane": "3D",
    "size": "M",
@@ -5205,43 +5198,13 @@
    "size": "S",
    "task": "0047 (gap found; the lead makes the lane task)"
   },
-  "btn:Turn 90°": {
-   "lane": "Furnish",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
   "btn:Turn around": {
-   "lane": "Furnish",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "btn:Turn left": {
-   "lane": "Furnish",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "btn:Turn left 90°": {
-   "lane": "Furnish",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "btn:Turn right 90°": {
-   "lane": "Furnish",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "btn:Ventilation grilles above": {
    "lane": "Furnish",
    "size": "S",
    "task": "0047 (gap found; the lead makes the lane task)"
   },
   "btn:Walk through the house": {
    "lane": "Fit-out",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "btn:Wall cabinet above": {
-   "lane": "Furnish",
    "size": "S",
    "task": "0047 (gap found; the lead makes the lane task)"
   },
@@ -5260,28 +5223,13 @@
    "size": "S",
    "task": "0047 (gap found; the lead makes the lane task)"
   },
-  "menu:Copy this layout": {
-   "lane": "Furnish",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
   "menu:Delete document": {
    "lane": "Fit-out",
    "size": "S",
    "task": "0047 (gap found; the lead makes the lane task)"
   },
-  "menu:Delete this layout": {
-   "lane": "Furnish",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
   "menu:Rename or delete…": {
    "lane": "Fit-out",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "menu:Rename this layout": {
-   "lane": "Furnish",
    "size": "S",
    "task": "0047 (gap found; the lead makes the lane task)"
   },
