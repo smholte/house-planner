@@ -41,7 +41,7 @@ At the top: **All projects** (back to the list), the house name (tap to rename),
 - **Full screen** hides the browser's bars. Press it again, or Esc, to leave.
 - **Search** (Ctrl+K or /) finds a room, note, version or action by typing.
 
-<!-- covers: [data-mode=build], [data-mode=furnish], [data-mode=view], [data-mode=original], [data-mode=plan], [data-mode=diff], [data-dim=2d], [data-dim=3d], #btn-settings, menu:Search…, menu:Help: what each button does, menu:Make a save point, menu:Rename project, menu:Colour library…, menu:Task board…, menu:Go to home view, menu:Versions, #btn-fit, #btn-history, #btn-search, #btn-fullscreen, #btn-menu, #btn-savepoint, #btn-share, #btn-display, #btn-viewopts, #btn-compare, #btn-swipe, #search-q, #help-close, #help-feedback, #mi-feedback, #fb-text, #fb-pic -->
+<!-- covers: #fbar-guide, #guide-close, #help-guide, #mi-guide, [data-mode=build], [data-mode=furnish], [data-mode=view], [data-mode=original], [data-mode=plan], [data-mode=diff], [data-dim=2d], [data-dim=3d], #btn-settings, menu:Search…, menu:Help: what each button does, menu:Make a save point, menu:Rename project, menu:Colour library…, menu:Task board…, menu:Go to home view, menu:Versions, #btn-fit, #btn-history, #btn-search, #btn-fullscreen, #btn-menu, #btn-savepoint, #btn-share, #btn-display, #btn-viewopts, #btn-compare, #btn-swipe, #search-q, #help-close, #help-feedback, #mi-feedback, #fb-text, #fb-pic -->
 
 ## Versions: the Original and your plans {#versions}
 
