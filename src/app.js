@@ -233,6 +233,7 @@ const app = new (class App extends Emitter {
     ul.textContent = '';
     for (const [name, url, note] of FRESING_TOOLS) ul.appendChild(h('li', null, h('a', { href: url, target: '_blank', rel: 'noopener' }, name, h('span', null, note))));
     $('#fbar-help').onclick = () => this.helpOverlay();
+    if (typeof GUIDE_HTML !== 'undefined') { const g = $('#fbar-guide'); g.hidden = false; g.textContent = t('User guide'); g.onclick = () => this.userGuide('start'); }
     document.addEventListener('click', e => { const d = $('#fmore'); if (d.open && !d.contains(e.target)) d.open = false; });
   }
 
