@@ -16,7 +16,7 @@ from common import *
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-N_NEW = len([it for it in json.load(open(os.path.join(ROOT, 'build', 'library', 'library.json')))['items'] if it['kind'] == 'tex' and not it.get('base')])
+N_NEW_PICS = sum(len(it['maps']) for it in json.load(open(os.path.join(ROOT, 'build', 'library', 'library.json')))['items'] if it['kind'] == 'tex' and not it.get('base'))
 N_SETS = len([it for it in json.load(open(os.path.join(ROOT, 'build', 'library', 'library.json')))['items'] if it['kind'] == 'tex'])   # (the 25 sets of the single file + the library's new ones, task 0066)
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import importlib.util
@@ -139,8 +139,8 @@ with sync_playwright() as p:
     pg.reload(); pg.wait_for_function(READY, timeout=90000)
     pg.evaluate("() => window.__hp.TEXLIB.kept"); load_pictures(pg)
     st2 = pg.evaluate("() => ({ fetched: window.__hp.LIB.fetched, stored: window.__hp.LIB.stored, sets: Object.keys(window.__hp.TEXLIB.data.sets).length })")
-    # (the library's new sets are not kept for offline – they are fetched when a 3D view first uses them: 3 pictures each)
-    check('second visit: the base pictures from the device, none downloaded again (only the new sets\' own, which are not kept)', st2['fetched'] <= 3 * N_NEW and st2['stored'] >= 78 and st2['sets'] == N_SETS, st2)
+    # (the library's new sets are not kept for offline – they are fetched when a 3D view first uses them: one picture per map)
+    check('second visit: the base pictures from the device, none downloaded again (only the new sets\' own, which are not kept)', st2['fetched'] <= N_NEW_PICS and st2['stored'] >= 78 and st2['sets'] == N_SETS, st2)
     man_req = [r.all_headers() for u, r in lib_reqs if u.endswith('lib/library.json')]
     check('… the list lib/library.json is asked again on every visit (never kept for good: no-cache)', len(man_req) >= 1 and any(x in (man_req[-1].get('cache-control', '') + man_req[-1].get('pragma', '')) for x in ('no-cache', 'max-age=0')), man_req[-1:])
     ctx.set_offline(True)
