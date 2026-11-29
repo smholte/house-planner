@@ -224,6 +224,7 @@ class PlanView extends Emitter {
 
   /* ───────── drawing ───────── */
   render() {
+    this._m2geo = null;
     const g = this.gContent;
     g.textContent = '';
     for (const en of this.spec.entries) {
@@ -783,7 +784,7 @@ class PlanView extends Emitter {
       if (this.drag && this.drag.kind === 'draw-wall') this.drag = null;
       if (this.drag && this.drag.started) this.app.endGesture();
       this.drag = null;
-      clearTimeout(this._m2hold); this.loupe = null;
+      clearTimeout(this._m2hold); if (this.loupe) { this.loupe = null; this.mHover = null; this.drawLabels(); }
       this.gesture = { kind: 'pinch', ...this.pinchState(), cam: { ...this.cam } };
       if (this.app.barsAway) this.app.barsAway(true);
       this.drawOverlay();

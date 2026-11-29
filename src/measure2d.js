@@ -24,6 +24,7 @@ function measureGeometry(plan, storeyId, furniture) {
     // a window is wall for measuring (its frame and sill); a door or an opening is open
     const solid = parts.solids.map(([s0, e0]) => [s0, e0]).concat(parts.holes.filter(hl => hl.op.kind === 'window').map(hl => [hl.s, hl.e]));
     for (const [s0, e0] of solid) {
+      if (e0 - s0 < 0.001) continue;
       const q = wallPiecePoly(w, s0, e0, L);
       segs.push({ a: q[0], b: q[1], kind: 'wall' }, { a: q[3], b: q[2], kind: 'wall' }, { a: q[1], b: q[2], kind: 'wall' }, { a: q[3], b: q[0], kind: 'wall' });
       for (const c of q) pts.push({ p: c, kind: 'corner' });
@@ -73,7 +74,8 @@ function measureSnap(geo, p, tol, from) {
     // square across from the first point when both lie on parallel faces (wall to wall, wall to a cupboard)
     if (from && from.seg) {
       const d1 = V.norm(V.sub(from.seg.b, from.seg.a)), d2 = V.norm(V.sub(sg.b, sg.a));
-      if (Math.abs(V.cross(d1, d2)) < Math.sin(2 * Math.PI / 180)) {
+      const apart = Math.abs(V.cross(d1, V.sub(from.p, sg.a)));   // (0: the same face line – measuring along it)
+      if (Math.abs(V.cross(d1, d2)) < Math.sin(2 * Math.PI / 180) && apart > 0.005) {
         const pr2 = projectOnSegment(from.p, sg.a, sg.b);
         if (pr2.t > 0.0001 && pr2.t < 0.9999 && V.dist(pr2.point, q) < Math.max(0.6, tol * 4)) q = pr2.point;
       }
@@ -121,33 +123,41 @@ function measureText(a, b) {
 Object.assign(PlanView.prototype, {
   /** the storey sheet a measuring tap belongs to */
   measureEntry(wp) { return (this.spec.mode === 'build' || !this.spec.mode) && this.editEntry ? this.editEntry : this.entryAt(wp); },
-  measureGeo(en) { return measureGeometry(en.plan, en.storey.id, en.furniture); },
+  /** (kept until the plan is drawn again: render() drops it) */
+  measureGeo(en) {
+    const c = this._m2geo || (this._m2geo = new Map());
+    if (!c.has(en)) c.set(en, measureGeometry(en.plan, en.storey.id, en.furniture));
+    return c.get(en);
+  },
+  /** does a measure belong on this sheet (side by side: the sheet it was taken on) */
+  measureOn(en, m) { return m.storey === en.storey.id && (!m.ver || !en.versionId || m.ver === en.versionId); },
   /** snap a screen point for measuring → {en, snap} or null */
   measureAt(sp, pointerType) {
     const wp = this.toWorld(sp), en = this.measureEntry(wp);
     if (!en || en.wallsOnly) return null;
     const tol = (pointerType === 'mouse' ? 12 : 18) / this.cam.s;
-    const from = this.measure && !this.measure.done && this.measure.storey === en.storey.id ? this.measure.a : null;
+    const from = this.measure && this.measure.storey === en.storey.id && this.measure.ver === en.versionId ? this.measure.a : null;
     return { en, snap: measureSnap(this.measureGeo(en), this.local(en, wp), tol, from) };
   },
   /** a tap (or the lift of a held finger) in the Measure tool */
   measureTap(sp, pointerType) {
     const app = this.app, hit = this.measureAt(sp, pointerType);
-    if (!hit) { app.toast(t('Tap on the plan to measure.')); return; }
-    const { en, snap } = hit, sid = en.storey.id;
+    const done = () => { this.mHover = null; this.drawLabels(); this.drawOverlay(); };
+    if (!hit) { done(); app.toast(t('Tap on the plan to measure.')); return; }
+    const { en, snap } = hit, sid = en.storey.id, ver = en.versionId;
     const list = app.measures2d || (app.measures2d = []);
     if (app.measureMode === 'free') {
       const got = measureFree(this.measureGeo(en), this.local(en, this.toWorld(sp)));
-      if (!got.length) { app.toast(t('No faces around this point to measure between.')); return; }
-      for (const m of got) list.push({ id: 'm' + (++M2_SEQ), storey: sid, a: m.a, b: m.b, ka: m.sa === 'furn' ? 'furnface' : 'face', kb: m.sb === 'furn' ? 'furnface' : 'face', free: true });
+      if (!got.length) { done(); app.toast(t('No faces around this point to measure between.')); return; }
+      for (const m of got) list.push({ id: 'm' + (++M2_SEQ), storey: sid, a: m.a, b: m.b, ka: m.sa === 'furn' ? 'furnface' : 'face', kb: m.sb === 'furn' ? 'furnface' : 'face', free: true, ver });
       this.measure = null;
-    } else if (!this.measure || this.measure.storey !== sid) {
-      this.measure = { a: snap, storey: sid };
+    } else if (!this.measure || this.measure.storey !== sid || this.measure.ver !== ver) {
+      this.measure = { a: snap, storey: sid, ver };
     } else {
       const a = this.measure.a;
       this.measure = null;
       if (V.dist(a.p, snap.p) < 0.002) { app.renderStageOverlays(); this.drawLabels(); this.drawOverlay(); return; }
-      list.push({ id: 'm' + (++M2_SEQ), storey: sid, a: a.p, b: snap.p, ka: a.kind, kb: snap.kind });
+      list.push({ id: 'm' + (++M2_SEQ), storey: sid, a: a.p, b: snap.p, ka: a.kind, kb: snap.kind, ver });
     }
     this.mHover = null;
     app.refreshMeasures();
@@ -155,7 +165,7 @@ Object.assign(PlanView.prototype, {
   /** the mouse moved (or a held finger slid) in the Measure tool: the snap mark and the line to it */
   measureHover(sp, pointerType) {
     const hit = this.measureAt(sp, pointerType);
-    this.mHover = hit ? { storey: hit.en.storey.id, snap: hit.snap } : null;
+    this.mHover = hit ? { storey: hit.en.storey.id, ver: hit.en.versionId, snap: hit.snap } : null;
     this.drawLabels(); this.drawOverlay();
   },
   /** draw the measures of each sheet (screen space): the session's while Measure is on, the kept ones always */
@@ -168,10 +178,10 @@ Object.assign(PlanView.prototype, {
       if (en.wallsOnly) continue;
       const sid = en.storey.id;
       for (const m of kept) if (m.storey === sid) this.measureLine(g, en, m.a, m.b, 'kept');
-      for (const m of live) if (m.storey === sid) this.measureLine(g, en, m.a, m.b, m.free ? 'free' : '');
+      for (const m of live) if (this.measureOn(en, m)) this.measureLine(g, en, m.a, m.b, m.free ? 'free' : '');
       if (print || app.tool !== 'measure') continue;
-      const pend = this.measure && this.measure.storey === sid ? this.measure.a : null;
-      const hv = this.mHover && this.mHover.storey === sid ? this.mHover.snap : null;
+      const pend = this.measure && this.measureOn(en, this.measure) ? this.measure.a : null;
+      const hv = this.mHover && this.measureOn(en, this.mHover) ? this.mHover.snap : null;
       if (pend && hv) this.measureLine(g, en, pend.p, hv.p, 'live');
       for (const sn of [pend, hv]) if (sn) this.measureMark(g, en, sn);
     }
@@ -209,7 +219,7 @@ Object.assign(PlanView.prototype, {
     const L = this.loupe;
     if (!L) return;
     const R = M2_LOUPE.r, k = M2_LOUPE.k;
-    const P = this.mHover ? (() => { const en = this.spec.entries.find(x => x.storey.id === this.mHover.storey && !x.wallsOnly); return en ? this.toScreen([this.mHover.snap.p[0] + en.offset[0], this.mHover.snap.p[1] + en.offset[1]]) : L.sp; })() : L.sp;
+    const P = this.mHover ? (() => { const en = this.spec.entries.find(x => !x.wallsOnly && this.measureOn(x, this.mHover)); return en ? this.toScreen([this.mHover.snap.p[0] + en.offset[0], this.mHover.snap.p[1] + en.offset[1]]) : L.sp; })() : L.sp;
     let cx = clamp(L.sp[0], R + 4, this.W - R - 4), cy = L.sp[1] - M2_LOUPE.up;
     if (cy < R + 4) cy = Math.min(this.H - R - 4, L.sp[1] + M2_LOUPE.up);
     if (!this._m2id) this._m2id = 'm2v' + (++M2_SEQ);
