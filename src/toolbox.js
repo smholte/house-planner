@@ -238,7 +238,7 @@ Object.assign(app, {
     for (const el of document.querySelectorAll('.tb-line')) el.textContent = this.tbText(j);
     const going = j && ['sent', 'waiting', 'working'].includes(j.state);
     // the browser no longer holds the permission and jobs are out: one click to look
-    const check = S.root && !S.box && S.jobs.some(x => ['sent', 'waiting', 'working', 'done'].includes(x.state));
+    const check = S.root && !S.box && S.jobs.some(x => !x.hidden && ['sent', 'waiting', 'working', 'done'].includes(x.state));
     if (!S.root || (!j && !check) || document.querySelector('#sheet-root .hps-dialog') || !this.tbAvailable()) { if (bar) bar.remove(); return; }
     const text = check ? t('Fresing Render may have sent something.') : this.tbText(j);
     if (!text) { if (bar) bar.remove(); return; }
@@ -247,7 +247,7 @@ Object.assign(app, {
     bar.append(h('span', { class: 'tb-ic', 'aria-hidden': 'true' }, icon('sun')), h('span', { class: 'tb-text', id: 'tb-text' }, text));
     if (check) bar.append(h('button', { class: 'btn sm primary', id: 'tb-check', onclick: async () => { if (await this.tbOpenBox(true)) this.tbTick(true); else this.tbBar(); } }, t('Check')));
     else if (going) bar.append(h('button', { class: 'btn sm', id: 'tb-stop', title: t('Ask Fresing Render to stop'), onclick: () => this.tbStop(j) }, t('Stop')));
-    if (!going || check) bar.append(h('button', { class: 'btn sm ghost', id: 'tb-close', 'aria-label': t('Close'), title: t('Close'), onclick: async () => { if (j) { j.hidden = true; await TbJobs.put(j); } S.jobs.forEach(x => { if (check) x.hidden = true; }); bar.remove(); } }, icon('close')));
+    if (!going || check) bar.append(h('button', { class: 'btn sm ghost', id: 'tb-close', 'aria-label': t('Close'), title: t('Close'), onclick: async () => { for (const x of S.jobs) if (x === j || (check && !x.hidden && ['sent', 'waiting', 'working', 'done'].includes(x.state))) { x.hidden = true; await TbJobs.put(x); } bar.remove(); } }, icon('close')));
   },
   async tbStop(j) {
     const box = await this.tbOpenBox(true);
