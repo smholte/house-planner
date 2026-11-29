@@ -269,6 +269,9 @@ function assetIdsOf(project, withBakes = true) {
   for (const d of project.docs || []) { if (d.asset) ids.push(d.asset); if (d.thumb) ids.push(d.thumb); }
   // photos of the bare walls (wallviews.js): the photo and its thumbnail
   for (const x of project.wallPhotos || []) { if (x && x.asset) ids.push(x.asset); if (x && x.thumb) ids.push(x.thumb); }
+  // the sample boards (samples.js): each sample's photo and thumbnail, each room's 3D picture
+  for (const x of project.samples || []) { if (x && x.photo) ids.push(x.photo); if (x && x.thumb) ids.push(x.thumb); }
+  for (const x of project.samplePics || []) if (x && x.asset) ids.push(x.asset);
   return ids;
 }
 
