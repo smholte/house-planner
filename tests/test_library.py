@@ -11,10 +11,12 @@ model in the web version's library.
 """
 import hashlib, io, json, os, shutil, struct, sys, tempfile, zipfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import json
 from common import *
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+N_SETS = len([it for it in json.load(open(os.path.join(ROOT, 'build', 'library', 'library.json')))['items'] if it['kind'] == 'tex'])   # (the 25 sets of the single file + the library's new ones, task 0066)
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import importlib.util
 _spec = importlib.util.spec_from_file_location('build_library', os.path.join(ROOT, 'tools', 'build-library.py'))
@@ -127,8 +129,8 @@ with sync_playwright() as p:
     load_pictures(pg, 'WoodFloor051', 'Tiles050', 'sky:day', 'sky:sunset')
     st = pg.evaluate("""() => { const T = window.__hp.TEXLIB, L = window.__hp.LIB;
       return { sets: Object.keys(T.data.sets).length, src: T.source, wood: T.px.get('WoodFloor051|color'), tiles: T.px.get('Tiles050|color'), sky: T.skyPx, fetched: L.fetched, items: L.items.size }; }""")
-    check('hosted: the pictures come from lib/ – 25 sets, the base sizes (512; the garden tiles\' colour 1024), skies at 1024',
-          st['sets'] == 25 and st['src'] == 'library' and st['wood'] == 512 and st['tiles'] == 1024 and st['sky'] == {'day': 1024, 'sunset': 1024}, st)
+    check('hosted: the pictures come from lib/ – every set of the library (the 25 of the single file + the new ones), the base sizes (512; the garden tiles\' colour 1024), skies at 1024',
+          st['sets'] == N_SETS and st['src'] == 'library' and st['wood'] == 512 and st['tiles'] == 1024 and st['sky'] == {'day': 1024, 'sunset': 1024}, st)
     pg.wait_for_timeout(1500)
     kept = pg.evaluate(LIBFILES)
     check('… what was fetched is kept on the device (database house-planner-lib)', kept >= st['fetched'] >= 78, (kept, st['fetched']))
@@ -136,13 +138,13 @@ with sync_playwright() as p:
     pg.reload(); pg.wait_for_function(READY, timeout=90000)
     pg.evaluate("() => window.__hp.TEXLIB.kept"); load_pictures(pg)
     st2 = pg.evaluate("() => ({ fetched: window.__hp.LIB.fetched, stored: window.__hp.LIB.stored, sets: Object.keys(window.__hp.TEXLIB.data.sets).length })")
-    check('second visit: the pictures from the device, none downloaded again', st2['fetched'] == 0 and st2['stored'] >= 78 and st2['sets'] == 25, st2)
+    check('second visit: the pictures from the device, none downloaded again', st2['fetched'] == 0 and st2['stored'] >= 78 and st2['sets'] == N_SETS, st2)
     man_req = [r.all_headers() for u, r in lib_reqs if u.endswith('lib/library.json')]
     check('… the list lib/library.json is asked again on every visit (never kept for good: no-cache)', len(man_req) >= 1 and any(x in (man_req[-1].get('cache-control', '') + man_req[-1].get('pragma', '')) for x in ('no-cache', 'max-age=0')), man_req[-1:])
     ctx.set_offline(True)
     pg.reload(); pg.wait_for_function(READY, timeout=90000)
     st3 = pg.evaluate("async () => { const H = window.__hp; await H.loadModelLib(); await H.TEXLIB.load(Object.keys(H.TEXLIB.data.sets).concat(['sky:day'])); return { sets: Object.keys(H.TEXLIB.data.sets).length, sky: H.TEXLIB.skyPx, models: !!H.MODELS.blob, fetched: H.LIB.fetched, pics: H.TEXLIB.stats().pictures }; }")
-    check('offline (network cut): the app, its pictures, skies and the furniture models from the device', st3['sets'] == 25 and st3['pics'] >= 78 and st3['sky'].get('day') == 1024 and st3['models'] and not pg.errors, (st3, pg.errors[:2]))
+    check('offline (network cut): the app, its pictures, skies and the furniture models from the device', st3['sets'] == N_SETS and st3['pics'] >= 78 and st3['sky'].get('day') == 1024 and st3['models'] and not pg.errors, (st3, pg.errors[:2]))
     ctx.set_offline(False)
 
     # safe pictures (the Pixel's PowerVR) win over a larger size; KTX2 since task 0010 as asked (with their first picture
@@ -155,6 +157,19 @@ with sync_playwright() as p:
     check('safe pictures: at most 512 px whatever is asked (KTX2 as asked – 0010); otherwise as asked; default 512 without KTX2',
           sf['safe'] == [512, True] and sf['not'] == [1024, True] and sf['dflt'] == [512, False], sf)
     check('… the size picked: the largest up to the size asked, else the smallest there is', sf['pick'] == [256, 1024, 1024], sf['pick'])
+
+    # PC high (task 0066): 2K pictures – the library has them, a set loaded asks the size of the level, phones keep 512
+    hi = pg.evaluate("""async () => { const H = window.__hp, S = H.Settings, it = H.libItem('WoodFloor051');
+      const pick = (w) => ['color', 'normal', 'rough'].map(k => H.libPick(it.maps[k], w).px);
+      S.values.safeTex = false; S.values.texSize = 2048; await H.texlibSettingsChanged();
+      const high = [H.TEXLIB.px.get('WoodFloor051|color'), H.TEXLIB.px.get('WoodFloor051|normal'), H.TEXLIB.px.get('WoodFloor051|rough')];
+      S.values.safeTex = true; await H.texlibSettingsChanged();
+      const safe = [H.TEXLIB.px.get('WoodFloor051|color'), H.TEXLIB.px.get('WoodFloor051|rough')];
+      S.values.safeTex = undefined; S.values.texSize = undefined; await H.texlibSettingsChanged();
+      return { sizes: it.maps.color.map(v => v.px), pick2k: pick(2048), pick512: pick(512), high, safe, back: H.TEXLIB.px.get('WoodFloor051|color') }; }""")
+    check('PC high (2048 asked): the library has 512 / 1024 / 2048 for a set and the 2K pictures are what is shown; safe pictures and the default stay at 512',
+          hi['sizes'] == [512, 1024, 2048] and hi['pick2k'] == [2048, 2048, 1024] and hi['pick512'] == [512, 512, 256] and hi['high'] == [2048, 2048, 1024]
+          and hi['safe'] == [512, 256] and hi['back'] == 512, hi)
 
     # KTX2 on the graphics card: the made-up house in 3D, before and after
     open_example(pg)

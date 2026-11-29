@@ -7,9 +7,11 @@ and tile by tile from the pictures in the chosen colours, plaster relief under t
 kitchen's marble worktop and wooden fronts, black metal for door handles and the sink, sofa fabric, grass, garden
 tiles, gravel, asphalt, tree bark. The hosted versions load them from the asset library lib/ (task 0009); the single file has them inside.
 PC (light) and phone (dark)."""
+import json
 from common import *
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+N_SETS = len([it for it in json.load(open(os.path.join(ROOT, 'build', 'library', 'library.json')))['items'] if it['kind'] == 'tex'])   # (the 25 sets of the single file + the library's new ones, task 0066)
 LIBS = """() => { const v = window.__hp.app.panes.find(p => p.kind === '3d').view; const out = {}; v.scene.traverse(o => { if (!o.isMesh) return;
   for (const m of [].concat(o.material)) { if (!m) continue; const ids = [m.userData && m.userData.lib, m.map && m.map.userData && m.map.userData.lib, m.normalMap && m.normalMap.userData && m.normalMap.userData.lib];
     for (const id of ids) if (id) out[id] = (out[id] || 0) + 1; } }); return out; }"""
@@ -24,7 +26,7 @@ with sync_playwright() as p:
     pg.wait_for_function(READY, timeout=60000)
     load_pictures(pg)     # (task 0021: each set is loaded when a 3D view asks for it – here all of them at once)
     info = pg.evaluate("() => { const T = window.__hp.TEXLIB; return [Object.keys(T.data.sets).length, Object.keys(T.sky), T.sky.day && T.sky.day.userData.avg, T.img.size]; }")
-    check('the material pictures arrive (hosted: from lib/): 25 sets, decoded', info[0] == 25 and info[3] >= 25 * 3, info)
+    check('the material pictures arrive (hosted: from lib/): every set of the library, decoded', info[0] == N_SETS and info[3] >= 25 * 3, info)
     check('… and the two skies (day, sunset), high dynamic range', sorted(info[1]) == ['day', 'sunset'] and info[2] > 0, info)
     open_example(pg)
     # (on the owner's build his floor is a photo of his own plank; here the library's oak, as the example had before)
