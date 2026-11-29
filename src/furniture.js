@@ -85,6 +85,86 @@ const FURN = Object.fromEntries(FURN_TYPES.map(t => [t.id, t]));
 const furnType = item => item.type === 'model' ? modelType(item) : (FURN[item.type] || FURN.box);
 const furnName = item => item.name || t(furnType(item).name);
 
+/* ───────── the realistic look (task 0072, realism plan 0013) ─────────
+   A catalogue piece draws in 3D as one of the free Poly Haven models (CC0, the library's 'l:ph-…', task 0051) where one
+   fits its type and its typed size: the model is stretched to w × d × h. The 2D symbol, the space check and the saved
+   piece stay as they were – the look is chosen at draw time, nothing new is saved. A piece whose size no model fits
+   (each axis within REAL_TOL of the model's own), a device without the library (the single file before Settings →
+   Library) and the choice Settings → 3D on this device → Furniture look: Simple keep the simple look below.
+   Per type: the models in order of preference (the best fit wins, the first on a tie), turn = degrees the model is
+   turned to face the piece's front, and why. Types not listed have no good model yet (for 0014 / a later round):
+   corner sofa, TV, rug, plant, bench, cot, wardrobe, office chair, the bathroom, the kitchen, ceiling light, floor lamp,
+   cars, box. */
+const FURN_REAL = {
+  sofa3: { why: 'three-seat sofas of the library; the first fits 2.2 m with its cushions stretched', models: [{ m: 'sofa_02' }, { m: 'sofa_03' }, { m: 'Sofa_01' }, { m: 'painted_wooden_sofa' }] },
+  sofa2: { why: 'the same sofas: a two-seat size fits Sofa 02 and Sofa 01 at their own length', models: [{ m: 'sofa_02' }, { m: 'Sofa_01' }, { m: 'sofa_03' }] },
+  armchair: { why: 'upholstered armchairs; the modern one first', models: [{ m: 'modern_arm_chair_01' }, { m: 'ArmChair_01' }, { m: 'mid_century_lounge_chair' }, { m: 'GreenChair_01' }] },
+  coffee: { why: 'low rectangular tables; the modern one is drawn lengthwise, so it is turned', models: [{ m: 'modern_coffee_table_01', turn: 90 }, { m: 'CoffeeTable_01' }, { m: 'modern_coffee_table_02' }, { m: 'industrial_coffee_table' }] },
+  sidetable: { why: 'a round side table on a stand; the square one for a lower size', models: [{ m: 'side_table_tall_01' }, { m: 'side_table_01' }] },
+  tvunit: { why: 'a long low cabinet (fits a longer, higher TV unit only)', models: [{ m: 'modern_wooden_cabinet' }] },
+  bookcase: { why: 'tall open shelves', models: [{ m: 'Shelf_01' }, { m: 'wooden_bookshelf_worn' }, { m: 'steel_frame_shelves_03' }] },
+  shelf: { why: 'open shelves (fit taller or wider sizes than the default)', models: [{ m: 'steel_frame_shelves_03' }, { m: 'Shelf_01' }, { m: 'painted_wooden_shelves' }] },
+  sideboard: { why: 'a low chest of drawers and cabinets', models: [{ m: 'WoodenTable_03' }, { m: 'modern_wooden_cabinet' }, { m: 'painted_wooden_cabinet' }] },
+  dtable: { why: 'rectangular dining tables on four legs', models: [{ m: 'painted_wooden_table' }, { m: 'wooden_table_02' }, { m: 'dining_table' }] },
+  rtable: { why: 'round tables on a centre stand', models: [{ m: 'round_wooden_table_01' }, { m: 'round_wooden_table_02' }] },
+  chair: { why: 'dining chairs without arms', models: [{ m: 'dining_chair_02' }, { m: 'painted_wooden_chair_01' }] },
+  stool: { why: 'bar stools', models: [{ m: 'bar_chair_round_01' }, { m: 'metal_stool_01' }, { m: 'metal_stool_03' }] },
+  bed2: { why: 'a double bed with posts (fits a higher bed end only)', models: [{ m: 'GothicBed_01' }] },
+  bed1: { why: 'a single iron bed frame with its mattress', models: [{ m: 'old_bed_frame' }] },
+  nightstand: { why: 'small bedside tables', models: [{ m: 'painted_wooden_nightstand' }, { m: 'ClassicNightstand_01' }] },
+  dresser: { why: 'chests of drawers', models: [{ m: 'WoodenTable_03' }, { m: 'GothicCommode_01' }, { m: 'painted_wooden_cabinet' }] },
+  desk: { why: 'a metal office desk (fits a long desk only)', models: [{ m: 'metal_office_desk' }] },
+  pendant: { why: 'pendant lamps on a cord', models: [{ m: 'modern_ceiling_lamp_01' }, { m: 'hanging_industrial_lamp' }] },
+};
+/** how far the typed size may be from a model's own, per axis (×/÷): 1.35 still looks like the model, stretched a little */
+const REAL_TOL = 1.35;
+/** the realistic models a catalogue piece could use: [{ key, info, turn, size: [w, d, h] as turned, score }] best first;
+ *  only models of the library on this device; score = the largest stretch of an axis, as a logarithm */
+function realCandidates(it) {
+  const R = FURN_REAL[it.type];
+  if (!R || it.type === 'model') return [];
+  const out = [];
+  R.models.forEach((c, i) => {
+    const key = 'l:ph-' + c.m, info = modelInfo(key);
+    if (!info || !info.size) return;
+    const s = info.size, size = c.turn ? [s[1], s[0], s[2]] : [s[0], s[1], s[2]];
+    const score = Math.max(...[it.w, it.d, it.h].map((v, k) => Math.abs(Math.log(Math.max(0.01, v) / Math.max(0.01, size[k])))));
+    out.push({ key, info, turn: c.turn || 0, size, score, i });
+  });
+  return out.sort((a, b) => a.score - b.score || a.i - b.i);
+}
+/** Furniture look on this device: Settings → 3D on this device (auto: the level's choice) */
+function furnLookReal(settings = (typeof app !== 'undefined' && app.settings) || {}) {
+  const v = settings.furnLook;
+  if (v === 'real') return true;
+  if (v === 'simple') return false;
+  return typeof levelKnobs === 'function' ? levelKnobs(settings).furnReal !== false : true;
+}
+/** the look a catalogue piece gets: { real: candidate | null, why: 'real' | 'look' (set to simple) | 'none' (no model
+ *  of its type) | 'lib' (not on this device) | 'size' (no model fits), best: the nearest candidate } */
+function realLook(it) {
+  if (!FURN_REAL[it.type] || it.type === 'model') return { real: null, why: 'none' };
+  const c = realCandidates(it);
+  if (!c.length) return { real: null, why: 'lib' };
+  if (c[0].score > Math.log(REAL_TOL)) return { real: null, why: 'size', best: c[0] };
+  if (!furnLookReal()) return { real: null, why: 'look', best: c[0] };
+  return { real: c[0], why: 'real', best: c[0] };
+}
+/** a catalogue piece as its realistic model, stretched to its size; null while the model is being read (the simple
+ *  look meanwhile: modelsLoaded draws it again) or when it can't be read */
+function realMesh(it, c) {
+  const tpl = libModelTemplate(c.key);
+  if (!tpl) return null;
+  const g = new THREE.Group(), box = new THREE.Group(), inner = tpl.clone(true);
+  inner.traverse(o => { if (o.isMesh) { o.userData.keep = true; o.castShadow = true; o.receiveShadow = true; } });
+  if (c.turn) inner.rotation.y = -c.turn * Math.PI / 180;
+  box.scale.set(Math.max(0.005, it.w), Math.max(0.005, it.h), Math.max(0.005, it.d));
+  box.add(inner);
+  g.add(box);
+  g.userData.real = c.key;
+  return g;
+}
+
 /** a new piece of a type, at x, y on a storey */
 function newFurniture(typeId, storey, x, y, rot = 0) {
   const T = FURN[typeId] || FURN.box;
@@ -414,6 +494,8 @@ function furnMesh(it, ceilingH, evening) {
   if (T.kind === 'krun') return runMesh(it, ceilingH, evening);
   if (T.kind === 'model') return modelMesh(it, ceilingH, evening);
   if (T.kind === 'modsofa') return renatoMesh(it);
+  const look = FURN_REAL[it.type] ? realLook(it) : null;
+  if (look && look.real) { const rm = realMesh(it, look.real); if (rm) return rm; }
   const g = new THREE.Group();
   // sofas: the real fabric picture (texlib.js) in the sofa's colour, on boxes whose UVs are in metres
   const fab = (T.kind === 'sofa' || T.kind === 'corner') && libSet('Fabric028');

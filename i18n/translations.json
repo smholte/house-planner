@@ -12718,5 +12718,49 @@
  "to {h}": [
   "tot {h}",
   "til {h}"
+ ],
+ "Furniture look": [
+  "Meubellook",
+  "Møbelutseende"
+ ],
+ "Realistic": [
+  "Realistisch",
+  "Realistisk"
+ ],
+ "Simple": [
+  "Eenvoudig",
+  "Enkel"
+ ],
+ "Realistic: sofas, beds, tables, chairs … from the catalogue drawn as the free Poly Haven models of the library, where one fits the size. Simple: the plain shapes – lighter for a phone.": [
+  "Realistisch: banken, bedden, tafels, stoelen … uit de catalogus getekend als de gratis Poly Haven-modellen van de bibliotheek, waar er een bij de maat past. Eenvoudig: de gewone vormen – lichter voor een telefoon.",
+  "Realistisk: sofaer, senger, bord, stoler … fra katalogen tegnet som de gratis Poly Haven-modellene i biblioteket, der en passer til størrelsen. Enkel: de vanlige formene – lettere for en telefon."
+ ],
+ "3D: realistic – “{m}” from Poly Haven, stretched to this size.": [
+  "3D: realistisch – „{m}” van Poly Haven, op deze maat gerekt.",
+  "3D: realistisk – «{m}» fra Poly Haven, strukket til denne størrelsen."
+ ],
+ "3D: simple look – no realistic model fits this size. Nearest: “{m}” ({s}).": [
+  "3D: eenvoudig – geen realistisch model past bij deze maat. Dichtstbij: „{m}” ({s}).",
+  "3D: enkelt utseende – ingen realistisk modell passer til denne størrelsen. Nærmest: «{m}» ({s})."
+ ],
+ "3D: simple look (Settings → 3D on this device → Furniture look).": [
+  "3D: eenvoudig (Instellingen → 3D op dit apparaat → Meubellook).",
+  "3D: enkelt utseende (Innstillinger → 3D på denne enheten → Møbelutseende)."
+ ],
+ "3D: simple look – the realistic models are in the library, which is not on this device.": [
+  "3D: eenvoudig – de realistische modellen zitten in de bibliotheek, en die staat niet op dit apparaat.",
+  "3D: enkelt utseende – de realistiske modellene ligger i biblioteket, som ikke er på denne enheten."
+ ],
+ "Take the size of the nearest realistic model, so it shows realistic in 3D": [
+  "Neem de maat van het dichtstbijzijnde realistische model over, zodat het in 3D realistisch wordt",
+  "Bruk størrelsen til den nærmeste realistiske modellen, så den vises realistisk i 3D"
+ ],
+ "Realistic size": [
+  "Realistische maat",
+  "Realistisk størrelse"
+ ],
+ "Colour (2D and the simple look only)": [
+  "Kleur (alleen 2D en de eenvoudige look)",
+  "Farge (bare 2D og det enkle utseendet)"
  ]
 }
