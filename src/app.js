@@ -1,9 +1,20 @@
 /* ───────────── app.js — the controller: screens, views, editing, undo ───────────── */
 
-/** the other Fresing tools (More tools in the top bar of the projects page): [name, address, short line]. A new tool = one line. */
-const FRESING_TOOLS = [
-  ['Fresing Render', 'https://smholte.github.io/CAD-render-animation/', 'Pictures and videos from STEP models'],
-];
+/** Fresing's one list of tools (task 0071): copied UNCHANGED from smholte/Fresing brand/fresing-tools.md, copy dated below.
+ *  More tools shows every tool except House Planner. A newer list from the Fresing lead replaces this block. */
+const FRESING_LIST = {
+  "list": "fresing-tools",
+  "date": "2026-11-29",
+  "home": { "name": "Fresing", "url": "https://fresing.nl" },
+  "tools": [
+    { "id": "fresing-render", "name": "Fresing Render", "mark": "Fr",
+      "description": "Photo-realistic renders and animations of large STEP assemblies",
+      "url": "https://smholte.github.io/CAD-render-animation/" },
+    { "id": "house-planner", "name": "House Planner", "mark": null,
+      "description": "Plan a new-build house offline, on phone and PC",
+      "url": "https://smholte.github.io/house-planner/" }
+  ]
+};
 
 const app = new (class App extends Emitter {
   constructor() {
@@ -231,7 +242,7 @@ const app = new (class App extends Emitter {
   fresingBar() {
     const ul = $('#fmore-list');
     ul.textContent = '';
-    for (const [name, url, note] of FRESING_TOOLS) ul.appendChild(h('li', null, h('a', { href: url, target: '_blank', rel: 'noopener' }, name, h('span', null, note))));
+    for (const t of FRESING_LIST.tools) if (t.id !== 'house-planner') ul.appendChild(h('li', null, h('a', { href: t.url, target: '_blank', rel: 'noopener' }, t.name, h('span', null, t.description))));  // descriptions stay English: Fresing's master texts
     $('#fbar-help').onclick = () => this.helpOverlay();
     document.addEventListener('click', e => { const d = $('#fmore'); if (d.open && !d.contains(e.target)) d.open = false; });
   }

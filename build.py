@@ -350,7 +350,7 @@ for pub, own in (HOUSE_CFG or {}).get('texts', []):
     index_src = index_src.replace(pub, own)
 def fresing_logos(html):
     """task 0049: the Fresing logos of the projects page's top bar (src/brand/, Fresing's own files, unchanged) as data addresses"""
-    for key, name in (('__LOGO_COMPACT__', 'compact'), ('__LOGO_FULL__', 'full')):
+    for key, name in (('__LOGO_COMPACT__', 'compact'),):  # task 0071: the compact master logo on every width
         svg = open(os.path.join(SRC, 'brand', 'fresing-logo_%s_reversed.svg' % name), 'rb').read()
         html = html.replace(key, 'data:image/svg+xml;base64,' + base64.b64encode(svg).decode())
     return html

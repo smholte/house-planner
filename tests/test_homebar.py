@@ -14,13 +14,18 @@ def run(phone, theme):
         check(tag + 'the Fresing bar is on the projects page, dark', r['vis'] and r['bg'] == 'rgb(26, 32, 39)', r)
         check(tag + 'the logo links to fresing.nl in a new tab', r['href'].startswith('https://fresing.nl') and r['target'] == '_blank' and r['logo'].startswith('data:image/svg+xml'), r)
         check(tag + 'the bar fits the width (no sideways scroll)', r['scroll'] <= 0, r)
-        if phone:
-            check(tag + 'the phone gets the compact logo', pg.evaluate("() => document.querySelector('.fbar-logo img').currentSrc") == pg.evaluate("() => document.querySelector('.fbar-logo source').srcset"))
+        w = pg.evaluate("() => { const i = document.querySelector('.fbar-logo img'); return [i.getBoundingClientRect().width, i.currentSrc]; }")
+        check(tag + 'the compact logo is at least 96 px wide', w[0] >= 96, w)
+        import base64, hashlib
+        want = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'brand', 'fresing-logo_compact_reversed.svg'), 'rb').read()
+        check(tag + 'the logo is the Fresing master file, unchanged', hashlib.sha256(want).hexdigest() == '8b1c71e588e9b28505ae57061731462776d508e237f8af64b13a3265bc9813ae' and base64.b64decode(w[1].split(',', 1)[1]) == want)
+        sp = pg.evaluate("() => { const l = document.querySelector('.fbar-logo'), i = l.querySelector('img'), a = l.getBoundingClientRect(), b = i.getBoundingClientRect(); return Math.min(b.left - a.left, b.top - a.top, a.right - b.right, a.bottom - b.bottom); }")
+        check(tag + 'clear space round the logo >= 5.4 % of its width', sp >= 0.054 * w[0] - 0.01, sp)
         check(tag + 'House Planner is marked as the current tool', 'House Planner' in pg.inner_text('.ftool.here') or phone)
         # More tools
         tap('#fmore summary'); pg.wait_for_timeout(200)
         links = pg.evaluate("() => [...document.querySelectorAll('#fmore-list a')].map(a => [a.textContent, a.href, a.target])")
-        check(tag + 'More tools opens and lists Fresing Render (new tab)', pg.evaluate("() => document.querySelector('#fmore').open") and len(links) == 1 and 'Fresing Render' in links[0][0] and links[0][1].startswith('https://smholte.github.io/CAD-render-animation') and links[0][2] == '_blank', links)
+        check(tag + 'More tools opens and lists Fresing Render (new tab)', pg.evaluate("() => document.querySelector('#fmore').open") and len(links) == 1 and 'Fresing Render' in links[0][0] and 'Photo-realistic renders and animations of large STEP assemblies' in links[0][0] and links[0][1] == 'https://smholte.github.io/CAD-render-animation/' and links[0][2] == '_blank' and not any('House Planner' in l[0] for l in links), links)
         inside = pg.evaluate("() => { const r = document.querySelector('#fmore-list').getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth; }")
         check(tag + 'the menu stays on the screen', inside)
         (pg.touchscreen.tap(8, 800) if phone else pg.mouse.click(5, 700)); pg.wait_for_timeout(200)
