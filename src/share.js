@@ -92,6 +92,8 @@ Object.assign(app, {
     if (!o.drawings) c.underlays = {};
     // what things cost stays at home, and so do the documents (quotes, drawings with your name)
     delete c.budget;
+    // (task 0063: … and so do the furniture's prices – the viewer sees the orders' states and dates, never what they cost)
+    for (const l of c.furniture.layouts) for (const f of l.items) if (f.shop) { delete f.shop.price; delete f.shop.paid; }
     delete c.docs;
     // baked light is far too big for a page to look at (task 0032), and the scenes sent to Fresing Render stay at home
     for (const v of c.versions) delete v.bake;

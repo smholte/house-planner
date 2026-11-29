@@ -134,6 +134,14 @@ The modules of the owner's own house (its plot, neighbourhood, documents …) ar
     src/tasks.js     task board: project.tasks {phases [{id, name, steps [{id, name, who}]}] (default = the work
                      schedule), cells {'roomId|stepId': {s todo | doing | done | skip, who, date, note}}};
                      roomProgress(), colorBy 'progress' on the plan
+    src/orders.js    Orders (task 0063): ordersFor(p, version, layout, kitchenPartsData) = one line per thing to buy – the
+                     quantities' materials (rids = their rooms; paint in buckets, ORD_PACK), the budget's own items, the
+                     kitchen parts list's appliances / sink / tap / worktop, the layout's furniture. No second store: the
+                     state lives on the budget item (mat key, or src 'k|run|part|n' for a kitchen part; made at the first
+                     change) or on the piece's f.shop. Optional fields: status 'delivered', dates {ordered, delivered,
+                     paid}, need, step (task-board step; default ORD_STEP by material), qtyHand + qtyAt (an amount by
+                     hand and the quantities' amount then: the difference shows), pack, out (left out), note. Needed by =
+                     need, else the first date of the step on the board in the line's rooms. Viewer: no prices.
     src/edit.js      drawing and editing (session 4): rooms follow the walls (roomAnchors / followRooms around a wall
                      change; settings.roomFollow), dimension chains (dimChain: wall length, openings and the gaps between;
                      tap a number → <input class="dim-input"> → app.applyDim), several at once (selection {type: 'multi',

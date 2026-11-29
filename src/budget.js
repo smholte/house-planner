@@ -4,11 +4,12 @@
 
    project.budget = { total, cats: [{ id, name, budget }], items: [{ id, cat, name, qty, unit, price (per unit),
    mat (a material key from the quantities: the amount then follows the version), paid, status, store, link,
-   photo (asset id), note, ver (null: every version; or one version id), room }] }
+   photo (asset id), note, ver (null: every version; or one version id), room,
+   and for the orders (task 0063, orders.js): dates, need, step, qtyHand, qtyAt, pack, out, src }] }
    The furniture of the active layout is counted in its own line, from the shopping list. */
 
 const BUDGET_CATS = [['kitchen', 'Kitchen'], ['bath', 'Bathroom and toilet'], ['floors', 'Floors'], ['walls', 'Walls and paint'], ['elec', 'Electrics'], ['heat', 'Heating and ventilation'], ['furniture', 'Furniture'], ['tools', 'Tools'], ['other', 'Other']];
-const BUDGET_STATUS = [['idea', 'Idea'], ['planned', 'Planned'], ['ordered', 'Ordered'], ['paid', 'Paid']];
+const BUDGET_STATUS = [['idea', 'Idea'], ['planned', 'Planned'], ['ordered', 'Ordered'], ['delivered', 'Delivered'], ['paid', 'Paid']];
 /** where a material from the quantities goes in the budget */
 const MAT_CAT = { paint: 'walls', primer: 'walls', pre: 'walls', vlies: 'walls', paper: 'walls', mural: 'walls', tiles: 'bath', ceil: 'walls', floor: 'floors', skirt: 'floors', kit: 'walls', pt: 'elec' };
 
@@ -20,7 +21,9 @@ function budgetOf(p) {
 function itemAmount(it, ver, matsOf) {
   if (it.ver && ver && it.ver !== ver.id) return null;
   let qty = it.qty ?? 1;
-  if (it.mat) { const m = matsOf(ver).find(x => x.key === it.mat); qty = m ? m.amount : 0; }
+  // (task 0063: an amount the owner changed by hand stays; a pack size counts whole packs, the price is then per pack)
+  if (it.mat) { const m = matsOf(ver).find(x => x.key === it.mat); qty = it.qtyHand != null ? it.qtyHand : m ? m.amount : 0; if (it.pack > 0) qty = Math.ceil(qty / it.pack - 1e-9); }
+  else if (it.src && it.qtyHand != null) qty = it.qtyHand;
   return { qty, total: (qty || 0) * (it.price || 0) };
 }
 const itemPaid = (it, total) => it.paid != null ? it.paid : it.status === 'paid' ? total : 0;
@@ -36,6 +39,7 @@ function budgetFor(p, ver) {
     if (!a) continue;
     const c = catOf(it.cat);
     const paid = itemPaid(it, a.total);
+    if (it.out) { c.lines.push({ it, qty: a.qty, total: a.total, paid: 0, out: true }); continue; }
     c.lines.push({ it, qty: a.qty, total: a.total, paid });
     if (it.status !== 'idea') c.planned += a.total;
     c.paid += paid;
@@ -105,10 +109,10 @@ Object.assign(app, {
             continue;
           }
           const it = L.it, ph = it.photo && Assets.get(it.photo);
-          list.appendChild(h('button', { class: 'bud-line' + (it.status === 'idea' ? ' idea' : ''), 'data-item': it.id, onclick: () => this.budgetItemDialog(it).then(paint) },
+          list.appendChild(h('button', { class: 'bud-line' + (it.status === 'idea' || it.out ? ' idea' : ''), 'data-item': it.id, onclick: () => this.budgetItemDialog(it).then(paint) },
             h('span', { class: 'bud-thumb' }, ph ? h('img', { src: ph.url, alt: '' }) : icon(it.mat ? 'table' : 'cart')),
             h('span', { class: 'bud-l1' }, h('strong', null, it.name || t('Item')),
-              h('small', null, [it.mat ? `${fmtQty(L.qty)} ${it.unit || ''} × ${fmtEuro(it.price || 0)}` : (L.qty !== 1 ? `${fmtQty(L.qty)} × ${fmtEuro(it.price || 0)}` : ''), it.store, it.ver ? t('only in “{v}”', { v: (getVersion(p, it.ver) || {}).name || '?' }) : ''].filter(Boolean).join(' · '))),
+              h('small', null, [it.out ? t('Left out of the orders') : '', it.mat ? `${fmtQty(L.qty)} ${it.pack > 0 ? '× ' + String(it.pack).replace('.', ',') + ' ' + (it.unit || '') : it.unit || ''} × ${fmtEuro(it.price || 0)}` : (L.qty !== 1 ? `${fmtQty(L.qty)} × ${fmtEuro(it.price || 0)}` : ''), it.store, it.ver ? t('only in “{v}”', { v: (getVersion(p, it.ver) || {}).name || '?' }) : ''].filter(Boolean).join(' · '))),
             h('span', { class: 'bud-amt num' }, fmtEuro(L.total), h('small', { class: 'st-' + (it.status || 'planned') }, it.status === 'paid' || L.paid >= L.total && L.total > 0 ? t('paid') : L.paid ? t('{p} paid', { p: fmtEuro(L.paid) }) : t((BUDGET_STATUS.find(s => s[0] === (it.status || 'planned')) || [])[1] || '')))));
         }
         if (cc) for (const L of cc.lines) if (L.it && !c.lines.some(x => x.it && x.it.id === L.it.id)) list.appendChild(h('div', { class: 'bud-line other' }, h('span', { class: 'bud-thumb' }, icon('layers')), h('span', { class: 'bud-l1' }, h('strong', null, L.it.name), h('small', null, t('only in “{v}”', { v: cmpV.name }))), h('span', { class: 'bud-amt num' }, fmtEuro(L.total))));
@@ -122,10 +126,12 @@ Object.assign(app, {
       close = c;
       // the buttons below keep the sheet open
       const foot = d.querySelector('.dlg-foot');
+      if (this.ordersSheet) foot.prepend(h('button', { class: 'btn', id: 'bud-orders', onclick: () => { close('orders'); } }, icon('cart'), t('Orders')));
       foot.prepend(h('button', { class: 'btn', id: 'bud-add-mat', onclick: () => this.budgetFromMaterials().then(paint) }, icon('table'), t('From the materials')));
       foot.prepend(h('button', { class: 'btn primary', id: 'bud-add', onclick: () => this.budgetItemDialog(null).then(paint) }, icon('plus'), t('Add an item')));
     }, actions: [{ label: t('Spreadsheet (.csv)'), value: 'csv', icon: 'download' }] });
     if (v === 'csv') this.budgetCsv();
+    if (v === 'orders') this.ordersSheet();
   },
 
   setBudget(fn) {
@@ -170,7 +176,7 @@ Object.assign(app, {
         } }, icon('camera'), a ? t('Other photo') : t('Add a photo')), a ? h('button', { class: 'btn sm ghost', onclick: () => { d.photo = null; paintPhoto(); } }, icon('close'), t('Remove')) : null));
     };
     paintPhoto();
-    const fromMat = d.mat ? h('p', { class: 'note-muted bi-mat' }, icon('table'), t('The amount comes from the quantities of the version you look at.')) : null;
+    const fromMat = d.mat ? h('p', { class: 'note-muted bi-mat' }, icon('table'), d.qtyHand != null ? t('Amount changed by hand in Orders: {n} {u}', { n: fmtQty(d.qtyHand), u: d.unit || '' }) : t('The amount comes from the quantities of the version you look at.')) : null;
     body.append(
       field(t('What'), name, 'bi-name'),
       h('div', { class: 'field-row' }, field(t('Category'), cat, 'bi-cat'), field(t('Room'), room, 'bi-room')),
@@ -189,8 +195,9 @@ Object.assign(app, {
     d.name = name.value.trim() || t('Item');
     d.cat = cat.value; this._budCat = d.cat;
     d.room = room.value || null; d.ver = ver.value || null;
-    if (!d.mat) { d.qty = parseMoney(qty.value) ?? 1; d.unit = unit.value.trim(); }
+    if (!d.mat) { const q = parseMoney(qty.value) ?? 1; if (d.src && q !== d.qty) { delete d.qtyHand; delete d.qtyAt; } d.qty = q; d.unit = unit.value.trim(); }
     d.price = parseMoney(price.value); d.paid = parseMoney(paid.value);
+    if (typeof ordSetState === 'function' && (d.status || 'planned') !== ((it && it.status) || 'planned')) { const s = d.status === 'planned' ? 'todo' : d.status; if (s !== 'idea') { const o = d.out; ordSetState(d, s, false, todayStamp()); if (o) d.out = o; } }
     d.store = store.value.trim(); d.link = link.value.trim(); d.note = note.value;
     this.setBudget(b => { const i = b.items.findIndex(x => x.id === d.id); if (i >= 0) b.items[i] = d; else b.items.push(d); });
   },

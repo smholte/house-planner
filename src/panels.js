@@ -538,6 +538,7 @@ Object.assign(app, {
       { label: t('Quantities and materials…'), icon: 'table', fn: () => this.quantitiesSheet() },
       { label: t('Kitchen parts list…'), icon: 'table', id: 'mi-kparts', fn: () => this.kitchenPartsSheet() },
       { label: t('Budget…'), icon: 'euro', fn: () => this.budgetSheet() },
+      { label: t('Orders…'), icon: 'cart', id: 'mi-orders', fn: () => this.ordersSheet() },
       { label: t('Task board…'), icon: 'board', fn: () => this.tasksSheet() },
       { label: t('Documents (PDFs and pictures)…'), icon: 'doc', id: 'mi-docs', fn: () => this.documentsSheet() },
       { label: t('Drawings: façades and sections…'), icon: 'ruler', fn: () => this.drawingsSheet() },
