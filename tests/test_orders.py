@@ -114,7 +114,8 @@ with sync_playwright() as p:
     check('the "to order this week" note on top', pg.is_visible('#ord-soon') and str(len(keys)) in pg.inner_text('#ord-soon'))
     pg.select_option('#ord-show', 'all'); pg.wait_for_timeout(300)
     # furniture: shop + status on the piece's shopping list
-    sofa = next(x for x in kinds['furn'] if x['name'].startswith('Sofa'))
+    # (a sofa in the made-up house; on another house the first piece that stands in a room)
+    sofa = next((x for x in kinds['furn'] if x['name'].startswith('Sofa')), None) or next(x for x in kinds['furn'] if x['rids'])
     pg.click(ROW(sofa['key']) + ' .ord-main'); pg.wait_for_selector('#ol-store')
     pg.fill('#ol-store', 'IKEA'); pg.fill('#ol-price', '899'); pg.fill('#ol-note', 'Delivery in 6 weeks'); pg.click('#ol-status button[data-k="ordered"]'); save_line(pg)
     f = pg.evaluate("(id) => window.__hp.app.activeLayout().items.find(f => f.id === id).shop", sofa['key'][2:])
