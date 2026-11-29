@@ -152,9 +152,10 @@ def kitchen(p, phone, theme):
     check(f'{tag}: Close off under the worktop switches it off', pg.evaluate(U0, fid).get('blind') is False, pg.evaluate(U0, fid))
     make_unit('ovens')
     # covers: btn:Add an appliance
-    a0 = len(pg.evaluate(U0, fid).get('apps') or [1, 2])
+    ROWS = "() => document.querySelectorAll('.kit-apps .run-row').length"
+    a0 = pg.evaluate(ROWS)
     press(pg, phone, '.inspector button:has-text("Add an appliance")')
-    check(f'{tag}: Add an appliance adds a row', len(pg.evaluate(U0, fid).get('apps') or []) == a0 + 1, pg.evaluate(U0, fid))
+    check(f'{tag}: Add an appliance adds a row', pg.evaluate(ROWS) == a0 + 1 and a0 >= 1, pg.evaluate(U0, fid))
     make_unit('base')
     # covers: btn:Wall cabinet above
     press(pg, phone, '.inspector button:has-text("Wall cabinet above")')
