@@ -57,6 +57,8 @@ def run(p, phone):
     pg.locator('.model-card[data-model="l:ph-sofa_02"]').scroll_into_view_if_needed()
     pg.wait_for_function("() => { const i = document.querySelector('.model-card[data-model=\"l:ph-sofa_02\"] img'); return i && i.src.startsWith('blob:'); }", timeout=60000)
     check(f'{tag}: Living room shows the sofa with its picture from the library', True)
+    credit = pg.evaluate("() => { const a = document.querySelector('.lib-credit a'); return a ? [a.textContent, a.href, a.getBoundingClientRect().width] : null; }")
+    check(f'{tag}: "Powered by Poly Haven" under the list, linking to polyhaven.com', bool(credit) and credit[0] == 'Powered by Poly Haven' and credit[1].startswith('https://polyhaven.com') and credit[2] > 20, credit)
     pg.screenshot(path=SHOTS + f'polyhaven-{tag.lower()}.png')
     press('.model-card[data-model="l:ph-sofa_02"]'); pg.wait_for_timeout(800)
     it = pg.evaluate(ITEMS)[-1]

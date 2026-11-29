@@ -592,6 +592,8 @@ Object.assign(app, {
       k === 'all' ? t('All') : t(libRoomLabel(k)), h('span', { class: 'note-muted' }, ' ' + (k === 'all' ? all.length : all.filter(i => i.room === k).length))))));
     const shown = room === 'all' ? all : all.filter(i => i.room === room);
     for (const c of this.modelCards(shown, onPick)) grid.appendChild(c);
+    // (Poly Haven asks for a visible credit near its content; the API terms, task 0053)
+    if (shown.some(i => i.credit && /poly ?haven/i.test(i.credit.source))) grid.appendChild(h('p', { class: 'note-muted lib-credit' }, h('a', { href: 'https://polyhaven.com', target: '_blank', rel: 'noopener' }, t('Powered by Poly Haven'))));
   },
   libModels(cat, q) {
     const out = [];
