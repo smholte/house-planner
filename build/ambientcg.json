@@ -1,0 +1,703 @@
+{
+ "source": "ambientCG (ambientcg.com), CC0",
+ "levels": [
+  512,
+  1024,
+  2048
+ ],
+ "existing": {
+  "Asphalt033": {
+   "added": {
+    "color": [
+     1024,
+     2048
+    ],
+    "normal": [
+     1024,
+     2048
+    ],
+    "rough": [
+     512,
+     1024
+    ]
+   },
+   "bytes": 3444503,
+   "colour_diff": 0.0001
+  },
+  "Bark012": {
+   "added": {
+    "color": [
+     1024,
+     2048
+    ],
+    "normal": [
+     1024,
+     2048
+    ],
+    "rough": [
+     512,
+     1024
+    ]
+   },
+   "bytes": 4268340,
+   "colour_diff": 0.0
+  },
+  "Carpet003": {
+   "added": {
+    "color": [
+     1024,
+     2048
+    ],
+    "normal": [
+     1024,
+     2048
+    ],
+    "rough": [
+     512,
+     1024
+    ]
+   },
+   "bytes": 4253654,
+   "colour_diff": 0.0001
+  },
+  "Concrete014": {
+   "added": {
+    "color": [
+     1024,
+     2048
+    ],
+    "normal": [
+     1024,
+     2048
+    ],
+    "rough": [
+     512,
+     1024
+    ]
+   },
+   "bytes": 2811517,
+   "colour_diff": 0.0002
+  },
+  "Concrete016": {
+   "added": {
+    "color": [
+     1024,
+     2048
+    ],
+    "normal": [
+     1024,
+     2048
+    ],
+    "rough": [
+     512,
+     1024
+    ]
+   },
+   "bytes": 2669809,
+   "colour_diff": 0.0
+  },
+  "Concrete034": {
+   "added": {
+    "color": [
+     1024,
+     2048
+    ],
+    "normal": [
+     1024,
+     2048
+    ],
+    "rough": [
+     512,
+     1024
+    ]
+   },
+   "bytes": 905493,
+   "colour_diff": 0.0
+  },
+  "Fabric028": {
+   "added": {
+    "color": [
+     1024,
+     2048
+    ],
+    "normal": [
+     1024,
+     2048
+    ],
+    "rough": [
+     512,
+     1024
+    ]
+   },
+   "bytes": 3885097,
+   "colour_diff": 0.0006
+  },
+  "Grass005": {
+   "added": {
+    "color": [
+     1024,
+     2048
+    ],
+    "normal": [
+     1024,
+     2048
+    ],
+    "rough": [
+     512,
+     1024
+    ]
+   },
+   "bytes": 4194518,
+   "colour_diff": 0.0
+  },
+  "Ground048": {
+   "added": {
+    "color": [
+     1024,
+     2048
+    ],
+    "normal": [
+     1024,
+     2048
+    ],
+    "rough": [
+     512,
+     1024
+    ]
+   },
+   "bytes": 5029415,
+   "colour_diff": 0.0
+  },
+  "Ground062L": {
+   "added": {
+    "color": [
+     1024,
+     2048
+    ],
+    "normal": [
+     1024,
+     2048
+    ],
+    "rough": [
+     512,
+     1024
+    ]
+   },
+   "bytes": 4616735,
+   "colour_diff": 0.0001
+  },
+  "Marble021": {
+   "added": {
+    "color": [
+     1024,
+     2048
+    ],
+    "normal": [
+     1024,
+     2048
+    ],
+    "rough": [
+     512,
+     1024
+    ]
+   },
+   "bytes": 671587,
+   "colour_diff": 0.0001
+  },
+  "Metal028": {
+   "added": {
+    "color": [
+     1024,
+     2048
+    ],
+    "normal": [
+     1024,
+     2048
+    ],
+    "rough": [
+     512,
+     1024
+    ],
+    "metal": [
+     512,
+     1024
+    ]
+   },
+   "bytes": 2186629,
+   "colour_diff": 0.0001
+  },
+  "Metal048A": {
+   "added": {
+    "color": [
+     1024,
+     2048
+    ],
+    "normal": [
+     1024,
+     2048
+    ],
+    "rough": [
+     512,
+     1024
+    ],
+    "metal": [
+     512,
+     1024
+    ]
+   },
+   "bytes": 239638,
+   "colour_diff": 0.0001
+  },
+  "Planks026A": {
+   "added": {
+    "color": [
+     1024,
+     2048
+    ],
+    "normal": [
+     1024,
+     2048
+    ],
+    "rough": [
+     512,
+     1024
+    ]
+   },
+   "bytes": 2245875,
+   "colour_diff": 0.0001
+  },
+  "RoofingTiles013A": {
+   "added": {
+    "color": [
+     1024,
+     2048
+    ],
+    "normal": [
+     1024,
+     2048
+    ],
+    "rough": [
+     512,
+     1024
+    ]
+   },
+   "bytes": 886040,
+   "colour_diff": 0.0
+  },
+  "Tiles049": {
+   "added": {
+    "color": [
+     1024,
+     2048
+    ],
+    "normal": [
+     1024,
+     2048
+    ],
+    "rough": [
+     512,
+     1024
+    ]
+   },
+   "bytes": 2062410,
+   "colour_diff": 0.0002
+  },
+  "Tiles050": {
+   "added": {
+    "color": [
+     2048
+    ],
+    "normal": [
+     1024,
+     2048
+    ],
+    "rough": [
+     512,
+     1024
+    ]
+   },
+   "bytes": 2017156,
+   "colour_diff": 0.0004
+  },
+  "Tiles052": {
+   "added": {
+    "color": [
+     1024,
+     2048
+    ],
+    "normal": [
+     1024,
+     2048
+    ],
+    "rough": [
+     512,
+     1024
+    ]
+   },
+   "bytes": 2249739,
+   "colour_diff": 0.0001
+  },
+  "Tiles107": {
+   "added": {
+    "color": [
+     1024,
+     2048
+    ],
+    "normal": [
+     1024,
+     2048
+    ],
+    "rough": [
+     512,
+     1024
+    ]
+   },
+   "bytes": 608458,
+   "colour_diff": 0.0002
+  },
+  "Wood012": {
+   "added": {
+    "color": [
+     1024,
+     2048
+    ],
+    "normal": [
+     1024,
+     2048
+    ],
+    "rough": [
+     512,
+     1024
+    ]
+   },
+   "bytes": 1382608,
+   "colour_diff": 0.0001
+  },
+  "Wood048": {
+   "added": {
+    "color": [
+     1024,
+     2048
+    ],
+    "normal": [
+     1024,
+     2048
+    ],
+    "rough": [
+     512,
+     1024
+    ]
+   },
+   "bytes": 2392128,
+   "colour_diff": 0.0002
+  },
+  "Wood050": {
+   "added": {
+    "color": [
+     1024,
+     2048
+    ],
+    "normal": [
+     1024,
+     2048
+    ],
+    "rough": [
+     512,
+     1024
+    ]
+   },
+   "bytes": 2326450,
+   "colour_diff": 0.0001
+  },
+  "Wood078": {
+   "added": {
+    "color": [
+     1024,
+     2048
+    ],
+    "normal": [
+     1024,
+     2048
+    ],
+    "rough": [
+     512,
+     1024
+    ]
+   },
+   "bytes": 2935162,
+   "colour_diff": 0.0001
+  },
+  "WoodFloor051": {
+   "added": {
+    "color": [
+     1024,
+     2048
+    ],
+    "normal": [
+     1024,
+     2048
+    ],
+    "rough": [
+     512,
+     1024
+    ]
+   },
+   "bytes": 1313513,
+   "colour_diff": 0.0001
+  }
+ },
+ "new": {
+  "PavingStones142": {
+   "role": "pavers-grey",
+   "why": "outside: grey concrete pavers",
+   "size": 0.6,
+   "size_from": "guess (ambientCG gives none)",
+   "tags": [
+    "142",
+    "city",
+    "dark",
+    "floor",
+    "grey",
+    "medival",
+    "paved",
+    "pavement",
+    "paving",
+    "stone",
+    "stones"
+   ],
+   "name": "Paving Stones 142",
+   "bytes": 3190252
+  },
+  "PavingStones114": {
+   "role": "pavers-clay",
+   "why": "outside: herringbone clay pavers",
+   "size": 1.6,
+   "size_from": "ambientCG dimensions",
+   "tags": [
+    "114",
+    "herringbone",
+    "orange",
+    "paving",
+    "stones"
+   ],
+   "name": "Paving Stones 114",
+   "bytes": 2681741
+  },
+  "PavingStones153": {
+   "role": "pavers-clay-2",
+   "why": "outside: second clay paver",
+   "size": 0.6,
+   "size_from": "guess (ambientCG gives none)",
+   "tags": [
+    "153",
+    "medieval",
+    "paving",
+    "pavingstones153",
+    "small",
+    "stones"
+   ],
+   "name": "Paving Stones 153",
+   "bytes": 1370661
+  },
+  "WoodSiding008": {
+   "role": "cladding",
+   "why": "outside: white wood / fibre-cement cladding",
+   "size": 1.0,
+   "size_from": "guess (ambientCG gives none)",
+   "tags": [
+    "8",
+    "dark",
+    "grunge",
+    "moss",
+    "nails",
+    "planks",
+    "siding",
+    "wall",
+    "wood"
+   ],
+   "name": "Wood Siding 008",
+   "bytes": 2252661
+  },
+  "Gravel043": {
+   "role": "gravel",
+   "why": "outside: gravel (grind)",
+   "size": 1.6,
+   "size_from": "ambientCG dimensions",
+   "tags": [
+    "043",
+    "43",
+    "fine",
+    "grained",
+    "granular",
+    "gravel",
+    "gravel043",
+    "gray",
+    "ground",
+    "industrial",
+    "natural",
+    "pathway",
+    "rough",
+    "stone"
+   ],
+   "name": "Gravel 043",
+   "bytes": 4268225
+  },
+  "Concrete049": {
+   "role": "kerb",
+   "why": "outside: kerbs",
+   "size": 1.1,
+   "size_from": "ambientCG dimensions",
+   "tags": [
+    "049",
+    "49",
+    "asphalt",
+    "concrete",
+    "concrete049",
+    "pebbles",
+    "stones"
+   ],
+   "name": "Concrete 049",
+   "bytes": 4422149
+  },
+  "SolarPanel003": {
+   "role": "solar-glass",
+   "why": "outside: solar panel glass",
+   "size": 1.3,
+   "size_from": "ambientCG dimensions",
+   "tags": [
+    "3",
+    "cell",
+    "panel",
+    "solar",
+    "sun"
+   ],
+   "name": "Solar Panel 003",
+   "bytes": 1570032
+  },
+  "Metal009": {
+   "role": "solar-frame",
+   "why": "outside: solar panel frame (aluminium)",
+   "size": 0.5,
+   "size_from": "guess (ambientCG gives none)",
+   "tags": [
+    "9",
+    "brushed",
+    "bumpy",
+    "metal",
+    "scratches",
+    "silver",
+    "steel"
+   ],
+   "name": "Metal 009",
+   "bytes": 1191374
+  },
+  "Gravel041": {
+   "role": "roof-gravel",
+   "why": "outside: roof gravel",
+   "size": 1.0,
+   "size_from": "guess (ambientCG gives none)",
+   "tags": [
+    "41",
+    "beach",
+    "gravel",
+    "ground",
+    "pebbles",
+    "stone",
+    "stones"
+   ],
+   "name": "Gravel 041",
+   "bytes": 3926199
+  },
+  "PaintedPlaster017": {
+   "role": "lacquer",
+   "why": "inside: kitchen front lacquer",
+   "size": 1.0,
+   "size_from": "guess (ambientCG gives none)",
+   "tags": [
+    "17",
+    "paint",
+    "painted",
+    "plaster",
+    "white"
+   ],
+   "name": "Painted Plaster 017",
+   "bytes": 1472081
+  },
+  "Granite002A": {
+   "role": "worktop-stone",
+   "why": "inside: worktop stone",
+   "size": 1.2,
+   "size_from": "guess (ambientCG gives none)",
+   "tags": [
+    "2",
+    "countertop",
+    "granite"
+   ],
+   "name": "Granite 002 A",
+   "bytes": 1833620
+  },
+  "Tiles063": {
+   "role": "tiles-small",
+   "why": "inside: bathroom tiles, small",
+   "size": 0.45,
+   "size_from": "ambientCG dimensions",
+   "tags": [
+    "63",
+    "hex",
+    "hexagon",
+    "mosaic",
+    "orange",
+    "small",
+    "tiles",
+    "yellow"
+   ],
+   "name": "Tiles 063",
+   "bytes": 3182922
+  },
+  "Tiles141": {
+   "role": "tiles-large",
+   "why": "inside: bathroom tiles, large",
+   "size": 2.0,
+   "size_from": "ambientCG dimensions",
+   "tags": [
+    "141",
+    "bathroom",
+    "beige",
+    "dirty",
+    "floor",
+    "grid",
+    "kitchen",
+    "rectangular",
+    "rough",
+    "stained",
+    "stone",
+    "tiles",
+    "tiles141",
+    "urban",
+    "white"
+   ],
+   "name": "Tiles 141",
+   "bytes": 1382500
+  },
+  "WoodFloor064": {
+   "role": "oak-floor",
+   "why": "inside: oak floor",
+   "size": 1.8,
+   "size_from": "guess (ambientCG gives none)",
+   "tags": [
+    "64",
+    "dark",
+    "floor",
+    "parquet",
+    "planks",
+    "wood"
+   ],
+   "name": "Wood Floor 064",
+   "bytes": 842942
+  }
+ },
+ "left_out": {
+  "HouseBrick": "made by tools/brickkit.py from Bricks092 (already 1024 px, laid at its own size)",
+  "new:hedge": "outside: hedge leaves: nothing found at ambientCG for hedge, leaves, bush, ivy"
+ }
+}
