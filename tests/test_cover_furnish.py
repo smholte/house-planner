@@ -186,10 +186,11 @@ def tabs_layouts(p, phone, theme):
     tag = 'phone dark' if phone else 'PC light'
     b, pg = start(p, phone, theme)
     # covers: btn:Add furniture, btn:Sets, btn:Shopping list
-    anchor_btns = [('Add furniture', 'furniture'), ('Sets', 'sets'), ('Shopping list', 'hopping')]
+    anchor_btns = [('Add furniture', 'add'), ('Sets', 'sets'), ('Shopping list', 'shop')]
     pg.evaluate("() => window.__hp.app.select(null)"); pg.wait_for_timeout(300)
-    for label, words in anchor_btns:
-        sel = f'.inspector button:has-text("{label}")'
+    for label, tool in anchor_btns:
+        # PC: the panel's own button; phone: the panel is closed while nothing is selected, so the tool rail's twin
+        sel = f'#toolrail button[data-tool="{tool}"]' if phone else f'.inspector button:has-text("{label}")'
         if not pg.locator(sel).count():
             check(f'{tag}: {label} button is in the furnish panel', False); continue
         n = pg.evaluate(N_DLG)
