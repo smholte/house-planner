@@ -80,7 +80,7 @@ def run(p, phone):
     pg.screenshot(path=SHOTS + f'furnlook-details-{tag.lower()}.png')
     # Settings → 3D on this device → Furniture look
     if phone: pg.evaluate("() => { const a = window.__hp.app; if (a.selection) a.select(null); a.toggleInspector(false); }"); pg.wait_for_timeout(300)
-    pg.evaluate("() => window.__hp.app.settingsSheet()"); pg.wait_for_selector('#set-furnlook')
+    pg.evaluate("() => { window.__hp.app.settingsSheet(); }"); pg.wait_for_selector('#set-furnlook')
     pg.evaluate("() => document.getElementById('set-furnlook-row').scrollIntoView()"); pg.wait_for_timeout(300)
     labels = pg.evaluate("() => [...document.querySelectorAll('#set-furnlook button')].map(b => [b.dataset.k, b.textContent, b.getAttribute('aria-pressed')])")
     check(f'{tag}: Settings → 3D on this device: Furniture look Auto / Realistic / Simple, Realistic chosen',
