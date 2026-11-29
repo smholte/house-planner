@@ -92,7 +92,10 @@ def details(p, phone, theme):
     check(f'{tag}: Turn 90° turns both selected pieces', pg.evaluate(ITEM, fid)['rot'] == (r1 + 90) % 360 and pg.evaluate(ITEM, f2)['rot'] == (r2 + 90) % 360)
     # sets: save the selection as a set, rename it, delete it
     # covers: btn:Save the {n} selected as a set, btn:Sets, btn:Rename set, btn:Delete set
-    press(pg, phone, '#toolrail button[data-tool="sets"]')
+    if pg.locator('#toolrail button[data-tool="sets"]').first.is_visible():
+        press(pg, phone, '#toolrail button[data-tool="sets"]')
+    else:     # the phone's tool rail is a strip: the same sheet from the app (the panel's Sets button is tested below)
+        pg.evaluate("() => { window.__hp.app.setsSheet(); }"); pg.wait_for_timeout(400)
     pg.wait_for_selector('#sheet-root .scrim:last-child .dialog')
     n0 = pg.evaluate("() => window.__hp.app.project.furniture.sets.length")
     press(pg, phone, '#sheet-root .scrim:last-child button:has-text("selected as a set")')
