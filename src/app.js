@@ -1,9 +1,21 @@
 /* ───────────── app.js — the controller: screens, views, editing, undo ───────────── */
 
-/** the other Fresing tools (More tools in the top bar of the projects page): [name, address, short line]. A new tool = one line. */
-const FRESING_TOOLS = [
-  ['Fresing Render', 'https://smholte.github.io/CAD-render-animation/', 'Pictures and videos from STEP models'],
-];
+/** The one list of Fresing tools, copied unchanged from smholte/Fresing brand/fresing-tools.md (list date 2026-11-29; task 0071).
+ *  More tools shows every tool except this one. To update: paste the new block here. The descriptions stay English (Fresing's master texts). */
+const FRESING_TOOLS_LIST = {
+  "list": "fresing-tools",
+  "date": "2026-11-29",
+  "home": { "name": "Fresing", "url": "https://fresing.nl" },
+  "tools": [
+    { "id": "fresing-render", "name": "Fresing Render", "mark": "Fr",
+      "description": "Photo-realistic renders and animations of large STEP assemblies",
+      "url": "https://smholte.github.io/CAD-render-animation/" },
+    { "id": "house-planner", "name": "House Planner", "mark": null,
+      "description": "Plan a new-build house offline, on phone and PC",
+      "url": "https://smholte.github.io/house-planner/" }
+  ]
+};
+const FRESING_TOOLS = FRESING_TOOLS_LIST.tools.filter(t => t.id !== 'house-planner').map(t => [t.name, t.url, t.description]);
 
 const app = new (class App extends Emitter {
   constructor() {
