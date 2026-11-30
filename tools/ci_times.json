@@ -870,6 +870,17 @@
     "checks": 53
    },
    "set": "public"
+  },
+  "test_furnlook.py": {
+   "seconds": 720.0,
+   "ok": true,
+   "checks": 42,
+   "made_up": {
+    "seconds": 720.0,
+    "ok": true,
+    "checks": 42
+   },
+   "set": "public"
   }
  },
  "note": "seconds: on the owner's house (measured 12 Nov 2026, tasks 0007a / 0007b, two or three test files at a time); made_up: the same file on the made-up house (public app). ci: what GitHub's runs measured (python3 tools/ci_status.py --record), which tools/ci_groups.py balances by first. checks: the number of checks.",

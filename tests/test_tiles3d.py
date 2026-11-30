@@ -128,10 +128,18 @@ def run(p, phone):
         r = pg.evaluate(JOINTS, 'Toilet')
         check(f'{tag}: floor, {name}: the 3D tile joints lie where the floor layout has them (within 1 mm)', r['floor'] and r['floor']['n'] > 4 and r['floor']['worst'] < 1.0, r['floor'])
     # with a start on the walls and the floor, then with none: the same draw calls, textures and geometries
+    # (read once the numbers stand still: a slow runner is still building or giving back pictures after 1.5 s)
+    def settled():
+        last = None
+        for _ in range(30):
+            pg.wait_for_timeout(1000); now = pg.evaluate(STATS)
+            if now == last: return now
+            last = now
+        return last
     change(pg, SET_WALLS, ['Toilet', {'x': 'left', 'dx': 0.05}]); change(pg, SET_FLOOR, ['Toilet', {'at': 'se'}]); pg.wait_for_timeout(1500)
-    with_start = pg.evaluate(STATS)
+    with_start = settled()
     change(pg, SET_WALLS, ['Toilet', None]); change(pg, SET_FLOOR, ['Toilet', None]); pg.wait_for_timeout(1500)
-    without = pg.evaluate(STATS)
+    without = settled()
     check(f'{tag}: a chosen start costs nothing: the same draw calls, textures and geometries as without', with_start == without, (with_start, without))
     # painted walls keep their UVs: metres along the wall from its start (+ side) or the other way (− side)
     paint = pg.evaluate("""() => { const v = """ + V3 + """, a = window.__hp.app, pl = a.shownVersion().plan; let bad = 0, n = 0;

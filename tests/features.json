@@ -1,8 +1,8 @@
 {
  "note": "Every action a person can take in the app (task 0047), found in src/ by tools/ui_inventory.py, with the public test files that press it. not_yet_tested: today's gaps – lane, size S/M/L, the task that tests it; it only shrinks. no_stable_id: buttons whose text is made at run time (lines in each file) – a follow-up gives them an id. Written by: python3 tools/ui_inventory.py --write",
  "counts": {
-  "actions": 646,
-  "tested": 447,
+  "actions": 648,
+  "tested": 449,
   "not_yet_tested": 199,
   "no_stable_id": 0
  },
@@ -72,6 +72,7 @@
     "test_facade.py",
     "test_finish.py",
     "test_furniture_lib.py",
+    "test_furnlook.py",
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
@@ -131,6 +132,7 @@
     "test_facade.py",
     "test_finish.py",
     "test_furniture_lib.py",
+    "test_furnlook.py",
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
@@ -254,6 +256,7 @@
     "test_facade.py",
     "test_finish.py",
     "test_furniture_lib.py",
+    "test_furnlook.py",
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
@@ -313,6 +316,7 @@
     "test_facade.py",
     "test_finish.py",
     "test_furniture_lib.py",
+    "test_furnlook.py",
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
@@ -357,6 +361,7 @@
     "test_facade.py",
     "test_finish.py",
     "test_furniture_lib.py",
+    "test_furnlook.py",
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
@@ -484,6 +489,7 @@
   },
   "#btn-example": {
    "tests": [
+    "test_furnlook.py",
     "test_homebar.py",
     "test_library.py",
     "test_pictures.py",
@@ -795,6 +801,7 @@
     "test_facade.py",
     "test_finish.py",
     "test_furniture_lib.py",
+    "test_furnlook.py",
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
@@ -986,6 +993,7 @@
     "test_facade.py",
     "test_finish.py",
     "test_furniture_lib.py",
+    "test_furnlook.py",
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
@@ -1038,6 +1046,7 @@
     "test_facade.py",
     "test_finish.py",
     "test_furniture_lib.py",
+    "test_furnlook.py",
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
@@ -1082,6 +1091,7 @@
     "test_facade.py",
     "test_finish.py",
     "test_furniture_lib.py",
+    "test_furnlook.py",
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
@@ -1133,6 +1143,7 @@
     "test_facade.py",
     "test_finish.py",
     "test_furniture_lib.py",
+    "test_furnlook.py",
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
@@ -1176,6 +1187,7 @@
     "test_facade.py",
     "test_finish.py",
     "test_furniture_lib.py",
+    "test_furnlook.py",
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
@@ -1219,6 +1231,7 @@
     "test_facade.py",
     "test_finish.py",
     "test_furniture_lib.py",
+    "test_furnlook.py",
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
@@ -1262,6 +1275,7 @@
     "test_facade.py",
     "test_finish.py",
     "test_furniture_lib.py",
+    "test_furnlook.py",
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
@@ -1319,6 +1333,7 @@
     "test_facade.py",
     "test_finish.py",
     "test_furniture_lib.py",
+    "test_furnlook.py",
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
@@ -1381,7 +1396,7 @@
     "test_cover_furnish.py"
    ],
    "where": [
-    "src/furnish.js:471"
+    "src/furnish.js:483"
    ]
   },
   "#f-furn-name": {
@@ -1393,13 +1408,21 @@
     "src/furnish.js:426"
    ]
   },
+  "#f-furn-realsize": {
+   "tests": [
+    "test_furnlook.py"
+   ],
+   "where": [
+    "src/furnish.js:464"
+   ]
+  },
   "#f-furn-rot": {
    "tests": [
     "test_cover_furnish.py",
     "test_cover_furnish2.py"
    ],
    "where": [
-    "src/furnish.js:462"
+    "src/furnish.js:474"
    ]
   },
   "#f-garea-name": {
@@ -1464,6 +1487,7 @@
     "test_facade.py",
     "test_finish.py",
     "test_furniture_lib.py",
+    "test_furnlook.py",
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
@@ -1550,6 +1574,7 @@
     "test_facade.py",
     "test_finish.py",
     "test_furniture_lib.py",
+    "test_furnlook.py",
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
@@ -1613,6 +1638,7 @@
     "test_facade.py",
     "test_finish.py",
     "test_furniture_lib.py",
+    "test_furnlook.py",
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
@@ -1687,6 +1713,7 @@
     "test_facade.py",
     "test_finish.py",
     "test_furniture_lib.py",
+    "test_furnlook.py",
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
@@ -1772,7 +1799,7 @@
     "test_cover_furnish2.py"
    ],
    "where": [
-    "src/furnish.js:496"
+    "src/furnish.js:508"
    ]
   },
   "#f-shop-price": {
@@ -1781,7 +1808,7 @@
     "test_furniture.py"
    ],
    "where": [
-    "src/furnish.js:492"
+    "src/furnish.js:504"
    ]
   },
   "#f-shop-status": {
@@ -1797,6 +1824,7 @@
     "test_facade.py",
     "test_finish.py",
     "test_furniture_lib.py",
+    "test_furnlook.py",
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
@@ -1824,7 +1852,7 @@
     "test_wallphotos.py"
    ],
    "where": [
-    "src/furnish.js:494"
+    "src/furnish.js:506"
    ]
   },
   "#f-shop-store": {
@@ -1833,7 +1861,7 @@
     "test_cover_furnish2.py"
    ],
    "where": [
-    "src/furnish.js:490"
+    "src/furnish.js:502"
    ]
   },
   "#f-st-hole": {
@@ -1886,6 +1914,7 @@
     "test_facade.py",
     "test_finish.py",
     "test_furniture_lib.py",
+    "test_furnlook.py",
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
@@ -2026,6 +2055,7 @@
     "test_facade.py",
     "test_finish.py",
     "test_furniture_lib.py",
+    "test_furnlook.py",
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
@@ -2216,6 +2246,7 @@
     "test_facade.py",
     "test_finish.py",
     "test_furniture_lib.py",
+    "test_furnlook.py",
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
@@ -2268,6 +2299,7 @@
     "test_facade.py",
     "test_finish.py",
     "test_furniture_lib.py",
+    "test_furnlook.py",
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
@@ -2521,6 +2553,7 @@
     "test_facade.py",
     "test_finish.py",
     "test_furniture_lib.py",
+    "test_furnlook.py",
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
@@ -2573,6 +2606,7 @@
     "test_facade.py",
     "test_finish.py",
     "test_furniture_lib.py",
+    "test_furnlook.py",
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
@@ -2617,6 +2651,7 @@
     "test_facade.py",
     "test_finish.py",
     "test_furniture_lib.py",
+    "test_furnlook.py",
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
@@ -2669,6 +2704,7 @@
     "test_facade.py",
     "test_finish.py",
     "test_furniture_lib.py",
+    "test_furnlook.py",
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
@@ -2721,7 +2757,7 @@
     "test_voids.py"
    ],
    "where": [
-    "src/furnish.js:561"
+    "src/furnish.js:573"
    ]
   },
   "#pt-kind-pick": {
@@ -2737,6 +2773,7 @@
     "test_facade.py",
     "test_finish.py",
     "test_furniture_lib.py",
+    "test_furnlook.py",
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
@@ -2961,6 +2998,7 @@
     "test_facade.py",
     "test_finish.py",
     "test_furniture_lib.py",
+    "test_furnlook.py",
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
@@ -3235,6 +3273,7 @@
     "test_facade.py",
     "test_finish.py",
     "test_furniture_lib.py",
+    "test_furnlook.py",
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
@@ -3324,6 +3363,7 @@
     "test_facade.py",
     "test_finish.py",
     "test_furniture_lib.py",
+    "test_furnlook.py",
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
@@ -3426,6 +3466,7 @@
     "test_facade.py",
     "test_finish.py",
     "test_furniture_lib.py",
+    "test_furnlook.py",
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
@@ -3469,6 +3510,7 @@
     "test_facade.py",
     "test_finish.py",
     "test_furniture_lib.py",
+    "test_furnlook.py",
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
@@ -3535,6 +3577,7 @@
     "test_facade.py",
     "test_finish.py",
     "test_furniture_lib.py",
+    "test_furnlook.py",
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
@@ -3584,6 +3627,7 @@
     "test_facade.py",
     "test_finish.py",
     "test_furniture_lib.py",
+    "test_furnlook.py",
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
@@ -3669,6 +3713,7 @@
     "test_budget.py",
     "test_editing.py",
     "test_furniture_lib.py",
+    "test_furnlook.py",
     "test_kitchen.py",
     "test_models.py",
     "test_polyhaven.py",
@@ -3920,13 +3965,13 @@
   "[data-act=furniture-list-row]": {
    "tests": [],
    "where": [
-    "src/furnish.js:538"
+    "src/furnish.js:550"
    ]
   },
   "[data-act=furniture-room-row]": {
    "tests": [],
    "where": [
-    "src/furnish.js:509"
+    "src/furnish.js:521"
    ]
   },
   "[data-act=furniture-rotation]": {
@@ -4370,6 +4415,14 @@
     "src/panels.js:1067"
    ]
   },
+  "[data-act=set-furnlook-choice]": {
+   "tests": [
+    "test_furnlook.py"
+   ],
+   "where": [
+    "src/autoq.js:173"
+   ]
+  },
   "[data-act=set-lang-choice]": {
    "tests": [],
    "where": [
@@ -4379,13 +4432,13 @@
   "[data-act=set-level-choice]": {
    "tests": [],
    "where": [
-    "src/autoq.js:154"
+    "src/autoq.js:163"
    ]
   },
   "[data-act=set-pics-choice]": {
    "tests": [],
    "where": [
-    "src/autoq.js:147"
+    "src/autoq.js:156"
    ]
   },
   "[data-act=set-pip-choice]": {
@@ -4898,6 +4951,7 @@
     "test_editing.py",
     "test_furniture.py",
     "test_furniture_lib.py",
+    "test_furnlook.py",
     "test_kitchen.py",
     "test_kitchen_parts.py",
     "test_models.py",
@@ -5023,7 +5077,7 @@
     "test_cover_furnish.py"
    ],
    "where": [
-    "src/furnish.js:528"
+    "src/furnish.js:540"
    ]
   },
   "btn:Add photo": {
@@ -5218,11 +5272,12 @@
    "tests": [
     "test_cover_furnish2.py",
     "test_finish.py",
+    "test_furnlook.py",
     "test_models.py",
     "test_view3d.py"
    ],
    "where": [
-    "src/furnish.js:476"
+    "src/furnish.js:488"
    ]
   },
   "btn:Colour library": {
@@ -5231,7 +5286,7 @@
     "test_view3d.py"
    ],
    "where": [
-    "src/furnish.js:477"
+    "src/furnish.js:489"
    ]
   },
   "btn:Connect to a point": {
@@ -5261,8 +5316,8 @@
     "test_voids.py"
    ],
    "where": [
-    "src/furnish.js:485",
-    "src/furnish.js:515",
+    "src/furnish.js:497",
+    "src/furnish.js:527",
     "src/garden.js:641"
    ]
   },
@@ -5345,8 +5400,8 @@
     "test_cover_menus.py"
    ],
    "where": [
-    "src/furnish.js:483",
-    "src/furnish.js:514",
+    "src/furnish.js:495",
+    "src/furnish.js:526",
     "src/garden.js:640"
    ]
   },
@@ -5722,8 +5777,8 @@
     "test_furniture.py"
    ],
    "where": [
-    "src/furnish.js:484",
-    "src/furnish.js:512"
+    "src/furnish.js:496",
+    "src/furnish.js:524"
    ]
   },
   "btn:Save the {n} selected as a set": {
@@ -5757,7 +5812,7 @@
     "test_cover_furnish.py"
    ],
    "where": [
-    "src/furnish.js:529"
+    "src/furnish.js:541"
    ]
   },
   "btn:Settings": {
@@ -5774,7 +5829,7 @@
     "test_cover_furnish.py"
    ],
    "where": [
-    "src/furnish.js:530"
+    "src/furnish.js:542"
    ]
   },
   "btn:Show photo": {
@@ -5876,7 +5931,7 @@
     "test_cover_furnish.py"
    ],
    "where": [
-    "src/furnish.js:513",
+    "src/furnish.js:525",
     "src/stairs.js:208"
    ]
   },
@@ -5901,7 +5956,7 @@
     "test_cover_furnish.py"
    ],
    "where": [
-    "src/furnish.js:466"
+    "src/furnish.js:478"
    ]
   },
   "btn:Turn right": {
@@ -5918,7 +5973,7 @@
     "test_cover_furnish.py"
    ],
    "where": [
-    "src/furnish.js:467"
+    "src/furnish.js:479"
    ]
   },
   "btn:Up the other way": {

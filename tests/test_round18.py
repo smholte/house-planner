@@ -48,8 +48,8 @@ with sync_playwright() as p:
     L1 = pg.evaluate(LIBS)
     check('1e verdieping: the bathroom wall tiles from the tile picture', L1.get('Tiles107', 0) > 0, L1)
     pg.screenshot(path=SHOTS + 'r18-first-floor.png')
-    # a sofa in the fabric picture
-    pg.evaluate("""() => { const a = window.__hp.app; const st = a.project.storeys.find(s => s.name === 'Begane grond'); a.view.storeyId = st.id; a.renderEditorChrome(); a.setupPanes(true);
+    # a sofa in the fabric picture (the simple furniture look: realistic, it would be the library's sofa – task 0072)
+    pg.evaluate("""() => { const a = window.__hp.app; window.__hp.Settings.set('furnLook', 'simple'); const st = a.project.storeys.find(s => s.name === 'Begane grond'); a.view.storeyId = st.id; a.renderEditorChrome(); a.setupPanes(true);
       a.furnMutate(l => { l.items.push({ id: 'f_sofa_t', type: 'sofa3', storey: st.id, x: 3, y: 10.5, rot: 0, w: 2.2, d: 0.92, h: 0.84, color: '#7D8790', shop: {} }); }); }""")
     pg.wait_for_timeout(8000); still(pg)
     L2 = pg.evaluate(LIBS)

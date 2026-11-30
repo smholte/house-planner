@@ -70,6 +70,9 @@ def open_app(p, phone=False, theme='light', ao=False, init=None):
     if not ao: pg.evaluate("() => window.__hp.Settings.set('ao', false)")
     # the automatic quality choice of a first 3D view: not in the tests (the test browser is always slow)
     pg.evaluate("() => window.__hp.Settings.set('autoQ', { test: true })")
+    # the furniture: the simple look (task 0072) – the tests' memory, picture and timing checks were made for it;
+    # test_furnlook.py tests the realistic look and Auto
+    pg.evaluate("() => window.__hp.Settings.set('furnLook', 'simple')")
     return b, pg
 
 def open_example(pg):

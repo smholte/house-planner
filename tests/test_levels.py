@@ -59,8 +59,8 @@ with sync_playwright() as p:
           lv['soft'] == 'normal' and lv['smallGpu'] == 'normal' and lv['mem4'] == 'normal' and lv['touchLaptop'] == 'normal'
           and any('software' in w for w in sig['soft']['why']) and any('GB' in w for w in sig['mem4']['why']), sig['soft'])
     LV = pg.evaluate("() => window.__hp.LEVELS")
-    check('what a level changes: Phone 512 px + compressed pictures, shadow 1024, canvas 1.5×, trees lighter from 20 / 60 m; Normal as before (512, 2048, 2×, 32 / 90 m); PC high 2048 px pictures',
-          LV['phone'] == {'texPx': 512, 'ktx2': True, 'shadow': 1024, 'pr': 1.5, 'vegNear': [20, 60], 'vegFar': 3}
+    check('what a level changes: Phone 512 px + compressed pictures, shadow 1024, canvas 1.5×, trees lighter from 20 / 60 m, the simple furniture look (task 0072); Normal as before (512, 2048, 2×, 32 / 90 m); PC high 2048 px pictures',
+          LV['phone'] == {'texPx': 512, 'ktx2': True, 'shadow': 1024, 'pr': 1.5, 'vegNear': [20, 60], 'vegFar': 3, 'furnReal': False}
           and LV['normal'] == {'texPx': 512, 'ktx2': False, 'shadow': 2048, 'pr': 2, 'vegNear': [32, 90]}
           and LV['pc']['texPx'] == 2048 and LV['pc']['shadow'] == 2048 and not LV['pc']['ktx2'], LV)
     # safe pictures (the Pixel's PowerVR driver): never above 512 px; compressed pictures stay as the level asks
