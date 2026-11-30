@@ -8,6 +8,8 @@
   "test_cover_fitout_docs.py": 20,
   "test_cover_fitout_finish.py": 14,
   "test_cover_fitout_notes.py": 28,
+  "test_cover_furnish.py": 64,
+  "test_cover_furnish2.py": 28,
   "test_cover_menus.py": 140,
   "test_docs_lib.py": 22,
   "test_doors.py": 16,
@@ -34,6 +36,7 @@
   "test_levels.py": 26,
   "test_library.py": 28,
   "test_materials.py": 20,
+  "test_measure2d.py": 54,
   "test_merge.py": 21,
   "test_models.py": 21,
   "test_notes.py": 12,
@@ -98,8 +101,7 @@
   "test_voids.py": 36,
   "test_walk.py": 13,
   "test_wallphotos.py": 46,
-  "test_web.py": 12,
-  "test_measure2d.py": 54
+  "test_web.py": 12
  },
  "recorded_from": "run 44947734594 (claude/brave-cray-nxapvs @ 3784786, 2026-11-21)"
 }
