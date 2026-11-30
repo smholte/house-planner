@@ -320,7 +320,7 @@ Object.assign(app, {
       bottom.appendChild(h('button', { class: 'btn primary ar-big', id: 'ar-place', disabled: !A.hit, onclick: () => this.arTap() }, icon('target'), t('Place {c}', { c: L })));
     } else {
       const sh = A.show;
-      const chip = (id, on, label, fn) => h('button', { class: 'chip ar-chip', id, 'aria-pressed': String(!!on), onclick: fn }, label);
+      const chip = (id, on, label, fn) => h('button', { 'data-act': 'ar-chip', class: 'chip ar-chip', id, 'aria-pressed': String(!!on), onclick: fn }, label);
       const wallsLab = { see: t('Walls: see-through'), solid: t('Walls: solid'), off: t('Walls: off') }[sh.walls];
       bottom.appendChild(h('div', { class: 'ar-chips' },
         chip('ar-walls', sh.walls !== 'off', wallsLab, () => { sh.walls = { see: 'solid', solid: 'off', off: 'see' }[sh.walls]; this.arLook(); this.arPaint(); }),

@@ -83,7 +83,7 @@ Object.assign(app, {
       if (d !== day) { day = d; box.appendChild(h('div', { class: 'dt-day' }, fmtDay(d))); }
       const thumbs = (n.photos || []).slice(0, 6).map(aid => { const a = Assets.get(aid); return a ? h('button', { class: 'dt-th', onclick: e => { e.stopPropagation(); this.photoViewer(aid); }, 'aria-label': t('Show photo') }, h('img', { src: a.url, alt: '' })) : null; }).filter(Boolean);
       const what = n.type === 'hidden' ? [t((HIDDEN_IN.find(x => x[0] === n.inside) || HIDDEN_IN[0])[1]), ...(n.runs || []).map(k => t((HIDDEN_RUNS.find(x => x[0] === k) || ['', k])[1]))].join(' · ') : '';
-      box.appendChild(h('button', { class: 'dt-entry nt-' + n.type, 'data-note': n.id, onclick: () => { if (opts.close) opts.close(); this.selectNote(n.id); } },
+      box.appendChild(h('button', { 'data-act': 'diary-entry', class: 'dt-entry nt-' + n.type, 'data-note': n.id, onclick: () => { if (opts.close) opts.close(); this.selectNote(n.id); } },
         h('span', { class: 'nr-ic nt-' + n.type }, icon(NOTE_ICON[n.type])),
         h('span', { class: 'dt-main' }, h('span', { class: 'dt-title' }, noteTitle(n)),
           h('span', { class: 'dt-where' }, [what, opts.room !== false ? this.noteWhere(n) : null, (n.photos || []).length ? t('{n} photos', { n: n.photos.length }) : null].filter(Boolean).join(' · ')),
@@ -98,7 +98,7 @@ Object.assign(app, {
     let close = null;
     const paint = () => {
       body.textContent = '';
-      body.appendChild(h('div', { class: 'nf-row' }, h('div', { class: 'seg wrap', id: 'diary-kind' }, ...[['all', t('All')], ['diary', t('Diary')], ['hidden', t('Pipes and cables')]].map(([v, lab]) => h('button', { 'data-k': v, 'aria-pressed': String(f.type === v), onclick: () => { f.type = v; paint(); } }, lab)))));
+      body.appendChild(h('div', { class: 'nf-row' }, h('div', { class: 'seg wrap', id: 'diary-kind' }, ...[['all', t('All')], ['diary', t('Diary')], ['hidden', t('Pipes and cables')]].map(([v, lab]) => h('button', { 'data-act': 'diary-kind', 'data-k': v, 'aria-pressed': String(f.type === v), onclick: () => { f.type = v; paint(); } }, lab)))));
       const st = h('select', { class: 'select sm', 'aria-label': t('Storey') }, h('option', { value: 'all' }, t('All storeys')), ...sortedStoreys(this.project).map(s2 => h('option', { value: s2.id, selected: f.storey === s2.id }, s2.name)));
       st.onchange = () => { f.storey = st.value; paint(); };
       body.appendChild(h('div', { class: 'nf-row' }, st));
@@ -134,7 +134,7 @@ Object.assign(app, {
       sec.appendChild(this.segRow(t('Where'), HIDDEN_IN, n.inside || 'wall', k => this.updateNote(n.id, x => { x.inside = k; }), ro, 'hidden-in'));
       const runs = new Set(n.runs || []);
       sec.appendChild(h('div', { class: 'field' }, h('span', { class: 'flabel' }, t('What runs here')),
-        h('div', { class: 'chips hidden-runs' }, ...HIDDEN_RUNS.map(([k, lab]) => h('button', { class: 'chip', 'data-k': k, disabled: ro, 'aria-pressed': String(runs.has(k)), onclick: () => this.updateNote(n.id, x => { const s2 = new Set(x.runs || []); if (s2.has(k)) s2.delete(k); else s2.add(k); x.runs = HIDDEN_RUNS.map(q => q[0]).filter(q => s2.has(q)); }) }, t(lab))))));
+        h('div', { class: 'chips hidden-runs' }, ...HIDDEN_RUNS.map(([k, lab]) => h('button', { 'data-act': 'diary-hidden-run', class: 'chip', 'data-k': k, disabled: ro, 'aria-pressed': String(runs.has(k)), onclick: () => this.updateNote(n.id, x => { const s2 = new Set(x.runs || []); if (s2.has(k)) s2.delete(k); else s2.add(k); x.runs = HIDDEN_RUNS.map(q => q[0]).filter(q => s2.has(q)); }) }, t(lab))))));
       sec.appendChild(h('p', { class: 'note-muted' }, t('Take the photos before the wall or floor is closed, with a tape measure in view: later you know where not to drill.')));
     }
     first ? first.after(sec) : el.appendChild(sec);

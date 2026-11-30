@@ -650,7 +650,7 @@ class ViewCube {
       this.cube.appendChild(face);
     }
     this.stage = h('div', { class: 'vc-stage' }, this.cube);
-    const arrow = (cls, label, fn) => { const b = h('button', { class: 'vc-arrow ' + cls, 'aria-label': label, title: label, hidden: true, onclick: e => { e.stopPropagation(); fn(); } }); return b; };
+    const arrow = (cls, label, fn) => { const b = h('button', { 'data-act': 'view-cube-arrow', class: 'vc-arrow ' + cls, 'aria-label': label, title: label, hidden: true, onclick: e => { e.stopPropagation(); fn(); } }); return b; };
     this.arrows = {
       up: arrow('up', 'Turn to the face above', () => this.step('up')),
       down: arrow('down', 'Turn to the face below', () => this.step('down')),
@@ -659,8 +659,8 @@ class ViewCube {
       ccw: arrow('ccw', 'Turn the plan a quarter to the left', () => this.roll(-1)),
       cw: arrow('cw', 'Turn the plan a quarter to the right', () => this.roll(1)),
     };
-    this.homeBtn = h('button', { class: 'vc-home', 'aria-label': 'Home view', title: 'Home view', onclick: e => { e.stopPropagation(); view.home(); } }, icon('home'));
-    this.menuBtn = h('button', { class: 'vc-menu', 'aria-label': 'View cube options', title: 'Home view options', onclick: e => { e.stopPropagation(); this.openMenu(this.menuBtn); } }, icon('chevron'));
+    this.homeBtn = h('button', { 'data-act': 'view-cube-home', class: 'vc-home', 'aria-label': 'Home view', title: 'Home view', onclick: e => { e.stopPropagation(); view.home(); } }, icon('home'));
+    this.menuBtn = h('button', { 'data-act': 'view-cube-menu', class: 'vc-menu', 'aria-label': 'View cube options', title: 'Home view options', onclick: e => { e.stopPropagation(); this.openMenu(this.menuBtn); } }, icon('chevron'));
     this.el = h('div', { class: 'viewcube' }, this.homeBtn, this.stage, this.menuBtn, ...Object.values(this.arrows));
     host.appendChild(this.el);
     // hover: an edge or a corner lights up on every face it touches
@@ -1721,7 +1721,7 @@ class View3D extends Emitter {
   sliceSetup() {
     const host = this.host;
     SLICE.views.add(this);
-    this.sliceBtn = h('button', { class: 'btn sm slice-btn', title: 'Slice through the house', 'aria-pressed': 'false', onclick: () => this.toggleSlice() }, icon('scissors'), h('span', null, 'Slice'));
+    this.sliceBtn = h('button', { 'data-act': 'slice-toggle', class: 'btn sm slice-btn', title: 'Slice through the house', 'aria-pressed': 'false', onclick: () => this.toggleSlice() }, icon('scissors'), h('span', null, 'Slice'));
     this.sliceList = h('div', { class: 'slice-list' });
     this.sliceDock = h('div', { class: 'slice-dock' }, this.sliceBtn, this.sliceList);
     this.slicePanel = h('div', { class: 'slice-panel', hidden: true });
@@ -1998,7 +1998,7 @@ class View3D extends Emitter {
     // a delete button: hover (mouse) previews the plane, click deletes; on touch the first tap previews, the second deletes
     const delBtn = (ids, cls, tip, label, ...kids) => {
       let ptype = 'mouse';
-      const b = h('button', { class: cls, 'data-tip': tip, 'aria-label': label }, ...kids);
+      const b = h('button', { 'data-act': 'slice-panel-button', class: cls, 'data-tip': tip, 'aria-label': label }, ...kids);
       b.dataset.tip0 = tip;
       b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') this.setPreview(ids, 'delete'); });
       b.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && this.armed !== b) this.setPreview(null); });
@@ -2019,7 +2019,7 @@ class View3D extends Emitter {
     };
     for (const s of list) {
       const editing = !!(this.sl && this.sl.editId === s.id);
-      const ed = h('button', { class: 'sl-ic', 'data-tip': editing ? 'Editing slice ' + s.num : 'Edit slice ' + s.num, 'aria-label': 'Edit slice ' + s.num, onclick: () => this.editSlice(s.id) }, icon('edit'));
+      const ed = h('button', { 'data-act': 'slice-edit', class: 'sl-ic', 'data-tip': editing ? 'Editing slice ' + s.num : 'Edit slice ' + s.num, 'aria-label': 'Edit slice ' + s.num, onclick: () => this.editSlice(s.id) }, icon('edit'));
       ed.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !editing) this.setPreview([s.id], 'edit'); });
       ed.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !this.armed) this.setPreview(null); });
       const del = delBtn([s.id], 'sl-ic del', 'Delete slice ' + s.num, 'Delete slice ' + s.num, icon('trash'));
@@ -2108,7 +2108,7 @@ class View3D extends Emitter {
     if (!this.sl) return;
     if (this.sl.mode === 'pick') {
       box.append(h('div', { class: 'sp-row' }, icon('scissors'), h('span', { class: 'sp-hint' }, 'Tap a wall, floor or roof where the slice should start (Esc cancels).'),
-        h('button', { class: 'btn sm ghost', onclick: () => this.endDraft() }, 'Cancel')));
+        h('button', { 'data-act': 'slice-draft-cancel', class: 'btn sm ghost', onclick: () => this.endDraft() }, 'Cancel')));
       return;
     }
     const [lo, hi] = this.depthRange();
@@ -2123,9 +2123,9 @@ class View3D extends Emitter {
     const title = this.sl.editId ? 'Slice ' + this.sl.num : 'New slice';
     box.append(
       h('div', { class: 'sp-row sp-head' }, icon('scissors'), h('b', null, title), h('span', { class: 'sp-hint' }, 'Drag the arrow or the ring, or type a value. Enter applies, Esc cancels.'),
-        h('button', { class: 'btn sm ghost icon', 'aria-label': 'Cut away the other side', title: 'Cut away the other side', onclick: () => this.flipSlice() }, icon('flip')),
-        h('button', { class: 'btn sm ghost', title: (this.sl.editId ? 'Keep the slice as it was' : 'Throw this slice away') + ' (Esc)', onclick: () => this.endDraft() }, 'Cancel'),
-        h('button', { class: 'btn sm primary sp-apply', title: 'Keep this slice on while you work (Enter)', onclick: () => this.applySlice() }, icon('check'), 'Apply')),
+        h('button', { 'data-act': 'slice-flip', class: 'btn sm ghost icon', 'aria-label': 'Cut away the other side', title: 'Cut away the other side', onclick: () => this.flipSlice() }, icon('flip')),
+        h('button', { 'data-act': 'slice-cancel', class: 'btn sm ghost', title: (this.sl.editId ? 'Keep the slice as it was' : 'Throw this slice away') + ' (Esc)', onclick: () => this.endDraft() }, 'Cancel'),
+        h('button', { 'data-act': 'slice-apply', class: 'btn sm primary sp-apply', title: 'Keep this slice on while you work (Enter)', onclick: () => this.applySlice() }, icon('check'), 'Apply')),
       h('label', { class: 'sp-row' }, h('span', { class: 'sp-lbl' }, 'Depth'), dNum, h('span', { class: 'sp-unit' }, 'm'), dRange),
       h('label', { class: 'sp-row' }, h('span', { class: 'sp-lbl' }, 'Angle'), aNum, h('span', { class: 'sp-unit' }, '°'), aRange));
   }

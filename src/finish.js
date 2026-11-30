@@ -694,7 +694,7 @@ Object.assign(app, {
   },
   segRow(label, items, cur, onPick, ro, cls = '') {
     return h('div', { class: 'field' }, h('span', { class: 'flabel' }, label),
-      h('div', { class: 'seg wrap ' + cls }, ...items.map(([k, lab]) => h('button', { 'aria-pressed': String(cur === k), 'data-k': k, disabled: ro, onclick: () => onPick(k) }, t(lab)))));
+      h('div', { class: 'seg wrap ' + cls }, ...items.map(([k, lab]) => h('button', { 'data-act': 'finish-choice', 'aria-pressed': String(cur === k), 'data-k': k, disabled: ro, onclick: () => onPick(k) }, t(lab)))));
   },
 
   /** colour, paint name, covering (paint, renovlies, wallpaper) and tiles; set(patch, opts) stores a change */
@@ -801,7 +801,7 @@ Object.assign(app, {
     const paint = () => {
       body.textContent = '';
       const grid = h('div', { class: 'pic-grid' });
-      for (const [id, im] of Object.entries(p.images)) grid.appendChild(h('button', { class: 'pic-card' + (id === current ? ' on' : ''), title: im.name, onclick: () => close(id) }, h('img', { src: imageSrc(im) || '', alt: '' }), h('span', null, im.name)));
+      for (const [id, im] of Object.entries(p.images)) grid.appendChild(h('button', { 'data-act': 'picture-pick-card', class: 'pic-card' + (id === current ? ' on' : ''), title: im.name, onclick: () => close(id) }, h('img', { src: imageSrc(im) || '', alt: '' }), h('span', null, im.name)));
       if (!grid.children.length) grid.appendChild(h('p', { class: 'note-muted' }, opts.empty || t('No pictures yet. Add a photo or a scan of the wallpaper (or any picture); then set how big one repeat is.')));
       body.appendChild(grid);
     };
@@ -871,7 +871,7 @@ Object.assign(app, {
       const sw = row.fin.tiles && !(row.fin.tiles.to > 0) ? row.fin.tiles.color : row.fin.base === 'paper' && row.fin.paper && projectImage(row.fin.paper.img) ? projectImage(row.fin.paper.img).avg : row.fin.color;
       const what = [];
       if (row.ops.length) what.push(row.ops.map(o => o.kind === 'window' ? t('window') : o.kind === 'door' ? t('door') : t('opening')).join(', '));
-      list.appendChild(h('button', { class: 'face-row' + (open ? ' on' : '') + (row.fin.own ? ' own' : ''), 'data-face': f.wall.id, 'aria-expanded': String(!!open), onclick: () => this.select({ ...sel, face: open ? undefined : f.wall.id }) },
+      list.appendChild(h('button', { 'data-act': 'wall-face-row', class: 'face-row' + (open ? ' on' : '') + (row.fin.own ? ' own' : ''), 'data-face': f.wall.id, 'aria-expanded': String(!!open), onclick: () => this.select({ ...sel, face: open ? undefined : f.wall.id }) },
         h('span', { class: 'face-letter' }, f.letter),
         nPh ? h('span', { class: 'wp-mark', title: t('{n} photos of the bare wall', { n: nPh }), 'aria-label': t('{n} photos of the bare wall', { n: nPh }) }, icon('camera'), h('span', { class: 'num' }, String(nPh))) : null,
         h('span', { class: 'face-main' }, h('span', { class: 'face-l1' }, h('span', { class: 'num' }, fmtM(row.len)), ' · ', h('span', { class: 'num' }, fmtArea(row.area)), what.length ? ' · ' + what.join(', ') : ''),
@@ -976,7 +976,7 @@ Object.assign(app, {
       const letter = (roomFaces(v.plan, f.room).find(x => x.wall.id === w.id && Math.abs(x.u0 - f.u0) < 0.01) || {}).letter || '';
       const vf = roomFaces(v.plan, f.room).find(x => x.wall.id === w.id && Math.abs(x.u0 - f.u0) < 0.01) || f;
       const nPh = wallPhotosOf(this.project, vf).length;
-      box.appendChild(h('button', { class: 'face-row', 'data-room': f.room.id, onclick: () => this.select({ type: 'room', id: f.room.id, storey: w.storey, face: w.id }) },
+      box.appendChild(h('button', { 'data-act': 'room-face-row', class: 'face-row', 'data-room': f.room.id, onclick: () => this.select({ type: 'room', id: f.room.id, storey: w.storey, face: w.id }) },
         h('span', { class: 'face-letter' }, letter),
         nPh ? h('span', { class: 'wp-mark', 'aria-label': t('{n} photos of the bare wall', { n: nPh }) }, icon('camera'), h('span', { class: 'num' }, String(nPh))) : null,
         h('span', { class: 'face-main' }, h('span', { class: 'face-l1' }, t('Side of {r}', { r: f.room.name })), h('span', { class: 'face-l2' }, (fin.own ? t('Own finish') + ': ' : t('As the room') + ': ') + finishSummary(fin))),
@@ -1046,7 +1046,7 @@ Object.assign(app, {
     const el = J.el, head = el.querySelector('.insp-head');
     if (!head || J.groups.length < 2) return;
     const row = h('nav', { class: 'jump-row', 'aria-label': t('Jump to a section') },
-      ...J.groups.map(g => h('button', { class: 'jump-chip', type: 'button', 'data-jump': g.key, onclick: () => this.jumpTo(g.key, true) }, g.label)));
+      ...J.groups.map(g => h('button', { 'data-act': 'finish-jump', class: 'jump-chip', type: 'button', 'data-jump': g.key, onclick: () => this.jumpTo(g.key, true) }, g.label)));
     head.classList.add('has-jump');
     head.appendChild(row);
     if (this._inspFresh) this._jumpPad = 0;

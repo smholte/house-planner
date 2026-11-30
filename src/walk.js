@@ -559,7 +559,7 @@ Object.assign(app, {
 
   walkBar() {
     const p = this.project, w = this.walking;
-    const seg = h('div', { class: 'seg' }, ...[['free', t('Free walk')], ['path', t('Path walk')]].map(([m, lab]) => h('button', { 'aria-pressed': String(w.mode === m), onclick: () => this.setWalkMode(m) }, icon(m === 'free' ? 'walk' : 'path'), h('span', { class: 'hide-xs' }, lab))));
+    const seg = h('div', { class: 'seg' }, ...[['free', t('Free walk')], ['path', t('Path walk')]].map(([m, lab]) => h('button', { 'data-act': 'walk-mode', 'aria-pressed': String(w.mode === m), onclick: () => this.setWalkMode(m) }, icon(m === 'free' ? 'walk' : 'path'), h('span', { class: 'hide-xs' }, lab))));
     const who = h('select', { class: 'select sm', 'aria-label': t('Who is walking') }, ...p.people.map(pp => h('option', { value: pp.id, selected: pp.id === w.personId }, `${pp.name} · ${String(pp.eye).replace('.', ',')} m`)));
     who.onchange = () => this.setWalkPerson(who.value);
     const rec = this.recorder;
@@ -583,7 +583,7 @@ Object.assign(app, {
       name.onchange = () => { this.mutate(() => { pp.name = name.value.trim() || pp.name; }, { project: true, keepInspector: true }); this.renderStageOverlays(); };
       const num = (val, lab, fn, unit, step) => { const i = h('input', { class: 'input num', value: String(val).replace('.', ','), inputmode: 'decimal', 'aria-label': lab }); i.onchange = () => { const v = parseFloat(i.value.replace(',', '.')); if (isFinite(v)) { this.mutate(() => fn(v), { project: true, keepInspector: true }); if (this.walker) this.walker.updateCamera(); this.renderStageOverlays(); } }; return h('div', { class: 'field' }, h('span', { class: 'flabel' }, lab), h('div', { class: 'input-unit' }, i, h('span', { class: 'unit' }, unit))); };
       sec.appendChild(h('div', { class: 'person-row' + (pp.id === w.personId ? ' on' : '') },
-        h('button', { class: 'btn sm' + (pp.id === w.personId ? ' primary' : ''), onclick: () => this.setWalkPerson(pp.id) }, icon('person')),
+        h('button', { 'data-act': 'walk-person', class: 'btn sm' + (pp.id === w.personId ? ' primary' : ''), onclick: () => this.setWalkPerson(pp.id) }, icon('person')),
         name,
         num(pp.eye, t('Eyes at'), v => { pp.eye = clamp(v, 0.8, 2.2); }, 'm'),
         num(pp.speed, t('Speed'), v => { pp.speed = clamp(v, 0.3, 4); }, 'm/s')));

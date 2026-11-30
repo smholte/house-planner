@@ -119,7 +119,7 @@ const UI = {
   toast(msg, opts = {}) {
     const root = $('#toasts');
     const t = h('div', { class: 'toast', role: 'status' }, h('span', null, msg));
-    if (opts.action) t.appendChild(h('button', { class: 'btn sm', onclick: () => { opts.action.fn(); t.remove(); } }, opts.action.label));
+    if (opts.action) t.appendChild(h('button', { 'data-act': 'toast-action', class: 'btn sm', onclick: () => { opts.action.fn(); t.remove(); } }, opts.action.label));
     root.appendChild(t);
     while (root.children.length > 3) root.firstChild.remove();
     setTimeout(() => t.remove(), opts.ms || (opts.action ? 6000 : 3200));
@@ -133,11 +133,11 @@ const UI = {
       const bodyEl = typeof body === 'string' ? h('p', null, body) : body;
       const foot = h('div', { class: 'dlg-foot' });
       const dlg = h('div', { class: 'dialog' + (wide ? ' wide' : ''), role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
-        h('div', { class: 'dlg-head' }, h('h2', null, title), h('button', { class: 'btn ghost icon sm', 'aria-label': 'Close', onclick: () => close(dismissValue) }, icon('close'))),
+        h('div', { class: 'dlg-head' }, h('h2', null, title), h('button', { 'data-act': 'dialog-close', class: 'btn ghost icon sm', 'aria-label': 'Close', onclick: () => close(dismissValue) }, icon('close'))),
         h('div', { class: 'dlg-body' }, bodyEl),
         foot);
       for (const a of actions) {
-        const b = h('button', { class: 'btn ' + (a.kind || ''), onclick: async () => {
+        const b = h('button', { 'data-act': 'dialog-answer', class: 'btn ' + (a.kind || ''), onclick: async () => {
           if (a.validate) { const ok = await a.validate(); if (!ok) return; }
           close(typeof a.value === 'function' ? a.value() : a.value);
         } }, a.icon ? icon(a.icon) : null, a.label);
@@ -197,7 +197,7 @@ const UI = {
       if (it === '-') { m.appendChild(h('div', { class: 'msep' })); continue; }
       if (it.node) { m.appendChild(it.node); continue; }
       if (it.heading) { m.appendChild(h('div', { class: 'mhead', role: 'presentation' }, it.heading)); continue; }
-      m.appendChild(h('button', { class: 'mi' + (it.danger ? ' danger' : ''), role: 'menuitem', disabled: it.disabled, ...(it.id ? { id: it.id } : {}), onclick: () => { if (!it.keepOpen) close(); it.fn && it.fn(); } }, it.icon ? icon(it.icon) : null, h('span', null, it.label)));
+      m.appendChild(h('button', { 'data-act': 'menu-item', class: 'mi' + (it.danger ? ' danger' : ''), role: 'menuitem', disabled: it.disabled, ...(it.id ? { id: it.id } : {}), onclick: () => { if (!it.keepOpen) close(); it.fn && it.fn(); } }, it.icon ? icon(it.icon) : null, h('span', null, it.label)));
     }
     const outside = e => { if (!m.contains(e.target) && !anchor.contains(e.target)) close(); };
     // Esc closes only the menu (not also the walk, a selection …)
