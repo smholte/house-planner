@@ -89,6 +89,7 @@ def run(p, phone):
     wide = pg.evaluate("() => [document.documentElement.scrollWidth, window.innerWidth, Math.max(...[...document.querySelectorAll('#set-furnlook-box *')].map(e => e.getBoundingClientRect().right))]")
     check(f'{tag}: … fits the screen', wide[0] <= wide[1] and wide[2] <= wide[1] + 1, wide)
     pg.screenshot(path=SHOTS + f'furnlook-settings-{tag.lower()}.png')
+    # covers: [data-act=set-furnlook-choice]
     press('#set-furnlook button[data-k="simple"]'); pg.wait_for_timeout(400)
     check(f'{tag}: … Simple: kept on this device', pg.evaluate("() => window.__hp.Settings.values.furnLook") == 'simple' and not pg.evaluate("() => window.__hp.furnLookReal()"))
     press('#set-furnlook button[data-k="auto"]'); pg.wait_for_timeout(400)

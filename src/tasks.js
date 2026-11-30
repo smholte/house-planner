@@ -76,9 +76,9 @@ Object.assign(app, {
         body.appendChild(sel);
       } else body.appendChild(h('div', { class: 'seg wrap tb-phases' },
         h('button', { 'aria-pressed': String(cur === 'all'), 'data-ph': 'all', onclick: () => { this._tbPhase = 'all'; paint(); } }, t('All phases')),
-        ...P.phase.map((x, i) => h('button', { 'aria-pressed': String(cur === x.ph.id), 'data-ph': x.ph.id, title: x.ph.name, onclick: () => { this._tbPhase = x.ph.id; paint(); } }, `${i + 1}. ${x.ph.name}`, h('small', { class: 'num' }, ' ' + Math.round(x.pct * 100) + '%')))));
+        ...P.phase.map((x, i) => h('button', { 'data-act': 'task-phase', 'aria-pressed': String(cur === x.ph.id), 'data-ph': x.ph.id, title: x.ph.name, onclick: () => { this._tbPhase = x.ph.id; paint(); } }, `${i + 1}. ${x.ph.name}`, h('small', { class: 'num' }, ' ' + Math.round(x.pct * 100) + '%')))));
       body.appendChild(h('div', { class: 'tb-tools' },
-        h('div', { class: 'seg', id: 'tb-mode' }, ...[['tick', t('Tick off')], ['details', t('Details')]].map(([k, lab]) => h('button', { 'aria-pressed': String(mode === k), 'data-k': k, onclick: () => { this._tbMode = k; paint(); } }, lab))),
+        h('div', { class: 'seg', id: 'tb-mode' }, ...[['tick', t('Tick off')], ['details', t('Details')]].map(([k, lab]) => h('button', { 'data-act': 'task-mode', 'aria-pressed': String(mode === k), 'data-k': k, onclick: () => { this._tbMode = k; paint(); } }, lab))),
         h('span', { class: 'note-muted' }, mode === 'tick' ? t('Tap a box: to do → busy → done.') : t('Tap a box for who, when and a note, or “not here”.'))));
       if (!P.rooms.length) { body.appendChild(h('p', { class: 'note-muted' }, t('No rooms yet: the board has a row for every room.'))); return; }
       const phases = cur === 'all' ? T.phases : T.phases.filter(ph => ph.id === cur);
@@ -89,7 +89,7 @@ Object.assign(app, {
         const v = await UI.prompt({ title: c.s.name, label: t('Who does this (everywhere)?'), value: c.s.who || '', placeholder: t('e.g. Alex, the painter, the builder') });
         if (v == null) return;
         setTasks(TT => { const s = TT.phases.find(x => x.id === c.ph.id).steps.find(x => x.id === c.s.id); s.who = v.trim(); }); paint();
-      } }, h('span', { class: 'tb-step-name' }, c.s.name), h('span', { class: 'tb-who' }, c.s.who || t('who?'))) : h('button', { class: 'tb-step', onclick: () => { this._tbPhase = c.ph.id; paint(); } }, h('span', { class: 'tb-step-name' }, `${T.phases.indexOf(c.ph) + 1}. ${c.ph.name}`)))));
+      } }, h('span', { class: 'tb-step-name' }, c.s.name), h('span', { class: 'tb-who' }, c.s.who || t('who?'))) : h('button', { 'data-act': 'task-step-open', class: 'tb-step', onclick: () => { this._tbPhase = c.ph.id; paint(); } }, h('span', { class: 'tb-step-name' }, `${T.phases.indexOf(c.ph) + 1}. ${c.ph.name}`)))));
       head.appendChild(h('th', { class: 'tb-pct' }, '%'));
       tbl.appendChild(h('thead', null, head));
       const tb = h('tbody');
@@ -105,7 +105,7 @@ Object.assign(app, {
           }
           const cell = cellOf(T, r.id, c.s.id), s = cellState(cell);
           const who = (cell && cell.who) || '';
-          tr.appendChild(h('td', { class: 'tb-cell' }, h('button', { class: 'tb-box st-' + s, 'data-cell': r.id + '|' + c.s.id, 'aria-label': `${r.name}: ${c.s.name}: ${t((TASK_STATES.find(x => x[0] === s) || [])[1])}`, title: [t((TASK_STATES.find(x => x[0] === s) || [])[1]), who || c.s.who, cell && cell.date, cell && cell.note].filter(Boolean).join(' · '),
+          tr.appendChild(h('td', { class: 'tb-cell' }, h('button', { 'data-act': 'task-cell', class: 'tb-box st-' + s, 'data-cell': r.id + '|' + c.s.id, 'aria-label': `${r.name}: ${c.s.name}: ${t((TASK_STATES.find(x => x[0] === s) || [])[1])}`, title: [t((TASK_STATES.find(x => x[0] === s) || [])[1]), who || c.s.who, cell && cell.date, cell && cell.note].filter(Boolean).join(' · '),
             onclick: async () => {
               if ((this._tbMode || 'tick') === 'tick') { setTasks(TT => { const k = r.id + '|' + c.s.id; const o = TT.cells[k] || {}; const ns = TASK_NEXT[cellState(o)]; TT.cells[k] = { ...o, s: ns, ...(ns === 'done' ? { date: o.date || todayStamp() } : {}) }; }); paint(); return; }
               await this.taskCellDialog(r, c.s, cell, setTasks); paint();
@@ -139,7 +139,7 @@ Object.assign(app, {
 
   async taskCellDialog(r, step, cell, setTasks) {
     const c = { s: 'todo', who: '', date: '', note: '', ...(cell || {}) };
-    const st = h('div', { class: 'seg wrap', id: 'tc-state' }, ...TASK_STATES.map(([k, lab]) => h('button', { 'aria-pressed': String(c.s === k), 'data-k': k, onclick: () => { c.s = k; for (const b of st.children) b.setAttribute('aria-pressed', String(b.dataset.k === k)); } }, t(lab))));
+    const st = h('div', { class: 'seg wrap', id: 'tc-state' }, ...TASK_STATES.map(([k, lab]) => h('button', { 'data-act': 'task-state', 'aria-pressed': String(c.s === k), 'data-k': k, onclick: () => { c.s = k; for (const b of st.children) b.setAttribute('aria-pressed', String(b.dataset.k === k)); } }, t(lab))));
     const who = h('input', { class: 'input', id: 'tc-who', value: c.who || '', placeholder: step.who || t('e.g. Alex'), autocomplete: 'off' });
     const date = h('input', { class: 'input', id: 'tc-date', type: 'date', value: c.date || '' });
     const note = h('textarea', { class: 'textarea', id: 'tc-note', placeholder: t('What is left, what to buy …') }); note.value = c.note || '';

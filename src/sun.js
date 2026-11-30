@@ -290,11 +290,11 @@ Object.assign(app, {
       for (let i = 0; i < first; i++) grid.appendChild(h('span'));
       for (let d = 1; d <= days; d++) {
         const doy = doyAt(month, d);
-        grid.appendChild(h('button', { type: 'button', class: 'dp-day' + (doy === today ? ' today' : ''), 'aria-pressed': String(doy === sel), 'data-doy': String(doy), onclick: () => pick(doy) }, String(d)));
+        grid.appendChild(h('button', { 'data-act': 'sun-day', type: 'button', class: 'dp-day' + (doy === today ? ' today' : ''), 'aria-pressed': String(doy === sel), 'data-doy': String(doy), onclick: () => pick(doy) }, String(d)));
       }
     };
-    const nav = (dm, lab) => h('button', { type: 'button', class: 'btn ghost icon sm dp-nav', id: dm < 0 ? 'dp-prev' : 'dp-next', 'aria-label': lab, title: lab, onclick: () => { month = (month + dm + 12) % 12; paint(); } }, icon(dm < 0 ? 'back' : 'forward'));
-    const quick = (lab, doy) => h('button', { type: 'button', class: 'chip', onclick: () => { month = new Date(Date.UTC(SUN_YEAR, 0, doy)).getUTCMonth(); pick(doy); } }, lab);
+    const nav = (dm, lab) => h('button', { 'data-act': 'sun-month-nav', type: 'button', class: 'btn ghost icon sm dp-nav', id: dm < 0 ? 'dp-prev' : 'dp-next', 'aria-label': lab, title: lab, onclick: () => { month = (month + dm + 12) % 12; paint(); } }, icon(dm < 0 ? 'back' : 'forward'));
+    const quick = (lab, doy) => h('button', { 'data-act': 'sun-quick-day', type: 'button', class: 'chip', onclick: () => { month = new Date(Date.UTC(SUN_YEAR, 0, doy)).getUTCMonth(); pick(doy); } }, lab);
     const body = h('div', { class: 'dpick' }, head,
       h('div', { class: 'dp-bar' }, mLab, h('span', { class: 'spacer' }), nav(-1, t('Previous month')), nav(1, t('Next month'))),
       grid,
@@ -316,11 +316,11 @@ Object.assign(app, {
     const paint = () => {
       head.textContent = fmtClock(hr * 60 + mi);
       hours.textContent = ''; mins.textContent = '';
-      for (let H = 4; H <= 23; H++) hours.appendChild(h('button', { type: 'button', class: 'tp-btn', 'aria-pressed': String(H === hr), 'data-h': String(H), onclick: () => set(H, mi) }, String(H).padStart(2, '0')));
-      for (let M = 0; M < 60; M += 5) mins.appendChild(h('button', { type: 'button', class: 'tp-btn', 'aria-pressed': String(M === mi), 'data-m': String(M), disabled: hr >= 23 && M > 0, onclick: () => set(hr, M) }, ':' + String(M).padStart(2, '0')));
+      for (let H = 4; H <= 23; H++) hours.appendChild(h('button', { 'data-act': 'sun-hour', type: 'button', class: 'tp-btn', 'aria-pressed': String(H === hr), 'data-h': String(H), onclick: () => set(H, mi) }, String(H).padStart(2, '0')));
+      for (let M = 0; M < 60; M += 5) mins.appendChild(h('button', { 'data-act': 'sun-minute', type: 'button', class: 'tp-btn', 'aria-pressed': String(M === mi), 'data-m': String(M), disabled: hr >= 23 && M > 0, onclick: () => set(hr, M) }, ':' + String(M).padStart(2, '0')));
     };
     const tm = sunTimes(this.placeNow(), this.settings.sunDay);
-    const quick = (lab, m) => m == null ? null : h('button', { type: 'button', class: 'chip', onclick: () => { const c = clamp(Math.round(m / 5) * 5, 240, 1380); set(Math.floor(c / 60), c % 60); } }, lab);
+    const quick = (lab, m) => m == null ? null : h('button', { 'data-act': 'sun-quick-time', type: 'button', class: 'chip', onclick: () => { const c = clamp(Math.round(m / 5) * 5, 240, 1380); set(Math.floor(c / 60), c % 60); } }, lab);
     const body = h('div', { class: 'dpick tpick' }, head,
       h('div', { class: 'tp-cap' }, t('Hour')), hours,
       h('div', { class: 'tp-cap' }, t('Minutes')), mins,

@@ -678,7 +678,7 @@ Object.assign(app, {
     const wIn = h('input', { class: 'input num', id: 'f-kit-w', value: String(Math.round(u.w * 1000) / 10).replace('.', ','), inputmode: 'decimal', disabled: ro });
     wIn.onchange = () => { const v = parseFloat(wIn.value.replace(',', '.')); if (isFinite(v) && v >= 1) up(x => { x.w = +(v / 100).toFixed(4); }); };
     sec.appendChild(h('div', { class: 'field' }, h('label', { for: 'f-kit-w' }, t('Width')), h('div', { class: 'input-unit' }, wIn, h('span', { class: 'unit' }, 'cm'))));
-    if (!['panel', 'filler'].includes(u.k)) sec.appendChild(h('div', { class: 'chips-row' }, ...K_WIDTHS.map(w => h('button', { class: 'chip', disabled: ro, 'aria-pressed': String(Math.abs(u.w - w) < 0.0005), onclick: () => up(x => { x.w = w; }) }, String(Math.round(w * 100))))));
+    if (!['panel', 'filler'].includes(u.k)) sec.appendChild(h('div', { class: 'chips-row' }, ...K_WIDTHS.map(w => h('button', { 'data-act': 'kitchen-unit-width', class: 'chip', disabled: ro, 'aria-pressed': String(Math.abs(u.w - w) < 0.0005), onclick: () => up(x => { x.w = w; }) }, String(Math.round(w * 100))))));
     const seg = (label, items, cur, fn, cls) => sec.appendChild(this.segRow(label, items, cur, fn, ro, cls));
     const n = u.n;
     if (['base', 'sink', 'onbox'].includes(u.k)) seg(t('Doors'), (u.k === 'onbox' ? [['0', 'None (panel)']] : []).concat([['1', '1'], ['2', '2']]).concat(u.k === 'sink' ? [['drawer', 'Drawer']] : []), u.k === 'sink' && n === 0 ? 'drawer' : String(n ?? (u.k === 'onbox' ? 1 : u.w > 0.5 ? 2 : 1)), k => up(x => { x.n = k === 'drawer' ? 0 : +k; }), 'kit-n');
@@ -738,7 +738,7 @@ Object.assign(app, {
   kitRunSection(f, ro, CH) {
     const isl = isIsland(f);
     const sec = h('div', { class: 'insp-sec' }, h('div', { class: 'eyebrow' }, isl ? t('The island') : t('The run')));
-    const chip = (label, on, fn, id) => h('button', { class: 'chip', id, 'aria-pressed': String(!!on), disabled: ro, onclick: fn }, label);
+    const chip = (label, on, fn, id) => h('button', { 'data-act': 'kitchen-chip', class: 'chip', id, 'aria-pressed': String(!!on), disabled: ro, onclick: fn }, label);
     const opts = h('div', { class: 'actions' });
     if (!isl) {
       opts.appendChild(chip(t('Wall cabinets'), f.wallUnits !== false, () => this.updateFurn(f.id, x => { x.wallUnits = x.wallUnits === false; })));
@@ -780,7 +780,7 @@ Object.assign(app, {
     const colorField = (label, id, val, fn, sw) => {
       const c = h('input', { type: 'color', id, value: val, disabled: ro, 'aria-label': label });
       c.addEventListener('input', () => this.updateFurn(f.id, x => fn(x, c.value), 'kc-' + id));
-      return h('div', { class: 'field' }, h('span', { class: 'flabel' }, label), h('div', { class: 'color-row' }, c, h('div', { class: 'swatches' }, ...sw.map(cc => h('button', { class: 'swatch', style: { background: cc }, disabled: ro, 'aria-label': label + ' ' + cc, 'aria-pressed': String((val || '').toLowerCase() === cc.toLowerCase()), onclick: () => up(x => fn(x, cc)) })))));
+      return h('div', { class: 'field' }, h('span', { class: 'flabel' }, label), h('div', { class: 'color-row' }, c, h('div', { class: 'swatches' }, ...sw.map(cc => h('button', { 'data-act': 'kitchen-swatch', class: 'swatch', style: { background: cc }, disabled: ro, 'aria-label': label + ' ' + cc, 'aria-pressed': String((val || '').toLowerCase() === cc.toLowerCase()), onclick: () => up(x => fn(x, cc)) })))));
     };
     sec.appendChild(colorField(t('Fronts'), 'f-kit-front', f.color || '#E9E6E0', (x, v) => { x.color = v; }, ['#F2F0EC', '#E9E6E0', '#C9C4BA', '#8C8780', '#3C3E40', '#1E1F21', '#A88A6A', '#B08A62', '#6E5440', '#5E6B5A']));
     sec.appendChild(h('div', { class: 'actions' }, h('button', { class: 'chip', id: 'f-kit-grain', 'aria-pressed': String(!!f.grain), disabled: ro, onclick: () => up(x => { x.grain = !x.grain || undefined; }) }, t('Wood grain'))));

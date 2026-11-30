@@ -12,6 +12,9 @@ precheck can run it in a second. Its stable id, in this order (the first one it 
 
     #<id>                  the element's id (index.html, h('button', { id: 'x' }), a menu item's id: 'x')
     [data-tool=<x>]        a data-tool / data-mode / data-dim value written in the source (tool rail, bars)
+    [data-act=<x>]         task 0059: a button whose text is made at run time (segment buttons from a list, rows) says
+                           what it is with a literal group name: 'data-act': 'wall-kind' – one action per group; the
+                           item's own key stays in its data-k / data-st / … (a button the app makes in a loop is ONE action)
     btn:<English text>     a button without an id: its aria-label / title / text, which is its i18n key (the English
                            text is the key in i18n/translations.json, so it changes only when the text changes)
     menu:<English text>    a menu, ⋯ or toast entry ({ label: t('…'), fn: … })
@@ -137,7 +140,7 @@ def scan_js(path: str) -> tuple[list[dict], list[dict]]:
         elif tag != 'button':
             continue                      # fields without an id: part of their panel, not an action of their own
         else:
-            for d in ('data-tool', 'data-mode', 'data-dim'):
+            for d in ('data-tool', 'data-mode', 'data-dim', 'data-act'):
                 v = _attr(attrs, d)
                 if v:
                     aid = f'[{d}={v}]'
@@ -158,7 +161,7 @@ def scan_js(path: str) -> tuple[list[dict], list[dict]]:
         if aid and not aid.startswith('btn:{'):
             acts.append({'id': aid, 'kind': tag, 'where': where, 'cls': _classes(attrs)})
         else:
-            loose.append({'where': where, 'code': text[m.start():m.start() + 110].split('\n')[0]})
+            loose.append({'where': where, 'pos': i, 'code': text[m.start():m.start() + 110].split('\n')[0]})
     # menu, ⋯ and toast entries: { label: t('…'), …, fn: … }
     for m in re.finditer(r"\{\s*label:\s*(t\(\s*'(?:[^'\\]|\\.)*'[^)]*\)|'(?:[^'\\]|\\.)*')", text):
         obj, _ = _braced(text, m.start())
@@ -231,7 +234,7 @@ def covered_by(aid: str, texts: dict, cls: list[str] | None = None) -> list[str]
         pat = re.compile(r"#" + x + r"(?![\w-])|['\"]" + x + r"['\"]|id=['\"]?" + x + r"(?![\w-])")
     elif aid.startswith('['):
         d, v = aid[1:-1].split('=', 1)
-        pat = re.compile(re.escape(d) + r"""=\\?['"]?""" + re.escape(v) + r"""(?![\w-])""")
+        pat = re.compile(re.escape(d) + r"""=\\?['"]?""" + re.escape(v.rstrip('*')) + (r"""[\w-]*""" if v.endswith('*') else r"""(?![\w-])"""))
     else:
         lab = aid.split(':', 1)[1]
         lab = lab.split('{')[0].rstrip() if '{' in lab else lab        # 'Auto ({l})' → pressed as has-text("Auto (")

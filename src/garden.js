@@ -518,11 +518,11 @@ Object.assign(app, {
       box.appendChild(h('span', { class: 'hint' }, t('No plot yet.')));
       box.appendChild(h('button', { class: 'btn sm primary', id: 'g-make-plot', onclick: () => this.makePlot('around') }, icon('plus'), t('Plot around the house')));
       // (the plot of the house built into the app, from its site plan)
-      if (HOUSE.plot) box.appendChild(h('button', { class: 'btn sm', id: HOUSE.plot.id, onclick: () => this.makePlot('house') }, t(HOUSE.plot.label)));
+      if (HOUSE.plot) box.appendChild(h('button', { 'data-act': 'garden-plot-house', class: 'btn sm', id: HOUSE.plot.id, onclick: () => this.makePlot('house') }, t(HOUSE.plot.label)));
       return;
     }
     o.gMode = o.gMode || 'area';
-    const seg = h('div', { class: 'seg g-mode' }, ...[['area', t('Area')], ['line', t('Line')], ['plant', t('Plant')]].map(([k, l]) => h('button', { 'data-k': k, 'aria-pressed': String(o.gMode === k), onclick: () => { o.gMode = k; view && view.cancelChain(); this.renderStageOverlays(); } }, l)));
+    const seg = h('div', { class: 'seg g-mode' }, ...[['area', t('Area')], ['line', t('Line')], ['plant', t('Plant')]].map(([k, l]) => h('button', { 'data-act': 'garden-mode', 'data-k': k, 'aria-pressed': String(o.gMode === k), onclick: () => { o.gMode = k; view && view.cancelChain(); this.renderStageOverlays(); } }, l)));
     box.appendChild(seg);
     if (o.gMode === 'area') {
       o.gArea = o.gArea || 'tiles';

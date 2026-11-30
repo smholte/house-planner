@@ -411,7 +411,7 @@ Object.assign(app, {
     for (const it of items) {
       const o = planItem(plan, it);
       const label = it.type === 'wall' ? `${t('Wall')} ${fmtMM(wallLen(o))} mm` : it.type === 'room' ? o.name : it.type === 'point' ? ptName(o) : it.type === 'stair' ? t('Stair') : t({ door: 'Door', window: 'Window', opening: 'Opening' }[o.kind] || 'Opening') + ' ' + fmtMM(o.w);
-      list.appendChild(h('div', { class: 'room-row multi-row' }, h('span', { class: 'sw ms-' + it.type }), h('button', { class: 'linklike', onclick: () => this.select(it.type === 'room' ? { ...it, storey: o.storey } : it) }, label),
+      list.appendChild(h('div', { class: 'room-row multi-row' }, h('span', { class: 'sw ms-' + it.type }), h('button', { 'data-act': 'multi-select-row', class: 'linklike', onclick: () => this.select(it.type === 'room' ? { ...it, storey: o.storey } : it) }, label),
         h('button', { class: 'btn ghost icon sm', 'aria-label': t('Take out of the selection'), onclick: () => this.multiToggle(it) }, icon('close'))));
     }
     el.appendChild(h('div', { class: 'insp-sec' }, list));
@@ -522,7 +522,7 @@ Object.assign(app, {
     const box = h('div', { class: 'insp-sec' }, h('div', { class: 'actions' }, ...row));
     if (many) {
       box.appendChild(h('div', { class: 'field' }, h('span', { class: 'flabel' }, t('Line up with the first piece')),
-        h('div', { class: 'seg wrap align-seg' }, ...[['left', 'Left'], ['centre', 'Centre'], ['right', 'Right'], ['top', 'Back'], ['middle', 'Middle'], ['bottom', 'Front']].map(([k, lab]) => h('button', { 'data-k': k, onclick: () => this.alignFurniture(k) }, t(lab))))));
+        h('div', { class: 'seg wrap align-seg' }, ...[['left', 'Left'], ['centre', 'Centre'], ['right', 'Right'], ['top', 'Back'], ['middle', 'Middle'], ['bottom', 'Front']].map(([k, lab]) => h('button', { 'data-act': 'furniture-align', 'data-k': k, onclick: () => this.alignFurniture(k) }, t(lab))))));
       if (ids.length > 2) box.appendChild(h('div', { class: 'actions' },
         h('button', { class: 'btn sm', id: 'fe-spread-x', onclick: () => this.spreadFurniture('x') }, t('Spread left to right')),
         h('button', { class: 'btn sm', id: 'fe-spread-y', onclick: () => this.spreadFurniture('y') }, t('Spread back to front'))));
