@@ -68,13 +68,19 @@ def run(p, phone, theme):
     check(f'{tag}: undo twice – the first place again', abs(pl3['lat'] - first['lat']) < 1e-4 and abs(pl3['lon'] - first['lon']) < 1e-4, pl3)
     # a pasted link
     pg.evaluate("() => window.__hp.app.select({ type: 'plot' })"); pg.wait_for_timeout(500)
-    pg.fill('#f-place-link', 'https://www.google.com/maps/@40.4168,-3.7038,12z'); pg.click('#b-place-link'); pg.wait_for_timeout(700)
+    pg.fill('#f-place-link', 'https://www.google.com/maps/@40.4168,-3.7038,12z'); pg.click('#b-place-link')
+    try: pg.wait_for_function("([la, lo]) => { const q = window.__hp.placeOf(window.__hp.app.project); return q && Math.abs(q.lat - la) < 0.001 && Math.abs(q.lon - lo) < 0.001; }", arg=[40.4168, -3.7038], timeout=15000)
+    except Exception: pass   # (the check below says what went wrong)
     check(f'{tag}: a pasted Google link sets the place', near(pg.evaluate(PLACE), 40.4168, -3.7038), pg.evaluate(PLACE))
     pg.evaluate("() => window.__hp.app.select({ type: 'plot' })"); pg.wait_for_timeout(500)
-    pg.fill('#f-place-link', 'https://www.openstreetmap.org/#map=17/38.7223/-9.1393'); pg.click('#b-place-link'); pg.wait_for_timeout(700)
+    pg.fill('#f-place-link', 'https://www.openstreetmap.org/#map=17/38.7223/-9.1393'); pg.click('#b-place-link')
+    try: pg.wait_for_function("([la, lo]) => { const q = window.__hp.placeOf(window.__hp.app.project); return q && Math.abs(q.lat - la) < 0.001 && Math.abs(q.lon - lo) < 0.001; }", arg=[38.7223, -9.1393], timeout=15000)
+    except Exception: pass   # (the check below says what went wrong)
     check(f'{tag}: a pasted OpenStreetMap link sets the place', near(pg.evaluate(PLACE), 38.7223, -9.1393))
     pg.evaluate("() => window.__hp.app.select({ type: 'plot' })"); pg.wait_for_timeout(500)
-    pg.fill('#f-place-link', 'not a place'); pg.click('#b-place-link'); pg.wait_for_timeout(400)
+    pg.fill('#f-place-link', 'not a place'); pg.click('#b-place-link')
+    try: pg.wait_for_function("() => /no place I can read/.test((document.querySelector('#place-msg') || {}).textContent || '')", timeout=15000)
+    except Exception: pass
     check(f'{tag}: a link it cannot read says so and changes nothing', 'no place I can read' in pg.inner_text('#place-msg') and near(pg.evaluate(PLACE), 38.7223, -9.1393))
     # the zone chosen in the panel
     pg.select_option('#f-zone', 'Europe/London'); pg.wait_for_timeout(600)
