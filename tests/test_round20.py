@@ -81,15 +81,16 @@ with sync_playwright() as p:
     check('… the plain white one beside it light (white, a little blue from the sky), not red', min(L) > 40 and L[0] < 1.3 * L[2], vc)
     check('… and the scene\'s own colours are left alone (the library wrote zeros into them)', vc['kept'] == vc['before'], vc)
     t0 = pg.evaluate(TREESUM)
+    br = pg.evaluate(BRIGHT, [160, 100, False])
+    t1 = pg.evaluate(TREESUM)
     if os.environ.get('R20_PROBE'):
         # (task 0054: on a GitHub runner, many times over: the denoised picture and the raw samples side by side)
         import json
+        print('PROBE first', json.dumps({'denoised': br, 'raw': br}), flush=True)
         for i in range(int(os.environ['R20_PROBE'])):
             a = pg.evaluate(BRIGHT, [160, 100, False]); r = pg.evaluate(BRIGHT, [160, 100, True])
             print('PROBE', i, json.dumps({'denoised': a, 'raw': r}), flush=True)
         sys.exit(0)
-    br = pg.evaluate(BRIGHT, [160, 100, False])
-    t1 = pg.evaluate(TREESUM)
     check('the house\'s trees, hedges and reeds keep their colours through a path trace', t0[0] > 0 and t0 == t1, (t0, t1))
     ratio = br['pt'][0] / max(1e-6, br['lp'][0])
     # (since 1 Nov, late evening the path tracer meters its own exposure like a camera – Auto; the light passes only
