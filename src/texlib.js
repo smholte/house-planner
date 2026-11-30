@@ -214,7 +214,11 @@ function libLoadSet(id) {
   })).catch(e => console.warn('pictures', id, e)).then(() => {
     TEXLIB.loading--;
     const ok = maps.some(k => TEXLIB.img.has(id + '|' + k));
-    if (ok) { s.lazy = false; TEXLIB.lazy.set(id, true); texlibRefresh([id + '|color']); }
+    if (ok) {
+      s.lazy = false; TEXLIB.lazy.set(id, true); texlibRefresh([id + '|color']);
+      // (the level changed while it loaded – a 2K set arriving after "Phone" was chosen: now at the size asked)
+      if (libWantPx() !== want) libUpgrade();
+    }
     else TEXLIB.lazy.set(id, 'missing');
     return ok;
   });
