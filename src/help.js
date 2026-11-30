@@ -37,7 +37,7 @@ const HELP = [
   ['button[data-tool="stair"]', 'Stair', 'Draw a stair between two storeys (T).'],
   ['button[data-tool="void"]', 'Hole in the floor', 'A stairwell or void (H).'],
   ['button[data-tool="garden"]', 'Garden', 'Areas, paths, walls, hedges, trees and plants (G).'],
-  ['button[data-tool="measure"]', 'Measure', 'Tap two points to measure, in 2D and 3D (M).'],
+  ['button[data-tool="measure"]', 'Measure', 'Tap two points to measure: corners, wall faces, doors, windows and furniture snap. Free space: one tap between two walls. Keep saves them on the plan (M).'],
   ['#btn-history', 'History', 'Every change of this session with its name: go back several steps at once (Ctrl+H).'],
   ['button[aria-label="Undo"]', 'Undo', 'Undo the last change (Ctrl+Z).'],
   ['button[aria-label="Redo"]', 'Redo', 'Redo it (Ctrl+Shift+Z).'],
@@ -58,7 +58,26 @@ const HELP_KEYS = [
   ['Space + drag', 'Move the plan'], ['W A S D, arrows', 'Walking'],
 ];
 
+const GUIDE_FOR_MODE = { build: 'build', furnish: 'furnish', view: 'view3d' };
+
 Object.assign(app, {
+  /** the user guide (task 0050): the page built from docs/USER-GUIDE.md, inside the app (works offline); `section` = an anchor
+      of the guide, else the one of the open mode (the projects page: the start) */
+  userGuide(section) {
+    if (document.querySelector('.guide-ov') || typeof GUIDE_HTML === 'undefined') return;
+    if (!section) section = this.project ? (GUIDE_FOR_MODE[this.mode] || 'screen') : 'start';
+    const frame = h('iframe', { class: 'guide-frame', id: 'guide-frame', title: t('User guide') });
+    const esc = e => { if (e.key === 'Escape') { e.stopPropagation(); done(); } };
+    const done = () => { ov.remove(); document.removeEventListener('keydown', esc, true); };
+    const ov = h('div', { class: 'guide-ov', id: 'guide-ov', role: 'dialog', 'aria-label': t('User guide') },
+      h('div', { class: 'guide-head' }, h('strong', null, t('User guide')), h('button', { class: 'btn ghost icon sm', id: 'guide-close', 'aria-label': t('Close'), onclick: () => done() }, icon('close'))), frame);
+    frame.addEventListener('load', () => { try { const el = frame.contentDocument.getElementById(section); if (el) el.scrollIntoView(); } catch (_) {} });
+    frame.srcdoc = GUIDE_HTML;
+    document.addEventListener('keydown', esc, true);
+    document.body.appendChild(ov);
+    this.lastGuide = section;
+  },
+
   /** the overlay: numbered badges on the buttons, and the list */
   helpOverlay() {
     if (document.querySelector('.help-ov')) return;
@@ -98,7 +117,8 @@ Object.assign(app, {
     const panel = h('div', { class: 'help-panel', onclick: e => e.stopPropagation() },
       h('div', { class: 'help-head' }, h('h2', null, t('What the buttons do')), h('button', { class: 'btn ghost icon sm', id: 'help-close', 'aria-label': t('Close'), onclick: () => done() }, icon('close'))),
       h('p', { class: 'note-muted' }, t('Each number is on a button on the screen now. Tap a number to see which.')), list, keys,
-      h('div', { class: 'actions' }, h('button', { class: 'btn sm', id: 'help-feedback', onclick: () => { done(); this.feedbackDialog(); } }, icon('edit'), t('Send feedback…'))));
+      h('div', { class: 'actions' }, typeof GUIDE_HTML === 'undefined' ? null : h('button', { class: 'btn sm', id: 'help-guide', onclick: () => { done(); this.userGuide(); } }, icon('question'), t('User guide')),
+        h('button', { class: 'btn sm', id: 'help-feedback', onclick: () => { done(); this.feedbackDialog(); } }, icon('edit'), t('Send feedback…'))));
     ov.append(marks, panel);
     const pick = n => {
       for (const el of ov.querySelectorAll('[data-n]')) el.classList.toggle('on', +el.dataset.n === n);
