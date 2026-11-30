@@ -26,6 +26,13 @@ The modules of the owner's own house (its plot, neighbourhood, documents …) ar
     src/plan2d-x.js  2D part 2: furniture drawing + dragging / turning / sizing (handles), snapFurniture() (sides
                      against wall faces and other pieces; wall pieces turn their back to the wall; corners), note pins,
                      walking paths, space-check marks, taps in Furnish and View (modeDown / modeDrag / modeTap)
+    src/measure2d.js the Measure tool on the plan (task 0074; Build, Furnish, View): measureGeometry() = the faces (wall
+                     pieces as drawn = the finished face; windows count as wall, doors as open) and points (corners, door
+                     and window edges, furniture) of a storey; measureSnap() (corners within ¾ of the reach, then faces;
+                     a second point on a parallel face goes square across), measureFree() = free space by one tap (rays
+                     across and along the nearest face); the session's measures in app.measures2d, kept ones in
+                     project.measures [{id, storey, a, b}] (optional; PDF plans only with "Kept measures"); a held
+                     finger shows a magnifier (drawLoupe: <use> of the plan, 3×)
     src/view3d.js    three.js 3D views; slice tool (SLICE.sets; slices are saved in project.slices via
                      app.persistSlices, sliceToJSON / sliceFromJSON); ViewCube; home views (project.homeViews)
     src/view3d-x.js  3D part 2: ceilings (facing down, so invisible from above; none under a sloping roof),
