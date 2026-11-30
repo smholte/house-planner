@@ -42,7 +42,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(1500)
     s0 = pg.evaluate(STATS)
     known = pg.evaluate("() => Object.keys(window.__hp.TEXLIB.data.sets).length")
-    check('projects page: the picture sets are known (the 25 of the single file + the library's new ones), not one picture or sky decoded', known == N_SETS and s0['pictures'] == 0 and s0['skies'] == [], (known, s0))
+    check('projects page: the picture sets are known (the 25 of the single file + the library\'s new ones), not one picture or sky decoded', known == N_SETS and s0['pictures'] == 0 and s0['skies'] == [], (known, s0))
     kept = pg.evaluate("() => window.__hp.TEXLIB.kept")
     check('… the base pictures are still kept on the device for offline use (not decoded)', kept is True and pg.evaluate(STATS)['pictures'] == 0, kept)
     open_example(pg); pg.wait_for_timeout(2500)
