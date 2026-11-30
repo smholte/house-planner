@@ -100,7 +100,9 @@ def editor_menu(p, phone, theme):
         menu_entry(pg, phone, 'Home view', anchor='#btn-display')
     try: pg.wait_for_function("(v0) => window.__hp.app.panes[0].view.cam.ty !== v0", arg=v0, timeout=20000)
     except Exception: pass
-    check(f'{tag}: Home view brings the plan back', pg.evaluate("() => window.__hp.app.panes[0].view.cam.ty") != v0)
+    # (the detail says what was on screen when it fails: the camera, the open menus and dialogs, the view – task 0063 saw it fail on GitHub only)
+    check(f'{tag}: Home view brings the plan back', pg.evaluate("() => window.__hp.app.panes[0].view.cam.ty") != v0,
+          pg.evaluate("(v0) => { const a = window.__hp.app, v = a.panes[0].view; return { v0, ty: v.cam.ty, dim: a.view && a.view.dim, mode: a.mode, menus: [...document.querySelectorAll('body > .menu')].map(m => m.innerText.slice(0, 200)), dialogs: document.querySelectorAll('.scrim').length, fit: !!document.querySelector('#btn-fit'), fitVis: (() => { const b = document.querySelector('#btn-fit'); return b ? b.getBoundingClientRect().width : -1; })(), display: (() => { const b = document.querySelector('#btn-display'); return b ? [b.getBoundingClientRect().x, b.getBoundingClientRect().width] : null; })(), w: innerWidth }; }", v0))
     # covers: menu:All projects
     menu_entry(pg, phone, 'All projects')
     check(f'{tag}: ⋯ All projects: the projects page', pg.is_visible('#project-list') and not pg.is_visible('#btn-menu'))
