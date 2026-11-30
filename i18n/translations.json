@@ -7719,10 +7719,6 @@
   "Tik op twee punten van het huis om te meten (hoeken klikken vast).",
   "Trykk på to punkter på huset for å måle (festes til hjørner)."
  ],
- "Tap two points to measure, in 2D and 3D (M).": [
-  "Tik twee punten aan om te meten, in 2D en 3D (M).",
-  "Trykk på to punkter for å måle, i 2D og 3D (M)."
- ],
  "Tap two points to measure.": [
   "Tik op twee punten om te meten.",
   "Trykk på to punkter for å måle."
@@ -12718,5 +12714,97 @@
  "to {h}": [
   "tot {h}",
   "til {h}"
+ ],
+ "From {a} to {b}. Walls are measured at their finished (plastered) face, as drawn.": [
+  "Van {a} tot {b}. Muren worden gemeten aan hun afgewerkte (gestucte) kant, zoals getekend.",
+  "Fra {a} til {b}. Vegger måles på den ferdige (pussede) siden, slik de er tegnet."
+ ],
+ "Keep these measures on the plan, saved with the house": [
+  "Deze maten op de plattegrond bewaren, opgeslagen met het huis",
+  "Behold disse målene på planen, lagret med huset"
+ ],
+ "Kept measures": [
+  "Bewaarde maten",
+  "Lagrede mål"
+ ],
+ "Kept: {n}": [
+  "Bewaard: {n}",
+  "Lagret: {n}"
+ ],
+ "Measure on the plan": [
+  "Meten op de plattegrond",
+  "Mål på planen"
+ ],
+ "No faces around this point to measure between.": [
+  "Geen wanden rond dit punt om tussen te meten.",
+  "Ingen flater rundt dette punktet å måle mellom."
+ ],
+ "Now tap the second point.": [
+  "Tik nu op het tweede punt.",
+  "Trykk nå på det andre punktet."
+ ],
+ "One tap between two faces: the free space across and along": [
+  "Eén tik tussen twee wanden: de vrije ruimte dwars en in de lengte",
+  "Ett trykk mellom to flater: den frie plassen på tvers og på langs"
+ ],
+ "Remove kept measures?": [
+  "Bewaarde maten verwijderen?",
+  "Fjerne lagrede mål?"
+ ],
+ "Remove the kept measures of this floor": [
+  "De bewaarde maten van deze verdieping verwijderen",
+  "Fjern de lagrede målene på denne etasjen"
+ ],
+ "Tap between two walls (or a wall and furniture) to see the free space.": [
+  "Tik tussen twee muren (of een muur en een meubel) om de vrije ruimte te zien.",
+  "Trykk mellom to vegger (eller en vegg og et møbel) for å se den frie plassen."
+ ],
+ "Tap on the plan to measure.": [
+  "Tik op de plattegrond om te meten.",
+  "Trykk på planen for å måle."
+ ],
+ "Tap two points to measure: corners, wall faces, doors, windows and furniture snap. Free space: one tap between two walls. Keep saves them on the plan (M).": [
+  "Tik twee punten aan om te meten: hoeken, wandvlakken, deuren, ramen en meubels klikken vast. Vrije ruimte: één tik tussen twee muren. Bewaren zet ze op de plattegrond (M).",
+  "Trykk på to punkter for å måle: hjørner, veggflater, dører, vinduer og møbler fester seg. Fri plass: ett trykk mellom to vegger. Behold lagrer dem på planen (M)."
+ ],
+ "Tap two points: corners, wall faces, door and window edges and furniture snap.": [
+  "Tik twee punten aan: hoeken, wandvlakken, deur- en raamkanten en meubels klikken vast.",
+  "Trykk på to punkter: hjørner, veggflater, dør- og vinduskanter og møbler fester seg."
+ ],
+ "The {n} kept measures of this floor go from the plan (Undo brings them back).": [
+  "De {n} bewaarde maten van deze verdieping gaan van de plattegrond (Ongedaan maken haalt ze terug).",
+  "De {n} lagrede målene på denne etasjen fjernes fra planen (Angre henter dem tilbake)."
+ ],
+ "Two points": [
+  "Twee punten",
+  "To punkter"
+ ],
+ "corner": [
+  "hoek",
+  "hjørne"
+ ],
+ "door or window edge": [
+  "deur- of raamkant",
+  "dør- eller vinduskant"
+ ],
+ "free point": [
+  "vrij punt",
+  "fritt punkt"
+ ],
+ "furniture": [
+  "meubel",
+  "møbel"
+ ],
+ "furniture corner": [
+  "hoek van een meubel",
+  "møbelhjørne"
+ ],
+ "wall face": [
+  "wandvlak",
+  "veggflate"
+ ],
+ "{n} kept on the plan. PDF plans show them when \"Kept measures\" is ticked.": [
+  "{n} bewaard op de plattegrond. PDF-plattegronden tonen ze als \"Bewaarde maten\" is aangevinkt.",
+  "{n} lagret på planen. PDF-planer viser dem når «Lagrede mål» er krysset av."
  ]
 }
