@@ -4,6 +4,8 @@ surfaces keep their drawn texture (never a picture that isn't there: no black or
 its first pass only when the pictures are in. TEXLIB.ready = nothing loading and every 3D view built with what came.
 PC light (the app folder, pictures from lib/) and phone dark (the single file, its built-in pictures)."""
 from common import *
+import json
+N_SETS = len([it for it in json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'build', 'library', 'library.json')))['items'] if it['kind'] == 'tex'])   # (task 0066)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SINGLE = os.path.join(ROOT, 'dist', 'house-planner.html')
@@ -40,7 +42,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(1500)
     s0 = pg.evaluate(STATS)
     known = pg.evaluate("() => Object.keys(window.__hp.TEXLIB.data.sets).length")
-    check('projects page: the picture sets are known (25), not one picture or sky decoded', known == 25 and s0['pictures'] == 0 and s0['skies'] == [], (known, s0))
+    check('projects page: the picture sets are known (the 25 of the single file + the library's new ones), not one picture or sky decoded', known == N_SETS and s0['pictures'] == 0 and s0['skies'] == [], (known, s0))
     kept = pg.evaluate("() => window.__hp.TEXLIB.kept")
     check('… the base pictures are still kept on the device for offline use (not decoded)', kept is True and pg.evaluate(STATS)['pictures'] == 0, kept)
     open_example(pg); pg.wait_for_timeout(2500)
@@ -51,14 +53,14 @@ with sync_playwright() as p:
     busy, empty = loading_then_ready(pg)
     check('3D: the first picture is drawn while the pictures load, with the drawn textures (no picture without pixels)', busy and empty == 0, (busy, empty))
     s2, u2 = pg.evaluate(STATS), pg.evaluate(USED)
-    check('3D one storey: only the sets its surfaces use are decoded (and some of the 25 not)', set(s2['sets']) <= set(u2) and 5 <= len(s2['sets']) < 25, (s2['sets'], u2))
+    check('3D one storey: only the sets its surfaces use are decoded (and some of the 25 not)', set(s2['sets']) <= set(u2) and 5 <= len(s2['sets']) < N_SETS, (s2['sets'], u2))
     check('… and they are used: bricks, a floor, the plaster relief', all(k in s2['sets'] for k in ['HouseBrick', 'Concrete034']) and any(k in s2['sets'] for k in ['WoodFloor051', 'Tiles052', 'Concrete014', 'Concrete016']), s2['sets'])
     check('… no picture without pixels once they are in, no error', pg.evaluate(EMPTY) == 0 and not pg.errors, pg.errors[:2])
     print(f"   3D one storey: {len(s2['sets'])} of 25 sets, {s2['pictures']} pictures, {s2['bytes'] / 1048576:.1f} MB decoded, skies {s2['skies']}")
 
     to_3d(pg, 'house'); pg.wait_for_timeout(1500); still(pg); pg.wait_for_function(READY, timeout=120000)
     s3, u3 = pg.evaluate(STATS), pg.evaluate(USED)
-    check('3D whole house: only the sets in view decoded', set(s3['sets']) <= set(u3) | set(s2['sets']) and len(s3['sets']) < 25, (s3['sets'], u3))
+    check('3D whole house: only the sets in view decoded', set(s3['sets']) <= set(u3) | set(s2['sets']) and len(s3['sets']) < N_SETS, (s3['sets'], u3))
     print(f"   3D whole house: {len(s3['sets'])} of 25 sets, {s3['pictures']} pictures, {s3['bytes'] / 1048576:.1f} MB decoded")
 
     # a material changed: its set is loaded then (a room's floor to carpet – a set the made-up house doesn't use)
