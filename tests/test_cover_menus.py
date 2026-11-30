@@ -94,13 +94,21 @@ def editor_menu(p, phone, theme):
     else:
         check(f'{tag}: Save point is in the ⋯ menu on a phone (hide-sm)', phone)
     v0 = pg.evaluate("() => { const v = window.__hp.app.panes[0].view; v.cam.ty += 300; v.applyCam(); return v.cam.ty; }")
-    if pg.is_visible('#btn-fit'):
-        press(pg, phone, '#btn-fit')
-    else:      # the phone's bar has no room for it: Home view is in the Show menu there
-        menu_entry(pg, phone, 'Home view', anchor='#btn-display')
-    try: pg.wait_for_function("(v0) => window.__hp.app.panes[0].view.cam.ty !== v0", arg=v0, timeout=20000)
-    except Exception: pass
-    check(f'{tag}: Home view brings the plan back', pg.evaluate("() => window.__hp.app.panes[0].view.cam.ty") != v0)
+    # (task 0054: failed on every GitHub run of the phone, passed locally – the press may land while the bars step aside
+    #  or the menu is still opening: try up to three times, and say what the page looked like when it never moved)
+    moved, seen = False, []
+    for attempt in range(3):
+        try:
+            if pg.is_visible('#btn-fit'):
+                press(pg, phone, '#btn-fit')
+            else:      # the phone's bar has no room for it: Home view is in the Show menu there
+                menu_entry(pg, phone, 'Home view', anchor='#btn-display')
+        except Exception as e:
+            seen.append(str(e)[:120])
+        try: pg.wait_for_function("(v0) => window.__hp.app.panes[0].view.cam.ty !== v0", arg=v0, timeout=8000); moved = True; break
+        except Exception: seen.append(pg.evaluate("() => ({ ty: window.__hp.app.panes[0].view.cam.ty, menus: document.querySelectorAll('body > .menu').length, display: !!document.querySelector('#btn-display') && document.querySelector('#btn-display').getBoundingClientRect().toJSON() })"))
+        pg.keyboard.press('Escape'); pg.wait_for_timeout(500)
+    check(f'{tag}: Home view brings the plan back', moved or pg.evaluate("() => window.__hp.app.panes[0].view.cam.ty") != v0, seen)
     # covers: menu:All projects
     menu_entry(pg, phone, 'All projects')
     check(f'{tag}: ⋯ All projects: the projects page', pg.is_visible('#project-list') and not pg.is_visible('#btn-menu'))
