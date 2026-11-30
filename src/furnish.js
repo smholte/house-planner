@@ -1,7 +1,7 @@
 /* ───────────── furnish.js — Furnish mode: layouts, placing and moving furniture, sets, the shopping list,
    "Check space", the furniture details, and the small live 3D view ───────────── */
 
-const SHOP_STATUS = [['idea', 'Idea'], ['tobuy', 'To buy'], ['ordered', 'Ordered'], ['bought', 'Bought'], ['have', 'Have already']];
+const SHOP_STATUS = [['idea', 'Idea'], ['tobuy', 'To buy'], ['ordered', 'Ordered'], ['delivered', 'Delivered'], ['bought', 'Bought'], ['have', 'Have already']];
 const shopStatusLabel = k => t((SHOP_STATUS.find(s => s[0] === k) || SHOP_STATUS[1])[1]);
 const price = f => { const v = f.shop && parseFloat(f.shop.price); return isFinite(v) ? v : 0; };
 function layoutTotals(lay) {
@@ -12,7 +12,7 @@ function layoutTotals(lay) {
     if (v) out.priced++;
     if (st === 'have') continue;
     out.total += v;
-    if (st === 'ordered' || st === 'bought') out.spent += v;
+    if (st === 'ordered' || st === 'delivered' || st === 'bought') out.spent += v;
   }
   return out;
 }

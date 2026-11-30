@@ -132,10 +132,19 @@ Select a room (**Build**, **Select**). In its details:
 step, say **Who does this step?**, give it a date and tick it **Done**. **All phases** shows everything, **Add** a phase,
 **Remove phase** takes it away.
 
+**Orders** (the Fit-out overview, ⋯ → **Orders…**, or from the Budget) is one list of everything to buy: the materials
+of the quantities (paint in buckets), the furniture, the kitchen's appliances, sink, tap and worktop, and your own budget
+items. Tap the status button of a line: **To order** → **Ordered** → **Delivered** → **Paid**, each with its date. Tap
+the line itself for the shop, link, price, the amount (type one to keep it; **Use the quantities** to follow them
+again), the task-board step it is needed for or a date of your own, and a note; **Leave out** takes it off the list.
+**Needed by** comes from that step's date on the task board. Pick **To order this week**, a shop or a room at the top;
+**Spreadsheet (.csv)** and **Print or save as PDF** (per shop, with boxes to tick).
+<!-- covers: [data-act=orders-figure], [data-act=orders-line-status], [data-act=orders-line], [data-act=orders-status] -->
+
 **Notes and documents.** **Add a note** pins a note to a spot (also in 3D) or to a room; add photos. **Documents** keeps the
 PDFs and pictures kept with the house: drawings, quotes, photos. **Sample boards** hold photos of finishes per room.
 
-<!-- covers: #f-floor-col, #f-floor-grout, #f-floor-mat, #f-floor-pack, #f-floor-prod, #f-floor-start, #ff-tile-start, #f-ceil-col, #f-ceil-fin, #f-ceil-name, #f-elec-color, #f-heat, #f-heat-zone, #f-item-add, #f-wall-views, #f-samples, #f-notes, #f-note-date, #f-note-lay, #f-note-photos, #f-note-text, #f-note-ver, #f-vnote, #q-*, #q-all-vlies, #bud-add, #bud-add-mat, #bud-cmp, #bud-total, #tb-all-done, #tb-check, #tb-close, #tb-edit, #tb-phase-pick, #tb-stop, #tc-date, #tc-note, #tc-who, #tp-add-phase, #mi-docs, #docs-add, #docs-lib-file, #docs-lib-load, #diary-add, #diary-pipes, #btn-notes-back, #bi-cat, #bi-note, #bi-photo-add, #bi-room, #bi-ver, #sb-add, #sb-all-pdf, #sb-camera, #sb-f-camera, #sb-f-for, #sb-f-gallery, #sb-f-nophoto, #sb-f-note, #sb-f-pick, #sb-f-price, #sb-gallery, #sb-pdf, #sb-pic-make, #sb-share, #sb-shop, #f-shop-link, #f-shop-price, #f-shop-status, #f-shop-store, #f-pt-dim, #f-pt-kind, #f-pt-label, #f-pt-note, #f-pt-turn, #pt-kind-pick, #mi-render-more -->
+<!-- covers: #f-floor-col, #f-floor-grout, #f-floor-mat, #f-floor-pack, #f-floor-prod, #f-floor-start, #ff-tile-start, #f-ceil-col, #f-ceil-fin, #f-ceil-name, #f-elec-color, #f-heat, #f-heat-zone, #f-item-add, #f-wall-views, #f-samples, #f-notes, #f-note-date, #f-note-lay, #f-note-photos, #f-note-text, #f-note-ver, #f-vnote, #q-*, #q-all-vlies, #bud-add, #bud-add-mat, #bud-cmp, #bud-orders, #btn-orders, #mi-orders, #ord-budget, #ord-room, #ord-show, #ord-store, #ord-soon, #ol-note, #ol-qty, #ol-qty-reset, #ol-step, #ol-need, #ol-store, #ol-link, #ol-price, #ol-pack, #ol-d-*, #bud-total, #tb-all-done, #tb-check, #tb-close, #tb-edit, #tb-phase-pick, #tb-stop, #tc-date, #tc-note, #tc-who, #tp-add-phase, #mi-docs, #docs-add, #docs-lib-file, #docs-lib-load, #diary-add, #diary-pipes, #btn-notes-back, #bi-cat, #bi-note, #bi-photo-add, #bi-room, #bi-ver, #sb-add, #sb-all-pdf, #sb-camera, #sb-f-camera, #sb-f-for, #sb-f-gallery, #sb-f-nophoto, #sb-f-note, #sb-f-pick, #sb-f-price, #sb-gallery, #sb-pdf, #sb-pic-make, #sb-share, #sb-shop, #f-shop-link, #f-shop-price, #f-shop-status, #f-shop-store, #f-pt-dim, #f-pt-kind, #f-pt-label, #f-pt-note, #f-pt-turn, #pt-kind-pick, #mi-render-more -->
 
 ## 3D: look, walk, sun, photo render {#view3d}
 

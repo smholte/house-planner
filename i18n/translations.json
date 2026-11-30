@@ -12499,6 +12499,186 @@
   "Gebruik waar ik nu ben",
   "Bruk der jeg er nå"
  ],
+ "Status": [
+  "Status",
+  "Status"
+ ],
+ "Delivered": [
+  "Geleverd",
+  "Levert"
+ ],
+ "Left out of the orders": [
+  "Niet in de bestellingen",
+  "Ikke med i bestillingene"
+ ],
+ "Orders": [
+  "Bestellingen",
+  "Bestillinger"
+ ],
+ "Orders…": [
+  "Bestellingen…",
+  "Bestillinger…"
+ ],
+ "Quantity ({u})": [
+  "Aantal ({u})",
+  "Antall ({u})"
+ ],
+ "Amount changed by hand": [
+  "Aantal met de hand aangepast",
+  "Antall endret for hånd"
+ ],
+ "Back on the list": [
+  "Terug op de lijst",
+  "Tilbake på listen"
+ ],
+ "Changed by hand · the quantities now say {n} (were {w})": [
+  "Met de hand aangepast · de hoeveelheden zeggen nu {n} (was {w})",
+  "Endret for hånd · mengdene sier nå {n} (var {w})"
+ ],
+ "Empty: the amount follows the quantities ({n}). A number you type stays, and the list shows when the quantities change.": [
+  "Leeg: het aantal volgt de hoeveelheden ({n}). Een getal dat u typt blijft staan, en de lijst laat zien als de hoeveelheden veranderen.",
+  "Tomt: antallet følger mengdene ({n}). Et tall du skriver blir stående, og listen viser når mengdene endres."
+ ],
+ "Every room": [
+  "Alle ruimtes",
+  "Alle rom"
+ ],
+ "Every shop": [
+  "Alle winkels",
+  "Alle butikker"
+ ],
+ "Everything to buy": [
+  "Alles om te kopen",
+  "Alt som skal kjøpes"
+ ],
+ "For": [
+  "Voor",
+  "For"
+ ],
+ "Leave out": [
+  "Weglaten",
+  "Utelat"
+ ],
+ "Left out": [
+  "Weggelaten",
+  "Utelatt"
+ ],
+ "Left out ({n})": [
+  "Weggelaten ({n})",
+  "Utelatt ({n})"
+ ],
+ "Needed by": [
+  "Nodig op",
+  "Trengs innen"
+ ],
+ "Needed by (your own date)": [
+  "Nodig op (eigen datum)",
+  "Trengs innen (egen dato)"
+ ],
+ "Needed by {d}": [
+  "Nodig op {d}",
+  "Trengs innen {d}"
+ ],
+ "Needed for (task board)": [
+  "Nodig voor (takenbord)",
+  "Trengs til (oppgavetavle)"
+ ],
+ "Needed since {d}": [
+  "Al nodig sinds {d}",
+  "Trengtes fra {d}"
+ ],
+ "No longer in the kitchen": [
+  "Niet meer in de keuken",
+  "Ikke lenger på kjøkkenet"
+ ],
+ "No longer in the quantities of this version": [
+  "Niet meer in de hoeveelheden van deze versie",
+  "Ikke lenger i mengdene for denne versjonen"
+ ],
+ "No shop yet": [
+  "Nog geen winkel",
+  "Ingen butikk ennå"
+ ],
+ "No step": [
+  "Geen stap",
+  "Ingen trinn"
+ ],
+ "Nothing here with these filters.": [
+  "Niets met deze filters.",
+  "Ingenting med disse filtrene."
+ ],
+ "Nothing to buy yet: give the rooms a floor and the walls a finish, place furniture, or add items to the budget.": [
+  "Nog niets te kopen: geef de ruimtes een vloer en de wanden een afwerking, zet meubels neer of voeg posten toe aan het budget.",
+  "Ingenting å kjøpe ennå: gi rommene et gulv og veggene en overflate, sett inn møbler eller legg poster i budsjettet."
+ ],
+ "Order number, delivery time …": [
+  "Ordernummer, levertijd …",
+  "Ordrenummer, leveringstid …"
+ ],
+ "Pack size": [
+  "Verpakking",
+  "Pakningsstørrelse"
+ ],
+ "Price per pack": [
+  "Prijs per verpakking",
+  "Pris per pakning"
+ ],
+ "Status of {n}: {s}. Tap for the next.": [
+  "Status van {n}: {s}. Tik voor de volgende.",
+  "Status for {n}: {s}. Trykk for neste."
+ ],
+ "This is a viewer copy: the orders can only be looked at.": [
+  "Dit is een kijkkopie: de bestellingen kunnen alleen bekeken worden.",
+  "Dette er en visningskopi: bestillingene kan bare ses på."
+ ],
+ "To order": [
+  "Te bestellen",
+  "Skal bestilles"
+ ],
+ "To order this week": [
+  "Deze week bestellen",
+  "Bestilles denne uken"
+ ],
+ "Total {a} · paid {b}": [
+  "Totaal {a} · betaald {b}",
+  "Totalt {a} · betalt {b}"
+ ],
+ "Use the quantities": [
+  "Hoeveelheden gebruiken",
+  "Bruk mengdene"
+ ],
+ "Without a date of your own, the list takes the first date of that step on the task board in these rooms.": [
+  "Zonder eigen datum neemt de lijst de eerste datum van die stap op het takenbord in deze ruimtes.",
+  "Uten egen dato tar listen den første datoen for det trinnet på oppgavetavlen i disse rommene."
+ ],
+ "buckets of {p} L": [
+  "emmers van {p} L",
+  "spann à {p} L"
+ ],
+ "none": [
+  "geen",
+  "ingen"
+ ],
+ "packs of {p} {u}": [
+  "pakken van {p} {u}",
+  "pakker à {p} {u}"
+ ],
+ "{n} buckets of {p} L": [
+  "{n} emmers van {p} L",
+  "{n} spann à {p} L"
+ ],
+ "{n} packs of {p} {u}": [
+  "{n} pakken van {p} {u}",
+  "{n} pakker à {p} {u}"
+ ],
+ "{n} to order this week": [
+  "{n} deze week bestellen",
+  "{n} bestilles denne uken"
+ ],
+ "{p} each": [
+  "{p} per stuk",
+  "{p} per stk."
+ ],
  "Powered by Poly Haven": [
   "Mogelijk gemaakt door Poly Haven",
   "Drevet av Poly Haven"
