@@ -242,7 +242,7 @@ Object.assign(app, {
       cb.addEventListener('change', () => { st.off = st.off.filter(k => k !== it.key); if (!cb.checked) st.off.push(it.key); });
       pageBox.appendChild(h('label', { class: 'check' }, cb, h('span', null, it.label)));
     }
-    const seg = (id, items, key) => h('div', { class: 'seg', id }, ...items.map(([k, l]) => { const b = h('button', { 'data-k': String(k), 'aria-pressed': String(String(st[key]) === String(k)), onclick: () => { st[key] = k; for (const x of b.parentNode.children) x.setAttribute('aria-pressed', String(x === b)); } }, l); return b; }));
+    const seg = (id, items, key) => h('div', { class: 'seg', id }, ...items.map(([k, l]) => { const b = h('button', { 'data-act': 'pdf-choice', 'data-k': String(k), 'aria-pressed': String(String(st[key]) === String(k)), onclick: () => { st[key] = k; for (const x of b.parentNode.children) x.setAttribute('aria-pressed', String(x === b)); } }, l); return b; }));
     const opt = (key, label) => { const cb = h('input', { type: 'checkbox', id: 'pdf-' + key, checked: !!st[key] }); cb.addEventListener('change', () => { st[key] = cb.checked; }); return h('label', { class: 'check' }, cb, h('span', null, label)); };
     const status = h('p', { class: 'note-muted', id: 'pdf-status' }, t('Plans are drawn at the largest scale that fits (1:50, 1:100 or 1:200); you can also choose one.'));
     const make = h('button', { class: 'btn primary', id: 'pdf-make' }, icon('download'), t('Make the PDF'));

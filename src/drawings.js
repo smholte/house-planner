@@ -320,8 +320,8 @@ Object.assign(app, {
         note.textContent = t('Tap the drawing to see it full size. Prints at {s} on A4 landscape (print at 100 %, not "fit to page").').replace('{s}', '1:' + this.drawingPrintScale(d));
       }, 0));
     };
-    for (const it of list) tabs.appendChild(h('button', { role: 'tab', 'data-k': it.key, onclick: () => { st.key = it.key; paint(); } }, it.label));
-    for (const [k, l] of [['colour', t('Colour')], ['lines', t('Lines')]]) styleSeg.appendChild(h('button', { 'data-k': k, onclick: () => { st.style = k; paint(); } }, l));
+    for (const it of list) tabs.appendChild(h('button', { 'data-act': 'drawing-set-tab', role: 'tab', 'data-k': it.key, onclick: () => { st.key = it.key; paint(); } }, it.label));
+    for (const [k, l] of [['colour', t('Colour')], ['lines', t('Lines')]]) styleSeg.appendChild(h('button', { 'data-act': 'drawing-style', 'data-k': k, onclick: () => { st.style = k; paint(); } }, l));
     const range = h('input', { type: 'range', min: '2', max: '98', step: '1', 'aria-label': t('Where the section cuts') });
     range.addEventListener('change', () => { const item = list.find(x => x.key === st.key); if (item && item.kind === 'sec') { st.pos[item.key] = +range.value / 100; paint(); } });
     posRow.append(h('span', { class: 'lab flabel' }), range);

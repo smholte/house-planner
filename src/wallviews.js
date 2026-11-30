@@ -336,7 +336,7 @@ Object.assign(app, {
     const setDx = v => { if (isFinite(v)) save({ ...S, dx: clamp(v, -5000, 5000) / 1000 }); };
     dx.addEventListener('change', () => setDx(parseFloat(dx.value.replace(',', '.'))));
     dx.addEventListener('keydown', e => { if (e.key === 'Enter') dx.blur(); });
-    const step = d => h('button', { class: 'btn sm ts-step', type: 'button', disabled: ro, 'data-d': String(d), 'aria-label': d < 0 ? t('10 mm to the left') : t('10 mm to the right'), onclick: () => setDx(Math.round((+S.dx || 0) * 1000) + d) }, d < 0 ? '◀' : '▶');
+    const step = d => h('button', { 'data-act': 'wall-step', class: 'btn sm ts-step', type: 'button', disabled: ro, 'data-d': String(d), 'aria-label': d < 0 ? t('10 mm to the left') : t('10 mm to the right'), onclick: () => setDx(Math.round((+S.dx || 0) * 1000) + d) }, d < 0 ? '◀' : '▶');
     const yKey = S.y === 'top' ? 'top' : S.y === 'at' ? ((ch.ys.find(c => c.S.y === 'at' && Math.abs(c.S.yh - S.yh) < 0.0015) || { key: 'height' }).key) : 'floor';
     const selY = h('select', { class: 'select ts-y', id: 'ts-y-' + letter, disabled: ro }, ...ch.ys.map(c => h('option', { value: c.key, selected: c.key === yKey }, c.label)), h('option', { value: 'height', selected: yKey === 'height' }, t('Whole row from a height I type')));
     selY.addEventListener('change', () => {
@@ -415,7 +415,7 @@ Object.assign(app, {
       const set = v => { if (isFinite(v)) save({ ...S, [k]: clamp(v, -5000, 5000) / 1000 }); };
       inp.addEventListener('change', () => set(parseFloat(inp.value.replace(',', '.'))));
       inp.addEventListener('keydown', e => { if (e.key === 'Enter') inp.blur(); });
-      const b = (d, txt) => h('button', { class: 'btn sm ts-step', type: 'button', disabled: ro, onclick: () => set(Math.round((+S[k] || 0) * 1000) + d) }, txt);
+      const b = (d, txt) => h('button', { 'data-act': 'wall-step-field', class: 'btn sm ts-step', type: 'button', disabled: ro, onclick: () => set(Math.round((+S[k] || 0) * 1000) + d) }, txt);
       return h('div', { class: 'field' }, h('label', { for: 'fs-' + k }, lab), h('div', { class: 'ts-nudge' }, b(-10, k === 'dx' ? '◀' : '▲'), h('div', { class: 'input-unit' }, inp, h('span', { class: 'unit' }, 'mm')), b(10, k === 'dx' ? '▶' : '▼')));
     };
     const box = h('div', { class: 'ts-box' }, h('div', { class: 'field' }, h('label', { for: 'fs-at' }, t('Floor tiles start')), sel), nud('dx', t('Shift left–right')), nud('dy', t('Shift up–down')));

@@ -96,7 +96,7 @@ Object.assign(app, {
       cur = Math.min(cur, Math.max(0, hits.length - 1));
       list.textContent = '';
       if (!hits.length) { list.appendChild(h('p', { class: 'note-muted' }, t('Nothing found.'))); return; }
-      hits.forEach((x, i) => list.appendChild(h('button', { class: 'search-row', role: 'option', 'aria-selected': String(i === cur), 'data-kind': x.kind, onclick: () => go(i), onpointermove: () => { if (cur !== i) { cur = i; mark(); } } },
+      hits.forEach((x, i) => list.appendChild(h('button', { 'data-act': 'search-row', class: 'search-row', role: 'option', 'aria-selected': String(i === cur), 'data-kind': x.kind, onclick: () => go(i), onpointermove: () => { if (cur !== i) { cur = i; mark(); } } },
         icon(x.ic), h('span', { class: 'sr-main' }, h('span', { class: 'sr-label' }, x.label), h('span', { class: 'sr-sub' }, x.sub)), h('span', { class: 'sr-kind' }, kindName[x.kind]))));
     };
     const mark = () => [...list.children].forEach((el, i) => el.setAttribute && el.setAttribute('aria-selected', String(i === cur)));

@@ -374,7 +374,7 @@ Object.assign(View3D.prototype, {
   buildPins(g, en) {
     for (const pin of en.pins || []) {
       if (pin.storey !== en.storey.id) continue;
-      const el = h('button', { class: 'pin3d pin-' + pin.type + (pin.status === 'done' && !DIARY_TYPES.has(pin.type) ? ' done' : '') + (pin.sel ? ' sel' : ''), title: pin.title, 'aria-label': 'Note: ' + pin.title },
+      const el = h('button', { 'data-act': 'pin3d', class: 'pin3d pin-' + pin.type + (pin.status === 'done' && !DIARY_TYPES.has(pin.type) ? ' done' : '') + (pin.sel ? ' sel' : ''), title: pin.title, 'aria-label': 'Note: ' + pin.title },
         icon(NOTE_ICON[pin.type] || 'note'));
       el.addEventListener('pointerdown', e => e.stopPropagation());
       el.addEventListener('click', e => { e.stopPropagation(); this.app.selectNote(pin.id); });

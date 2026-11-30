@@ -5,7 +5,7 @@ connection points, floor heating), the kitchen fitter (top view, parts list, con
 layer (walls and ceilings by colour, floors, skirting) – each page with the house, the version, "planned – check on
 site" and page n of N; the numbers are the app's own lists. A note and a task-board step marked for a trade go on his
 sheet. Rooms picked by hand, another version, one PDF for all; Dutch words. PC light and phone dark.
-# covers: menu:Sheets for a trade…, #mi-trades, #btn-export-trades, #tr-share, #tr-make, #tr-ver, #f-note-trade, #tr-rooms, #tr-files, #tr-opt-walls, #tr-opt-photos
+# covers: menu:Sheets for a trade…, [data-act=trade-choice], [data-act=trade-file], #mi-trades, #btn-export-trades, #tr-share, #tr-make, #tr-ver, #f-note-trade, #tr-rooms, #tr-files, #tr-opt-walls, #tr-opt-photos
 """
 from common import *
 import re

@@ -199,7 +199,7 @@ Object.assign(app, {
         }
       }
     };
-    const seg = (id, items, key, after) => h('div', { class: 'seg wrap', id }, ...items.map(([k, l]) => { const b = h('button', { type: 'button', 'data-k': String(k), 'aria-pressed': String(String(st[key]) === String(k)), onclick: () => { st[key] = k; for (const x of b.parentNode.children) x.setAttribute('aria-pressed', String(x === b)); if (after) after(); } }, l); return b; }));
+    const seg = (id, items, key, after) => h('div', { class: 'seg wrap', id }, ...items.map(([k, l]) => { const b = h('button', { type: 'button', 'data-act': 'trade-choice', 'data-k': String(k), 'aria-pressed': String(String(st[key]) === String(k)), onclick: () => { st[key] = k; for (const x of b.parentNode.children) x.setAttribute('aria-pressed', String(x === b)); if (after) after(); } }, l); return b; }));
     const opt = (key, label) => { const cb = h('input', { type: 'checkbox', id: 'tr-opt-' + key, checked: !!st[key] }); cb.addEventListener('change', () => { st[key] = cb.checked; }); return h('label', { class: 'check' }, cb, h('span', null, label)); };
     const verSel = h('select', { class: 'select', id: 'tr-ver' }, ...p.versions.map(v => h('option', { value: v.id, selected: v.id === st.verId }, v.name)));
     verSel.addEventListener('change', () => { st.verId = verSel.value; paint(); });
@@ -217,7 +217,7 @@ Object.assign(app, {
         status.textContent = t('Ready: {f} files, {n} pages, {s}.', { f: files.length, n: pages, s: mb.toFixed(1).replace('.', ',') + ' MB' });
         // on a phone: share them (a tap of its own – the browser asks for one)
         const can = files.length && window.File && navigator.canShare && navigator.canShare({ files: files.map(f => new File([f.blob], f.name, { type: 'application/pdf' })) });
-        for (const f of files) result.appendChild(h('button', { class: 'btn sm tr-file', type: 'button', 'data-file': f.trade, onclick: () => this.downloadBlob(f.name, f.blob) }, icon('download'), f.label));
+        for (const f of files) result.appendChild(h('button', { class: 'btn sm tr-file', type: 'button', 'data-act': 'trade-file', 'data-file': f.trade, onclick: () => this.downloadBlob(f.name, f.blob) }, icon('download'), f.label));
         if (can) result.appendChild(h('button', { class: 'btn sm primary', id: 'tr-share', type: 'button', onclick: async () => {
           try { await navigator.share({ files: files.map(f => new File([f.blob], f.name, { type: 'application/pdf' })), title: p.name }); } catch (e) { if (!e || e.name !== 'AbortError') console.error(e); }
         } }, icon('share'), t('Share')));

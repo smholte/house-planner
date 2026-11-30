@@ -93,7 +93,7 @@ Object.assign(app, {
     this.inspHead(el, noteTitle(n), noteTypeLabel(n.type) + (this.noteWhere(n) ? ' · ' + this.noteWhere(n) : '') + (n.by ? ' · ' + t('from {n}', { n: n.by }) : ''));
     const head = el.querySelector('.insp-head h3');
     const sec = h('div', { class: 'insp-sec' });
-    const types = h('div', { class: 'seg note-types' }, ...NOTE_TYPES.map(([k, lab]) => h('button', { class: 'nt-' + k, 'aria-pressed': String(n.type === k), disabled: ro, title: t(lab), onclick: () => { this._noteType = k; this.updateNote(n.id, x => { x.type = k; }); } }, icon(NOTE_ICON[k]), h('span', null, t(lab)))));
+    const types = h('div', { class: 'seg note-types' }, ...NOTE_TYPES.map(([k, lab]) => h('button', { 'data-act': 'note-type', class: 'nt-' + k, 'aria-pressed': String(n.type === k), disabled: ro, title: t(lab), onclick: () => { this._noteType = k; this.updateNote(n.id, x => { x.type = k; }); } }, icon(NOTE_ICON[k]), h('span', null, t(lab)))));
     sec.appendChild(h('div', { class: 'field' }, h('span', { class: 'flabel' }, t('Kind')), types));
     const txt = h('textarea', { class: 'textarea', id: 'f-note-text', disabled: ro, placeholder: t('What is it about? The first line is the title.') });
     txt.value = n.text || '';
@@ -103,7 +103,7 @@ Object.assign(app, {
     if (n.type === 'snag') {
       // handover point: its number and where it is in the process
       sec.appendChild(h('div', { class: 'field' }, h('span', { class: 'flabel' }, t('Handover point {n}', { n: n.no || '' })),
-        h('div', { class: 'seg wrap snag-status' }, ...SNAG_STATUS.map(([k, lab]) => h('button', { 'aria-pressed': String((n.status || 'open') === k), 'data-st': k, disabled: ro, onclick: () => this.setSnagStatus(n.id, k) }, t(lab))))));
+        h('div', { class: 'seg wrap snag-status' }, ...SNAG_STATUS.map(([k, lab]) => h('button', { 'data-act': 'snag-status', 'aria-pressed': String((n.status || 'open') === k), 'data-st': k, disabled: ro, onclick: () => this.setSnagStatus(n.id, k) }, t(lab))))));
       const at = n.statusAt || {};
       const dates = SNAG_STATUS.filter(([k]) => k !== 'open' && at[k]).map(([k, lab]) => [t(lab), fmtDate(at[k])]);
       if (dates.length) sec.appendChild(h('dl', { class: 'kv' }, h('dt', null, t('Found')), h('dd', null, fmtDate(n.created)), ...dates.flatMap(([a, b]) => [h('dt', null, a), h('dd', null, b)])));
@@ -146,7 +146,7 @@ Object.assign(app, {
     el.appendChild(sec);
   },
   noteRow(n, opts = {}) {
-    return h('button', { class: 'note-row' + (n.status === 'done' ? ' done' : ''), onclick: () => { if (opts.close) opts.close(); this.selectNote(n.id); } },
+    return h('button', { 'data-act': 'note-row', class: 'note-row' + (n.status === 'done' ? ' done' : ''), onclick: () => { if (opts.close) opts.close(); this.selectNote(n.id); } },
       h('span', { class: 'nr-ic nt-' + n.type }, icon(NOTE_ICON[n.type] || 'note')),
       h('span', { class: 'nr-main' }, h('span', { class: 'nr-title' }, (n.type === 'snag' && n.no ? '#' + n.no + ' ' : '') + noteTitle(n)), h('span', { class: 'nr-where' }, [noteTypeLabel(n.type), this.noteWhere(n), n.by ? t('from {n}', { n: n.by }) : (n.mine ? t('yours') : '')].filter(Boolean).join(' · '))),
       n.photos && n.photos.length ? h('span', { class: 'nr-ph' }, icon('camera'), String(n.photos.length)) : null,
@@ -159,7 +159,7 @@ Object.assign(app, {
     let close = null;
     const paint = () => {
       body.textContent = '';
-      const segOf = (key, opts) => h('div', { class: 'seg wrap' }, ...opts.map(([v, lab]) => h('button', { 'aria-pressed': String(f[key] === v), onclick: () => { f[key] = v; paint(); } }, lab)));
+      const segOf = (key, opts) => h('div', { class: 'seg wrap' }, ...opts.map(([v, lab]) => h('button', { 'data-act': 'note-filter', 'aria-pressed': String(f[key] === v), onclick: () => { f[key] = v; paint(); } }, lab)));
       body.appendChild(h('div', { class: 'nf-row' }, segOf('status', [['open', t('Open')], ['done', t('Done')], ['all', t('All')]])));
       body.appendChild(h('div', { class: 'nf-row' }, segOf('type', [['all', t('All kinds')], ...NOTE_TYPES.map(([k, lab]) => [k, t(lab)])])));
       const st = h('select', { class: 'select sm', 'aria-label': t('Storey') }, h('option', { value: 'all' }, t('All storeys')), ...sortedStoreys(this.project).map(s2 => h('option', { value: s2.id, selected: f.storey === s2.id }, s2.name)));
@@ -306,7 +306,7 @@ Object.assign(app, {
       const all = this.snags();
       const counts = Object.fromEntries(SNAG_STATUS.map(([k]) => [k, all.filter(n => (n.status || 'open') === k).length]));
       body.appendChild(h('p', { class: 'note-muted' }, t('Everything to put right at the handover (oplevering): tap “Handover point” and the spot, describe it and add a photo. Print the list or save it as a PDF for the builder, and tick the points off as they are fixed.')));
-      body.appendChild(h('div', { class: 'nf-row' }, h('div', { class: 'seg wrap' }, ...[['all', t('All') + ' · ' + all.length], ...SNAG_STATUS.map(([k, lab]) => [k, t(lab) + ' · ' + counts[k]])].map(([k, lab]) => h('button', { 'aria-pressed': String(filter === k), onclick: () => { filter = this._snagFilter = k; paint(); } }, lab)))));
+      body.appendChild(h('div', { class: 'nf-row' }, h('div', { class: 'seg wrap' }, ...[['all', t('All') + ' · ' + all.length], ...SNAG_STATUS.map(([k, lab]) => [k, t(lab) + ' · ' + counts[k]])].map(([k, lab]) => h('button', { 'data-act': 'snag-filter', 'aria-pressed': String(filter === k), onclick: () => { filter = this._snagFilter = k; paint(); } }, lab)))));
       const list = all.filter(n => filter === 'all' || (n.status || 'open') === filter);
       const box = h('div', { class: 'note-list' });
       for (const n of list) box.appendChild(this.noteRow(n, { close: () => close(null) }));

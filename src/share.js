@@ -40,7 +40,7 @@ Object.assign(app, {
     const sizeEl = h('span', { class: 'num' }, '…');
     const paintFmt = () => {
       fmt.textContent = '';
-      for (const [k, lab] of [['html', t('Page for any browser (.html)')], ['json', t('House file for the app (.house.json)')]]) fmt.appendChild(h('button', { role: 'radio', 'aria-checked': String(format === k), 'aria-pressed': String(format === k), 'data-fmt': k, onclick: () => { format = k; paintFmt(); prep(); } }, lab));
+      for (const [k, lab] of [['html', t('Page for any browser (.html)')], ['json', t('House file for the app (.house.json)')]]) fmt.appendChild(h('button', { 'data-act': 'export-format', role: 'radio', 'aria-checked': String(format === k), 'aria-pressed': String(format === k), 'data-fmt': k, onclick: () => { format = k; paintFmt(); prep(); } }, lab));
     };
     let built = null;
     const opts = () => ({ from: who.value.trim(), version: verSel.value, layout: laySel.value, notes: notesCb.checked, drawings: drawCb.checked });
