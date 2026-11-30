@@ -451,6 +451,18 @@ Object.assign(app, {
       else if (!info) sec.appendChild(h('p', { class: 'note-muted' }, t('The model of this piece is missing (deleted from your models).')));
       if (info && info.credit) sec.appendChild(h('p', { class: 'note-muted model-credit' }, t('Model from {source}, free to use ({licence}).', { source: info.credit.source, licence: info.credit.licence })));
     }
+    // the 3D look of a catalogue piece (task 0072): realistic (which model), or why it is simple
+    const look = FURN_REAL[f.type] ? realLook(f) : null;
+    if (look) {
+      const cm2 = v => Math.round(v * 100);
+      const sz = c => cm2(c.size[0]) + ' × ' + cm2(c.size[1]) + ' × ' + cm2(c.size[2]) + ' cm';
+      const txt = look.why === 'real' ? t('3D: realistic – “{m}” from Poly Haven, stretched to this size.', { m: look.real.info.name })
+        : look.why === 'size' ? t('3D: simple look – no realistic model fits this size. Nearest: “{m}” ({s}).', { m: look.best.info.name, s: sz(look.best) })
+          : look.why === 'look' ? t('3D: simple look (Settings → 3D on this device → Furniture look).')
+            : t('3D: simple look – the realistic models are in the library, which is not on this device.');
+      sec.appendChild(h('p', { class: 'note-muted', id: 'f-furn-look', 'data-look': look.why }, txt));
+      if (look.why === 'size' && !ro) sec.appendChild(h('div', { class: 'actions' }, h('button', { class: 'btn sm', id: 'f-furn-realsize', title: t('Take the size of the nearest realistic model, so it shows realistic in 3D'), onclick: () => this.updateFurn(f.id, x => { x.w = +look.best.size[0].toFixed(3); x.d = +look.best.size[1].toFixed(3); x.h = +look.best.size[2].toFixed(3); }) }, icon('restore'), t('Realistic size'))));
+    }
     const row2 = [];
     // (below zero: lower it into the floor – for a model whose underside is not where its shape starts)
     if (T.high || T.z || f.z != null || model) row2.push(cm(t('Above the floor'), 'f-furn-z', furnZ(f, st ? st.wallHeight : 2.6), v => this.updateFurn(f.id, x => { x.z = v; }), { min: -500, allowEmpty: true }));
@@ -472,7 +484,7 @@ Object.assign(app, {
     col.addEventListener('input', () => this.updateFurn(f.id, x => { x.color = col.value; }, 'fcol'));
     const sw = ['#ECE8E0', '#D9D2C5', '#B08A62', '#8A6A4C', '#5A4C40', '#7D8790', '#4B4B4B', '#2F3437', '#A5845F', '#5E7B4D'];
     // (a kitchen run has its colours in the builder's “The look”)
-    if (!ownModel && !run) sec.appendChild(h('div', { class: 'field' }, h('span', { class: 'flabel' }, model ? t('Colour (fabric, wood or the main part)') : t('Colour')),
+    if (!ownModel && !run) sec.appendChild(h('div', { class: 'field' }, h('span', { class: 'flabel' }, model ? t('Colour (fabric, wood or the main part)') : look && look.real ? t('Colour (2D and the simple look only)') : t('Colour')),
       h('div', { class: 'color-row' }, col, h('div', { class: 'swatches' }, ...sw.map(c => h('button', { class: 'swatch', style: { background: c }, disabled: ro, 'aria-label': t('Colour') + ' ' + c, 'aria-pressed': String((f.color || '').toLowerCase() === c.toLowerCase()), onclick: () => this.updateFurn(f.id, x => { x.color = c; }) })))),
       ro ? null : h('div', { class: 'actions' }, h('button', { class: 'btn sm', onclick: async () => { const c = await this.colourPicker({ value: f.color }); if (c) this.updateFurn(f.id, x => { x.color = c.hex; }); } }, icon('eye'), t('Colour library')))));
     el.appendChild(sec);

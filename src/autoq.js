@@ -66,7 +66,7 @@ Object.assign(app, {
    – Normal: the look of version 47.
    – PC high: the material pictures up to 2048 px where the library has them; the rest as Normal (0010b adds more). */
 const LEVELS = {
-  phone: { texPx: 512, ktx2: true, shadow: 1024, pr: 1.5, vegNear: [20, 60], vegFar: 3 },
+  phone: { texPx: 512, ktx2: true, shadow: 1024, pr: 1.5, vegNear: [20, 60], vegFar: 3, furnReal: false },
   normal: { texPx: 512, ktx2: false, shadow: 2048, pr: 2, vegNear: [32, 90] },
   pc: { texPx: 2048, ktx2: false, shadow: 2048, pr: 2, vegNear: [32, 90] },
 };
@@ -133,6 +133,15 @@ Object.assign(app, {
     this.setupPanes(false);
     if (this.refreshPip) this.refreshPip(true);
   },
+  /** Furniture look (task 0072): 'auto' (the level's choice), 'real' or 'simple' – kept on this device; the furniture
+   *  is drawn again (nothing of the house changes) */
+  setFurnLook(v) {
+    Settings.set('furnLook', v === 'auto' ? undefined : v);
+    if (!this.project) return;
+    for (const pane of this.panes || []) if (pane.kind === '3d' && pane.view && pane.view.ok && pane.view.spec) pane.view.updateFurniture();
+    if (this.pip && this.pip.ok && this.pip.spec) this.pip.updateFurniture();
+    if (this.renderInspector) this.renderInspector();
+  },
   /** "Pictures as before": no compressed (KTX2) pictures on this device – true / false */
   setPicturesPlain(on) {
     Settings.set('texPlain', !!on);
@@ -157,9 +166,19 @@ Object.assign(app, {
       showPics();
     } }, l)));
     showPics();
+    // Furniture look (task 0072): the catalogue's pieces as the library's realistic models, or the simple look
+    const fl = ['real', 'simple'].includes(s.furnLook) ? s.furnLook : 'auto';
+    const autoReal = levelKnobs({ ...s, furnLook: undefined }).furnReal !== false;
+    const look = h('div', { class: 'pip-set-row', id: 'set-furnlook-row', style: { flexWrap: 'wrap', gap: '6px' } }, h('span', null, t('Furniture look')),
+      h('div', { class: 'seg', id: 'set-furnlook', style: { flexWrap: 'wrap', maxWidth: '100%' } }, ...[['auto', t('Auto ({l})', { l: autoReal ? t('Realistic') : t('Simple') })], ['real', t('Realistic')], ['simple', t('Simple')]].map(([v, l]) => h('button', { 'data-act': 'set-furnlook-choice', 'data-k': v, 'aria-pressed': String(fl === v), onclick: e => {
+        for (const b of e.currentTarget.parentNode.children) b.setAttribute('aria-pressed', String(b === e.currentTarget));
+        this.setFurnLook(v);
+      } }, l))));
+    const lookBox = h('div', { id: 'set-furnlook-box', style: { display: 'grid', gap: '6px' } }, look,
+      h('p', { class: 'note-muted' }, t('Realistic: sofas, beds, tables, chairs … from the catalogue drawn as the free Poly Haven models of the library, where one fits the size. Simple: the plain shapes – lighter for a phone.')));
     return h('div', { class: 'field', id: 'set-level-field' }, h('span', { class: 'flabel' }, t('3D on this device')), seg,
       h('p', { class: 'note-muted', id: 'set-level-why' }, t('Auto chose {l}: {why}.', { l: t(LEVEL_NAMES[auto.level]), why })),
       h('p', { class: 'note-muted' }, t('Phone: compressed pictures, smaller shadows and canvas, lighter trees far away – less memory, smoother. Normal: as before. PC high: sharper pictures where the library has them.')),
-      picsBox);
+      picsBox, lookBox);
   },
 });
