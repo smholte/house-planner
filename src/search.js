@@ -66,6 +66,7 @@ Object.assign(app, {
     act('Storeys…', 'layers', has('storeysSheet') && (() => this.storeysSheet()), 'verdiepingen');
     act('Settings', 'settings', has('settingsSheet') && (() => { this.settingsSheet(); }), 'instellingen taal language theme donker dark');
     act('Speed check on this device', 'gauge', has('speedCheck') && (() => this.speedCheck()), 'snelheid speed fps performance traag slow');
+    act('User guide', 'question', has('userGuide') && (() => this.userGuide()), 'guide handleiding gebruiksaanwijzing brukerveiledning help uitleg');
     act('Help: what each button does', 'question', has('helpOverlay') && (() => this.helpOverlay()), 'help uitleg buttons knoppen keys toetsen');
     act('Ceiling things on / off (lights, smoke alarms)', 'ceiling', () => { const on = !ceilShown(this.settings); Settings.set('ceilItems', on); this.refreshViews(false); this.toast(on ? t('Ceiling things shown') : t('Ceiling things hidden')); }, 'plafond lampen lamp rookmelder rookmelders smoke ceiling lights tak ventiel');
     act('View options', 'eye', () => { const b = $('#btn-viewopts'); if (b) b.click(); }, 'weergave view menu laagjes');
