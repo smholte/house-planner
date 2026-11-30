@@ -324,9 +324,17 @@ def make_lib(dst, extra=()):
 HOUSE_MODELS = house_models()
 HOUSE_DOCS = house_docs()
 
+# the user guide (task 0050): one self-contained page (docs/USER-GUIDE.md, tools/build_guide.py), inside the app as GUIDE_HTML
+# (⋯ → Help → User guide opens it in the app, offline) and beside it as guide.html
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import build_guide
+GUIDE_HTML = build_guide.build()
+GUIDE_SECTIONS = [a for _, a in build_guide.sections(read(build_guide.SRC))]
+
 def wrap(body, inline_tex, house_models=0):
     pre = ('const TEXLIB_DATA = ' + tex_json + ';\n') if (inline_tex and tex_json) else 'const TEXLIB_DATA = null;\n'
     # (the owner's app knows how many models its library brings, so Add furniture can say where to get it; task 0028)
+    pre += 'const GUIDE_HTML = ' + json.dumps(GUIDE_HTML) + ';\n'
     pre += f'const LIB_HOUSE_MODELS = {int(house_models)};\n'
     pre += ("const MODEL_LIB_BLOB = '" + MODEL_SRC['blob'] + "';\n") if (inline_tex and MODEL_SRC) else 'const MODEL_LIB_BLOB = null;\n'
     # (the KTX2 transcoder is taken from the library only when it is exactly this app's copy)
@@ -421,6 +429,8 @@ with open(os.path.join(app_dir, 'manifest.webmanifest'), 'w') as f:
 sw = read(os.path.join(SRC, 'sw.js')).replace('__VERSION__', ver)
 with open(os.path.join(app_dir, 'sw.js'), 'w') as f:
     f.write(sw)
+with open(os.path.join(app_dir, 'guide.html'), 'w', encoding='utf-8') as f:
+    f.write(GUIDE_HTML)
 shutil.copy(os.path.join(ROOT, 'README-app.txt'), os.path.join(app_dir, 'README.txt'))
 shutil.copy(os.path.join(ROOT, 'OFL-barlow.txt'), os.path.join(app_dir, 'LICENSE-font-barlow.txt'))
 shutil.copy(os.path.join(VENDOR, 'LICENSE-pdfjs.txt'), os.path.join(app_dir, 'LICENSE-pdfjs.txt'))
@@ -443,7 +453,7 @@ with zipfile.ZipFile(zpath, 'w', zipfile.ZIP_DEFLATED) as z:
     for name in ('build.py', 'DEVELOPING.md', 'DEPLOY.md', 'barlow-Medium.woff', 'barlow-SemiBold.woff', 'OFL-barlow.txt', 'README-app.txt'):
         z.write(os.path.join(ROOT, name), arcname='house-planner-source/' + name)
     # vendored libraries, the automatic tests, the tools (with the made-up example house) and the house built in
-    subs = ['vendor', 'tests', 'i18n', 'tools'] + ([os.path.relpath(HOUSE_DIR, ROOT)] if HOUSE_CFG and os.path.abspath(HOUSE_DIR).startswith(ROOT + os.sep) else [])
+    subs = ['vendor', 'tests', 'i18n', 'tools', 'docs'] + ([os.path.relpath(HOUSE_DIR, ROOT)] if HOUSE_CFG and os.path.abspath(HOUSE_DIR).startswith(ROOT + os.sep) else [])
     for sub in subs:
         base = os.path.join(ROOT, sub)
         if not os.path.isdir(base):
@@ -453,7 +463,7 @@ with zipfile.ZipFile(zpath, 'w', zipfile.ZIP_DEFLATED) as z:
                 # (the house's furniture models and documents stay out: makers' licences, and they are in the library
                 #  already – 0005, 0022)
                 if (name.endswith('.png') and sub != 'tools') or '__pycache__' in dirpath or os.sep + 'shots' in dirpath or 'node_modules' in dirpath \
-                        or (sub not in ('vendor', 'tests', 'i18n', 'tools') and os.path.relpath(dirpath, base).split(os.sep)[0] in ('models', 'docs')):
+                        or (sub not in ('vendor', 'tests', 'i18n', 'tools', 'docs') and os.path.relpath(dirpath, base).split(os.sep)[0] in ('models', 'docs')):
                     continue
                 full = os.path.join(dirpath, name)
                 z.write(full, arcname='house-planner-source/' + os.path.relpath(full, ROOT))
