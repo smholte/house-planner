@@ -12215,10 +12215,6 @@
   "Fresing Render kon het niet bakken: {t}",
   "Fresing Render kunne ikke bake det: {t}"
  ],
- "Fresing Render in this folder is of another version: update both apps.": [
-  "Fresing Render in deze map is een andere versie: werk beide apps bij.",
-  "Fresing Render i denne mappen er en annen versjon: oppdater begge appene."
- ],
  "Fresing Render is not set up in this folder yet – open it once.": [
   "Fresing Render staat nog niet in deze map – open het één keer.",
   "Fresing Render er ikke satt opp i denne mappen ennå – åpne det én gang."
@@ -12990,5 +12986,29 @@
  "User guide": [
   "Handleiding",
   "Brukerveiledning"
+ ],
+ "The Toolbox folder cannot be read right now – try again in a moment.": [
+  "De Toolbox-map kan nu niet gelezen worden – probeer het zo meteen opnieuw.",
+  "Toolbox-mappen kan ikke leses akkurat nå – prøv igjen om et øyeblikk."
+ ],
+ "The Toolbox folder cannot be read right now": [
+  "De Toolbox-map kan nu niet gelezen worden",
+  "Toolbox-mappen kan ikke leses akkurat nå"
+ ],
+ "Update Fresing Render – it still uses the old folder version.": [
+  "Werk Fresing Render bij – het gebruikt nog de oude mapversie.",
+  "Oppdater Fresing Render – den bruker fortsatt den gamle mappeversjonen."
+ ],
+ "Update Fresing Render": [
+  "Werk Fresing Render bij",
+  "Oppdater Fresing Render"
+ ],
+ "Fresing Render in this folder is of a newer version: update House Planner.": [
+  "Fresing Render in deze map is een nieuwere versie: werk House Planner bij.",
+  "Fresing Render i denne mappen er en nyere versjon: oppdater House Planner."
+ ],
+ "This job was written by an older tool (toolbox format {v}). Update Fresing Render.": [
+  "Deze opdracht is geschreven door een ouder programma (toolbox-formaat {v}). Werk Fresing Render bij.",
+  "Denne jobben er skrevet av et eldre program (toolbox-format {v}). Oppdater Fresing Render."
  ]
 }
