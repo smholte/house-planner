@@ -1,0 +1,23 @@
+name: Probe round20 (task 0054, temporary)
+on:
+  push:
+    paths: [".github/workflows/probe20.yml"]
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        j: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: tools/requirements-dev.txt
+      - run: python -m pip install -q -r tools/requirements-dev.txt
+      - run: python -m playwright install chromium && python -m playwright install-deps chromium
+      - run: lscpu | grep -E "Model name|^CPU\(s\)"; python build.py --no-house
+      - run: R20_PROBE=8 python tests/test_round20.py 2>&1 | grep -E "PROBE|Error|error" | cut -c1-700

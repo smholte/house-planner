@@ -45,7 +45,7 @@ TREESUM = """() => { const v = window.__hp.app.panes.find(p => p.kind === '3d').
   v.scene.traverse(o => { const c = o.isMesh && o.geometry && o.geometry.attributes.color; if (c && c.itemSize === 3) { n++; for (let i = 0; i < Math.min(c.array.length, 3000); i++) s += c.array[i]; } });
   return [n, Math.round(s * 1000) / 1000]; }"""
 # the same small picture path traced and with light passes: how bright, how much is black
-BRIGHT = """async ([W, H]) => { const A = window.__hp, v = A.app.panes.find(p => p.kind === '3d').view;
+BRIGHT = """async ([W, H, raw]) => { const A = window.__hp, v = A.app.panes.find(p => p.kind === '3d').view;
   // (on a copy 8 × smaller: the grain of a few samples evens out, a black tree would stay black)
   const stat = cv0 => { const cv = document.createElement('canvas'); cv.width = Math.round(cv0.width / 8); cv.height = Math.round(cv0.height / 8); const g0 = cv.getContext('2d'); g0.imageSmoothingQuality = 'high'; g0.drawImage(cv0, 0, 0, cv.width, cv.height);
     const d = g0.getImageData(0, 0, cv.width, cv.height).data; let s = 0, blk = 0, n = 0;
@@ -55,9 +55,9 @@ BRIGHT = """async ([W, H]) => { const A = window.__hp, v = A.app.panes.find(p =>
   // (seeded random numbers, the app's view paused, 12 samples – 4 left a few percent of the picture black by chance; task 0040)
   const sd = (s) => { let a = s >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
   const rnd0 = Math.random; v.rendering = true; Math.random = sd(12345);
-  let pt; try { pt = await A.renderPathTraced(v, { W, H, passes: 12 }); } finally { Math.random = rnd0; v.rendering = false; }
+  let pt; try { pt = await A.renderPathTraced(v, { W, H, passes: 12, denoise: !raw }); } finally { Math.random = rnd0; v.rendering = false; }
   const lp = await A.renderView3d(v, { W, H, passes: 6 });
-  return { pt: stat(pt.canvas), lp: stat(lp.canvas), tiles: pt.tiles }; }"""
+  return { pt: stat(pt.canvas), lp: stat(lp.canvas), tiles: pt.tiles, n: pt.n, denoised: pt.denoised, exposure: pt.exposure }; }"""
 
 def wait_status(pg, words, secs=300):
     st = ''
@@ -81,7 +81,14 @@ with sync_playwright() as p:
     check('… the plain white one beside it light (white, a little blue from the sky), not red', min(L) > 40 and L[0] < 1.3 * L[2], vc)
     check('… and the scene\'s own colours are left alone (the library wrote zeros into them)', vc['kept'] == vc['before'], vc)
     t0 = pg.evaluate(TREESUM)
-    br = pg.evaluate(BRIGHT, [160, 100])
+    if os.environ.get('R20_PROBE'):
+        # (task 0054: on a GitHub runner, many times over: the denoised picture and the raw samples side by side)
+        import json
+        for i in range(int(os.environ['R20_PROBE'])):
+            a = pg.evaluate(BRIGHT, [160, 100, False]); r = pg.evaluate(BRIGHT, [160, 100, True])
+            print('PROBE', i, json.dumps({'denoised': a, 'raw': r}), flush=True)
+        sys.exit(0)
+    br = pg.evaluate(BRIGHT, [160, 100, False])
     t1 = pg.evaluate(TREESUM)
     check('the house\'s trees, hedges and reeds keep their colours through a path trace', t0[0] > 0 and t0 == t1, (t0, t1))
     ratio = br['pt'][0] / max(1e-6, br['lp'][0])
