@@ -46,6 +46,7 @@ Object.assign(app, {
     act('Task board', 'board', has('tasksSheet') && (() => this.tasksSheet()), 'taken planning tasks schedule');
     act('Documents (PDFs and pictures)', 'doc', has('documentsSheet') && (() => this.documentsSheet()), 'documenten documents pdf tekening drawing offerte quote meerwerk foto picture');
     act('Budget…', 'euro', has('budgetSheet') && (() => this.budgetSheet()), 'budget kosten costs money geld');
+    act('Orders…', 'cart', has('ordersSheet') && (() => this.ordersSheet()), 'bestellen bestellingen orders bestilling kopen buy winkel shop geleverd delivered');
     act('Quantities and materials…', 'table', has('quantitiesSheet') && (() => this.quantitiesSheet()), 'hoeveelheden materialen verf paint tiles tegels m2');
     act('Plans as PDF, to scale…', 'print', has('plansPdfSheet') && (() => this.plansPdfSheet()), 'pdf print afdrukken schaal scale');
     act('Drawings: façades and sections…', 'ruler', has('drawingsSheet') && (() => this.drawingsSheet()), 'gevels doorsnede facade section');
