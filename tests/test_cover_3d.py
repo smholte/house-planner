@@ -18,12 +18,19 @@ WALKP = "() => { const w = window.__hp.app.project.walk; return [w.nodes.length,
 
 
 def press(pg, phone, sel):
-    loc = pg.locator(sel).first
-    loc.scroll_into_view_if_needed()
-    if phone and not loc.evaluate("e => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= window.innerHeight && r.width > 0; }"):
-        loc.evaluate("e => e.click()")   # (the inspector's sheet is folded below the screen edge: the button's own click)
-    else:
-        (loc.tap if phone else loc.click)()
+    for attempt in range(4):   # (the tour card is drawn again at every stop: a button can be replaced under the pointer)
+        try:
+            loc = pg.locator(sel).first
+            loc.scroll_into_view_if_needed()
+            if phone and not loc.evaluate("e => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= window.innerHeight && r.width > 0; }"):
+                loc.evaluate("e => e.click()")   # (the inspector's sheet is folded below the screen edge: the button's own click)
+            else:
+                (loc.tap if phone else loc.click)()
+            break
+        except Exception as e:
+            if attempt == 3 or 'not attached' not in str(e) and 'detached' not in str(e):
+                raise
+            pg.wait_for_timeout(300)
     pg.wait_for_timeout(450)
 
 
