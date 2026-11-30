@@ -146,7 +146,7 @@ def run(p, phone, theme):
     check(f'{tag}: Connect to a point: the lone point is joined to the one tapped', pg.evaluate(WALKP) == [3, 2], pg.evaluate(WALKP))
     press(pg, phone, 'button.btn.danger:has-text("Delete point")')
     n, e = pg.evaluate(WALKP)
-    check(f'{tag}: Delete point: the selected point and its lines go', n == 2 and e == 1 - 0 and e <= 1, (n, e))
+    check(f'{tag}: Delete point: the selected point (the one tapped last) and both its lines go', n == 2 and e == 0, (n, e))
     pg.evaluate("() => window.__hp.app.setTool('select')")
 
     # ── Stop walking ──
