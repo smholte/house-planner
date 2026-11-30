@@ -131,10 +131,10 @@ function houseQuantities(p, plan) {
   const M = [];
   // wall paint per colour
   const wallCols = new Map();
-  for (const x of use) for (const c of x.colours) { const k = (c.color || '').toUpperCase() + '|' + c.name; if (!wallCols.has(k)) wallCols.set(k, { ...c, area: 0, rooms: new Set() }); const g = wallCols.get(k); g.area += c.area; g.rooms.add(x.room.name); }
+  for (const x of use) for (const c of x.colours) { const k = (c.color || '').toUpperCase() + '|' + c.name; if (!wallCols.has(k)) wallCols.set(k, { ...c, area: 0, rooms: new Set(), rids: new Set() }); const g = wallCols.get(k); g.area += c.area; g.rooms.add(x.room.name); g.rids.add(x.room.id); }
   for (const c of [...wallCols.values()].sort((a, b) => b.area - a.area)) {
     const L = c.area * S.wallCoats / S.wallCov;
-    M.push({ key: 'paint|' + (c.color || '').toUpperCase() + '|' + c.name, group: 'paint', what: S.wallPaint + ' · ' + (c.name || c.color), color: c.color, detail: t('{a} of wall, {n} coats, {r} m² per litre', { a: fmtArea(c.area), n: S.wallCoats, r: S.wallCov }) + roomsOf(c.rooms), amount: L, unit: 'L', show: fmtL(L) });
+    M.push({ key: 'paint|' + (c.color || '').toUpperCase() + '|' + c.name, group: 'paint', what: S.wallPaint + ' · ' + (c.name || c.color), color: c.color, detail: t('{a} of wall, {n} coats, {r} m² per litre', { a: fmtArea(c.area), n: S.wallCoats, r: S.wallCov }) + roomsOf(c.rooms), amount: L, unit: 'L', show: fmtL(L), rids: [...c.rids] });
   }
   const painted = sum('painted');
   if (painted > 0) M.push({ key: 'primer', group: 'paint', what: t('Wall primer') + ' · ' + S.primer, detail: t('{a} of wall, 1 coat, {r} m² per litre', { a: fmtArea(painted), r: S.primerCov }), amount: painted / S.primerCov, unit: 'L', show: fmtL(painted / S.primerCov) });
@@ -159,27 +159,33 @@ function houseQuantities(p, plan) {
   // tiles per kind
   const tl = new Map();
   // (counted from the grid of each wall – whole tiles and cut pieces – with the extra on top; task 0036)
-  for (const x of use) for (const k of x.tiles) { const key = tileKey(k.T); if (!tl.has(key)) tl.set(key, { T: k.T, area: 0, whole: 0, cut: 0, grid: true, rooms: new Set() }); const g = tl.get(key); g.area += k.area; g.whole += k.whole || 0; g.cut += k.cut || 0; if (!k.grid) g.grid = false; g.rooms.add(x.room.name); }
-  for (const g of tl.values()) { const c = tileCount(g.area, g.T, g.grid ? g.whole + g.cut : null); M.push({ key: 'tiles|' + tileKey(g.T), group: 'wall', what: t('Wall tiles') + ' · ' + tileLabel(g.T), color: g.T.color, detail: (g.grid ? t('{w} whole and {c} cut pieces + {p} %', { w: g.whole, c: g.cut, p: g.T.waste ?? 0 }) + ' · ' + fmtArea(g.area) : t('{a} of wall + {w} %: {m} of tiles', { a: fmtArea(g.area), w: g.T.waste ?? 0, m: fmtArea(c.m2) })) + roomsOf(g.rooms), amount: c.tiles, unit: t('tiles'), show: t('{n} tiles', { n: c.tiles }), cuts: g.grid ? g.cut : null }); }
+  for (const x of use) for (const k of x.tiles) { const key = tileKey(k.T); if (!tl.has(key)) tl.set(key, { T: k.T, area: 0, whole: 0, cut: 0, grid: true, rooms: new Set(), rids: new Set() }); const g = tl.get(key); g.area += k.area; g.whole += k.whole || 0; g.cut += k.cut || 0; if (!k.grid) g.grid = false; g.rooms.add(x.room.name); g.rids.add(x.room.id); }
+  for (const g of tl.values()) { const c = tileCount(g.area, g.T, g.grid ? g.whole + g.cut : null); M.push({ key: 'tiles|' + tileKey(g.T), group: 'wall', what: t('Wall tiles') + ' · ' + tileLabel(g.T), color: g.T.color, detail: (g.grid ? t('{w} whole and {c} cut pieces + {p} %', { w: g.whole, c: g.cut, p: g.T.waste ?? 0 }) + ' · ' + fmtArea(g.area) : t('{a} of wall + {w} %: {m} of tiles', { a: fmtArea(g.area), w: g.T.waste ?? 0, m: fmtArea(c.m2) })) + roomsOf(g.rooms), amount: c.tiles, unit: t('tiles'), show: t('{n} tiles', { n: c.tiles }), cuts: g.grid ? g.cut : null, rids: [...g.rids] }); }
   // ceilings per colour
   const cc = new Map();
-  for (const x of use) if (x.ceilPainted > 0) { const k = x.ceilColor.toUpperCase() + '|' + x.ceilName; if (!cc.has(k)) cc.set(k, { color: x.ceilColor, name: x.ceilName, area: 0, rooms: new Set() }); cc.get(k).area += x.ceilPainted; cc.get(k).rooms.add(x.room.name); }
-  for (const c of cc.values()) { const L = c.area * S.ceilCoats / S.ceilCov; M.push({ key: 'ceil|' + c.color.toUpperCase() + '|' + c.name, group: 'ceil', what: S.ceilPaint + (c.name ? ' · ' + c.name : ''), color: c.color, detail: t('{a} of ceiling, {n} coats, {r} m² per litre', { a: fmtArea(c.area), n: S.ceilCoats, r: S.ceilCov }) + (cc.size > 1 ? roomsOf(c.rooms) : ''), amount: L, unit: 'L', show: fmtL(L) }); }
+  for (const x of use) if (x.ceilPainted > 0) { const k = x.ceilColor.toUpperCase() + '|' + x.ceilName; if (!cc.has(k)) cc.set(k, { color: x.ceilColor, name: x.ceilName, area: 0, rooms: new Set(), rids: [] }); cc.get(k).area += x.ceilPainted; cc.get(k).rooms.add(x.room.name); cc.get(k).rids.push(x.room.id); }
+  for (const c of cc.values()) { const L = c.area * S.ceilCoats / S.ceilCov; M.push({ key: 'ceil|' + c.color.toUpperCase() + '|' + c.name, group: 'ceil', what: S.ceilPaint + (c.name ? ' · ' + c.name : ''), color: c.color, detail: t('{a} of ceiling, {n} coats, {r} m² per litre', { a: fmtArea(c.area), n: S.ceilCoats, r: S.ceilCov }) + (cc.size > 1 ? roomsOf(c.rooms) : ''), amount: L, unit: 'L', show: fmtL(L), rids: c.rids }); }
   // floors per material and colour
   const fl = new Map();
-  for (const x of use) if (x.floorMat !== 'screed' && x.floorMat !== 'casco') { const k = x.floorKey || x.floorMat + '|' + (x.floorColor || '') + '|' + x.floorPat; if (!fl.has(k)) fl.set(k, { mat: x.floorMat, color: x.floorColor, pat: x.floorPat, prod: x.floorProd, key: x.floorKey, area: 0, buy: 0, waste: x.floorWaste, rooms: new Set(), tiles: 0, whole: 0, cut: 0, gridRooms: 0, n: 0 }); const g = fl.get(k); g.area += x.floor; g.buy += x.floorBuy; g.rooms.add(x.room.name); g.n++; if (x.floorTiles) { g.tiles += x.floorTiles.tiles; g.whole += x.floorTiles.whole; g.cut += x.floorTiles.cut; g.gridRooms++; } }
+  for (const x of use) if (x.floorMat !== 'screed' && x.floorMat !== 'casco') { const k = x.floorKey || x.floorMat + '|' + (x.floorColor || '') + '|' + x.floorPat; if (!fl.has(k)) fl.set(k, { mat: x.floorMat, color: x.floorColor, pat: x.floorPat, prod: x.floorProd, key: x.floorKey, area: 0, buy: 0, waste: x.floorWaste, rooms: new Set(), rids: [], tiles: 0, whole: 0, cut: 0, gridRooms: 0, n: 0 }); const g = fl.get(k); g.area += x.floor; g.buy += x.floorBuy; g.rooms.add(x.room.name); g.rids.push(x.room.id); g.n++; if (x.floorTiles) { g.tiles += x.floorTiles.tiles; g.whole += x.floorTiles.whole; g.cut += x.floorTiles.cut; g.gridRooms++; } }
   for (const g of fl.values()) {
     if (g.prod) {
       // a product: bought in whole packs
       const pack = g.prod.pack > 0 ? g.prod.pack : 0, n = pack ? Math.ceil(g.buy / pack - 1e-9) : 0, buy = pack ? n * pack : g.buy;
-      M.push({ key: g.key, group: 'floor', what: t('Floor') + ' · ' + g.prod.name.trim(), color: g.color, detail: t('{a} of floor + {w} %', { a: fmtArea(g.area), w: g.waste }) + (pack ? ' · ' + t('{n} packs of {p} m²', { n, p: String(+pack.toFixed(3)) }) : '') + (g.pat ? ' · ' + g.pat : '') + floorTilesDetail(g) + roomsOf(g.rooms), amount: buy, unit: 'm²', show: fmtArea(buy) + (pack ? ' · ' + t('{n} packs', { n }) : '') });
-    } else M.push({ key: 'floor|' + g.mat + '|' + (g.color || '').toUpperCase() + (g.pat ? '|' + g.pat : ''), group: 'floor', what: t('Floor') + ' · ' + t(floorLabel(g.mat)) + (g.pat ? ' · ' + g.pat : ''), color: g.color, detail: t('{a} of floor + {w} %', { a: fmtArea(g.area), w: g.waste }) + floorTilesDetail(g) + roomsOf(g.rooms), amount: g.buy, unit: 'm²', show: fmtArea(g.buy) });
+      M.push({ key: g.key, group: 'floor', what: t('Floor') + ' · ' + g.prod.name.trim(), color: g.color, detail: t('{a} of floor + {w} %', { a: fmtArea(g.area), w: g.waste }) + (pack ? ' · ' + t('{n} packs of {p} m²', { n, p: String(+pack.toFixed(3)) }) : '') + (g.pat ? ' · ' + g.pat : '') + floorTilesDetail(g) + roomsOf(g.rooms), amount: buy, unit: 'm²', show: fmtArea(buy) + (pack ? ' · ' + t('{n} packs', { n }) : ''), rids: g.rids, pack: pack || null });
+    } else M.push({ key: 'floor|' + g.mat + '|' + (g.color || '').toUpperCase() + (g.pat ? '|' + g.pat : ''), group: 'floor', what: t('Floor') + ' · ' + t(floorLabel(g.mat)) + (g.pat ? ' · ' + g.pat : ''), color: g.color, detail: t('{a} of floor + {w} %', { a: fmtArea(g.area), w: g.waste }) + floorTilesDetail(g) + roomsOf(g.rooms), amount: g.buy, unit: 'm²', show: fmtArea(g.buy), rids: g.rids });
   }
   const skirt = sum('skirting');
   if (skirt > 0) { const n = Math.ceil(skirt * 1.05 / S.skirt - 1e-9); M.push({ key: 'skirt', group: 'floor', what: t('Skirting boards'), detail: t('{m} + 5 %, lengths of {l} m', { m: fmtM(skirt), l: S.skirt }), amount: n, unit: t('lengths'), show: t('{n} lengths', { n }) }); }
+  // (task 0063: the rooms each material is for, so an order line knows its rooms and the task-board step's dates)
+  const has = f => use.filter(f).map(x => x.room.id);
+  for (const m of M) if (!m.rids) {
+    const k0 = m.key.split('|')[0];
+    m.rids = k0 === 'primer' ? has(x => x.painted > 0) : k0 === 'pre' ? has(x => x.byBase.renovlies + x.byBase.paper > 0) : k0 === 'vlies' ? has(x => x.byBase.renovlies > 0) : k0 === 'paper' || k0 === 'mural' ? has(x => x.papers.length > 0) : k0 === 'skirt' ? has(x => x.skirting > 0) : [];
+  }
   if (app.settings.installs !== false || (plan.points || []).length) M.push(...installMaterials(plan, use.map(x => x.room)));
   const kit = sum('kit');
-  if (kit > 0) { const n = Math.ceil(kit / S.kitTube - 1e-9); M.push({ key: 'kit', group: 'paint', what: t('Acrylic sealant (no silicone)'), detail: t('{m} of joints: wall–ceiling, skirting, frames; {l} m per tube', { m: fmtM(kit), l: S.kitTube }), amount: n, unit: t('tubes'), show: t('{n} tubes', { n }) }); }
+  if (kit > 0) { const n = Math.ceil(kit / S.kitTube - 1e-9); M.push({ key: 'kit', group: 'paint', what: t('Acrylic sealant (no silicone)'), detail: t('{m} of joints: wall–ceiling, skirting, frames; {l} m per tube', { m: fmtM(kit), l: S.kitTube }), amount: n, unit: t('tubes'), show: t('{n} tubes', { n }), rids: has(x => x.kit > 0) }); }
   return { S, rooms, use, materials: M, totals: { floor: sum('floor'), walls: sum('walls'), ceiling: sum('ceiling'), painted, skirt, paintL: sum('paintL'), ceilPaintL: sum('ceilPaintL') } };
 }
 /** a tiled floor's count from the grid, for the materials list (only when every room of it has a grid) */
@@ -335,6 +341,7 @@ Object.assign(app, {
     const b = (id, ic, label, fn) => h('button', { 'data-act': 'qty-action', class: 'btn sm', id, onclick: fn }, icon(ic), label);
     const list = [b('btn-qty', 'table', t('Quantities'), () => this.quantitiesSheet())];
     if (this.budgetSheet) list.push(b('btn-budget', 'euro', t('Budget'), () => this.budgetSheet()));
+    if (this.ordersSheet) list.push(b('btn-orders', 'cart', t('Orders'), () => this.ordersSheet()));
     if (this.tasksSheet) list.push(b('btn-tasks', 'board', t('Task board'), () => this.tasksSheet()));
     if (this.sampleBoardsSheet) list.push(b('btn-samples', 'image', t('Sample boards'), () => this.sampleBoardsSheet()));
     if (this.documentsSheet) list.push(b('btn-docs', 'doc', t('Documents'), () => this.documentsSheet()));
