@@ -85,10 +85,11 @@ Tap **Build**. The tools are in the bar on the left (on a phone at the bottom, s
 | **Measure** (M) | Tap two points to measure, in 2D and in 3D. |
 
 Select several things with **Several**; then **Duplicate**, **Delete** or move them together. **Split in two** cuts a wall in two.
+**Measure** has two ways: **Two points** (tap two points; walls are measured at their finished face) and **Free space** (one tap between two faces gives the space across and along, e.g. for a cupboard). **Keep** saves the measures on the plan with the house, **Clear** removes the ones on screen, the **Kept** button removes the kept ones of this floor, and the close button goes back to Select.
 A selected room asks for its name and its floor and wall finish in the details. **Storeys…** (⋯ → House) adds, renames and
 orders the storeys. **Delete stair** takes a stair away again.
 
-<!-- covers: #btn-several, #ms-copy, #ms-paste, #ms-delete, #ms-mirror-x, #ms-mirror-y, #ms-lineup, #ms-height, #fe-copy, #fe-paste, #fe-mirror-x, #fe-mirror-y, #fe-spread-x, #fe-spread-y, #f-room-name, #f-room-qty, #f-zone, #f-st-hole, #void-all, #void-all-chip, #void-del-all, #f-ddoc, #f-ddoc-page, #f-doc-storey, #f-doc-draw-storey, #f-fh-under, #f-ul-op -->
+<!-- covers: #m2-two, #m2-free, #m2-keep, #m2-clear, #m2-unkeep, #m2-close, #btn-several, #ms-copy, #ms-paste, #ms-delete, #ms-mirror-x, #ms-mirror-y, #ms-lineup, #ms-height, #fe-copy, #fe-paste, #fe-mirror-x, #fe-mirror-y, #fe-spread-x, #fe-spread-y, #f-room-name, #f-room-qty, #f-zone, #f-st-hole, #void-all, #void-all-chip, #void-del-all, #f-ddoc, #f-ddoc-page, #f-doc-storey, #f-doc-draw-storey, #f-fh-under, #f-ul-op -->
 
 ## Furnish {#furnish}
 

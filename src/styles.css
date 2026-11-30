@@ -246,6 +246,23 @@ button { cursor: pointer; }
 .dim-label.strong { fill: var(--accent); font-weight: 600; font-size: 12px; }
 .measure-line { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; }
 .measure-end { fill: var(--accent); }
+/* Measure on the plan (measure2d.js) */
+.m2 .m2-tick { stroke: var(--accent); stroke-width: 1.5; }
+.m2 .m2-parts { fill: none; stroke: var(--accent); stroke-width: 1; stroke-dasharray: 2 3; opacity: .7; }
+.m2 .dim-label.m2-part { font-size: 10px; fill: var(--accent); font-weight: 400; }
+.m2-kept .measure-line { stroke: var(--ink-2); stroke-dasharray: none; stroke-width: 1; }
+.m2-kept .m2-tick { stroke: var(--ink-2); stroke-width: 1; }
+.m2-kept .dim-label.strong { fill: var(--ink-2); font-weight: 500; }
+.m2-free .measure-line { stroke-dasharray: 6 2; }
+.m2-snap { fill: none; stroke: var(--accent); stroke-width: 2; }
+.m2-snap-face, .m2-snap-furnface { fill: var(--accent-soft); }
+.m2-snap-opening { stroke-width: 2.5; }
+.m2-loupe-bg { fill: var(--paper); }
+.m2-loupe-ring { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+.m2-cross { stroke: var(--accent); stroke-width: 1; }
+.loupe { pointer-events: none; }
+.m2-read { font-family: var(--font-num); font-size: 13px; white-space: nowrap; }
+.m2-read .m2-parts-t { color: var(--ink-2); font-size: 12px; }
 .guide { stroke: var(--accent); stroke-width: 1; stroke-dasharray: 3 3; opacity: .7; }
 .handle { fill: var(--surface); stroke: var(--accent); stroke-width: 2; }
 .chain-pt { fill: var(--accent); }
