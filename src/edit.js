@@ -313,6 +313,7 @@ Object.assign(app, {
     const n = clip.walls.length + clip.rooms.length + clip.points.length + clip.stairs.length;
     if (!n) { this.toast(t('Select walls, rooms, electrics or stairs to copy.')); return false; }
     this.clip = clip;
+    this.renderInspector();   // (task 0057: the Paste button is greyed out until the panel is drawn again)
     this.toast(t('Copied: {w}. Paste with Ctrl+V or the Paste button, also on another storey or version.', { w: clipSummary(clip) }));
     return true;
   },
@@ -443,6 +444,7 @@ Object.assign(app, {
     const items = sel && sel.type === 'furn' ? this.furnItems(sel.ids) : [];
     if (!items.length) { this.toast(t('Select the pieces to copy first.')); return false; }
     this.clip = { kind: 'furn', from: { layout: this.activeLayout().id, storey: items[0].storey }, items: items.map(f => clone(f)) };
+    this.renderInspector();   // (task 0057: the Paste button only shows once the panel is drawn again)
     this.toast(t('{n} pieces copied. Paste with Ctrl+V, also in another layout or on another storey.', { n: items.length }));
     return true;
   },

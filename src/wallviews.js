@@ -429,7 +429,19 @@ Object.assign(app, {
     if (!views.length) return;
     const busy = UI.busy(t('Making the PDF…'));
     try {
-      const pdf = new PdfWriter(), p = this.project, ver = this.shownVersion(), st = getStorey(p, r.storey);
+      const pdf = new PdfWriter(), p = this.project;
+      await this.wallViewPages(pdf, r);
+      this.downloadBlob(`${slugify(p.name)}_${slugify(r.name)}_${slugify(t('wall views'))}.pdf`, pdf.blob());
+      this.lastWallViewsPdf = pdf;
+    } finally { busy.close(); }
+  },
+  /** the wall view pages of a room added to a PDF (also for the trade sheets, task 0062): o.only(D) picks the walls,
+   *  o.floor = false leaves out the tiled floor, o.photos = false the photos of the bare walls; the number of pages */
+  async wallViewPages(pdf, r, o = {}) {
+    const views = this.roomWallViews(r).filter(D => !o.only || o.only(D));
+    const n0 = pdf.pages.length;
+    {
+      const p = this.project, ver = this.shownVersion(), st = getStorey(p, r.storey);
       const theme = document.documentElement.dataset.theme;
       document.documentElement.dataset.theme = 'light';
       const host = h('div', { class: 'wv-print', style: { position: 'fixed', left: '-9000px', top: '0', width: '1600px' } });
@@ -455,7 +467,7 @@ Object.assign(app, {
             if (rows.length > 13) pg.text(t('and {n} more', { n: rows.length - 13 }), 12, y + 4.6, 8.5);
           }
           // the photos of the bare wall: on pages of their own, six to a page, with the date and the text
-          const photos = wallPhotosOf(p, D.f);
+          const photos = o.photos === false ? [] : wallPhotosOf(p, D.f);
           if (photos.length) await Assets.ensure(photos.map(x => x.asset));
           for (let k = 0; k < photos.length; k += 6) {
             const pp = pdf.page(297, 210);
@@ -474,7 +486,7 @@ Object.assign(app, {
           }
         }
         // the tiled floor: one page, its tiles from the start, the cuts at each side
-        const rr = ver.plan.rooms.find(x => x.id === r.id) || r, fl = floorTileLayout(ver.plan, rr);
+        const rr = ver.plan.rooms.find(x => x.id === r.id) || r, fl = o.floor === false ? null : floorTileLayout(ver.plan, rr);
         if (fl) {
           const svg = floorViewSvg(rr, fl, ver.plan, { fs: 0.08 });
           host.textContent = ''; host.appendChild(svg);
@@ -486,9 +498,8 @@ Object.assign(app, {
           pg.image(jpeg.data, jpeg.pxW, jpeg.pxH, 12 + (273 - jpeg.w * k) / 2, 26, jpeg.w * k, jpeg.h * k);
         }
       } finally { host.remove(); document.documentElement.dataset.theme = theme || ''; if (!theme) delete document.documentElement.dataset.theme; }
-      this.downloadBlob(`${slugify(p.name)}_${slugify(r.name)}_${slugify(t('wall views'))}.pdf`, pdf.blob());
-      this.lastWallViewsPdf = pdf;
-    } finally { busy.close(); }
+    }
+    return pdf.pages.length - n0;
   },
 });
 

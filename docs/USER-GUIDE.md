@@ -186,8 +186,13 @@ before it takes it away. A gate: select it, **Open the gate** or **Up the other 
 - **Plans as PDF, to scale…**: one PDF per storey. **Drawings: façades and sections…** makes front, side and section drawings.
 - **For Fresing Render…** exports the house with its light for photo renders in Fresing Render; **Send notes back…** brings
   what you noted there back.
+- **Sheets for a trade…** (⋯, or in the **Export** window): one PDF per trade – wall builder, tiler, electrician,
+  plumber / heating, kitchen fitter, painter / floor layer – with only his part: plans, wall views, sizes, quantities.
+  Tick the trades, pick the version and the rooms (or **Where the trade has work**), then **Make the sheets**; on a phone
+  **Share** sends them on. Every page says "Planned – check on site"; no prices. A note or a task-board step marked
+  **For a trade** goes on that trade's sheet.
 
-<!-- covers: #btn-backup, #bk-change, #bk-choose, #bk-now, #bk-resume, #bk-stop, #btn-export-folder, #btn-export-hpscene, #btn-export-viewer, #folder-status, #ex-bakes, #ex-saves, #ex-zip, #mi-bake, #mi-export, #mi-folder, #mi-hpscene, #bake-abs, #bake-import, #bake-m-*, #bake-moment, #bake-more, #bake-remove, #bake-which, #draw-pdfset, #draw-print, #draw-save, #pdf-*, #pdf-make, #ve-draw, #ve-from, #ve-lay, #ve-notes, #ve-ver, #save-export, #save-takeover, #tb-connect-btn, #tb-disconnect, #btn-paste, #dlg-input, #dv-close, #dv-zoom, #docs-add, #hps-version, #update-restart -->
+<!-- covers: #btn-backup, #bk-change, #bk-choose, #bk-now, #bk-resume, #bk-stop, #btn-export-folder, #btn-export-hpscene, #btn-export-viewer, #folder-status, #ex-bakes, #ex-saves, #ex-zip, #mi-bake, #mi-export, #mi-folder, #mi-hpscene, #bake-abs, #bake-import, #bake-m-*, #bake-moment, #bake-more, #bake-remove, #bake-which, #draw-pdfset, #draw-print, #draw-save, #pdf-*, #pdf-make, #ve-draw, #ve-from, #ve-lay, #ve-notes, #ve-ver, #save-export, #save-takeover, #tb-connect-btn, #tb-disconnect, #btn-paste, #dlg-input, #dv-close, #dv-zoom, #docs-add, #hps-version, #update-restart, #mi-trades, #btn-export-trades, #tr-make, #tr-ver, #tr-share, #tr-rooms, #tr-files, #tr-opt-walls, #tr-opt-photos, #tr-*, #tr-opt-*, [data-act=trade-choice], [data-act=trade-file], #f-note-trade -->
 
 ## Settings and library {#settings}
 

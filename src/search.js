@@ -49,6 +49,7 @@ Object.assign(app, {
     act('Orders…', 'cart', has('ordersSheet') && (() => this.ordersSheet()), 'bestellen bestellingen orders bestilling kopen buy winkel shop geleverd delivered');
     act('Quantities and materials…', 'table', has('quantitiesSheet') && (() => this.quantitiesSheet()), 'hoeveelheden materialen verf paint tiles tegels m2');
     act('Plans as PDF, to scale…', 'print', has('plansPdfSheet') && (() => this.plansPdfSheet()), 'pdf print afdrukken schaal scale');
+    act('Sheets for a trade…', 'print', has('tradeSheetsSheet') && !this.isViewer() && (() => this.tradeSheetsSheet()), 'tegelzetter elektricien installateur keukenmonteur schilder vloerlegger timmerman aannemer vakman trade tiler electrician plumber');
     act('Drawings: façades and sections…', 'ruler', has('drawingsSheet') && (() => this.drawingsSheet()), 'gevels doorsnede facade section');
     act('Save a picture of this view', 'camera', has('savePicture') && (() => this.savePicture()), 'screenshot png afbeelding');
     act('Colour library…', 'eye', has('colourPicker') && (() => this.colourPicker()), 'kleur ral colour color verf');

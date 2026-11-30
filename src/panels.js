@@ -545,6 +545,7 @@ Object.assign(app, {
       { label: t('Documents (PDFs and pictures)…'), icon: 'doc', id: 'mi-docs', fn: () => this.documentsSheet() },
       { label: t('Drawings: façades and sections…'), icon: 'ruler', fn: () => this.drawingsSheet() },
       { label: t('Plans as PDF, to scale…'), icon: 'print', fn: () => this.plansPdfSheet() },
+      { label: t('Sheets for a trade…'), icon: 'print', id: 'mi-trades', fn: () => this.tradeSheetsSheet() },
       { label: t('Colour library…'), icon: 'eye', fn: () => this.colourPicker() },
       { heading: t('House') },
       { label: 'Storeys…', icon: 'layers', fn: () => this.storeysSheet() },
@@ -1176,6 +1177,8 @@ Object.assign(app, {
         h('button', { class: 'btn sm', id: 'btn-export-viewer', onclick: () => { const d = body.closest('.dialog'); if (d && d.closeWith) d.closeWith(null); this.viewerExportDialog(p); } }, icon('eye'), t('Export for viewing…'))),
       h('div', { class: 'export-alt', id: 'ex-hpscene' }, h('div', null, h('b', null, t('For Fresing Render')), h('span', { class: 'note-muted' }, t('A house scene to bake real light, snow and photos on your PC.'))),
         h('button', { class: 'btn sm', id: 'btn-export-hpscene', onclick: () => { const d = body.closest('.dialog'); if (d && d.closeWith) d.closeWith(null); this.hpsceneDialog(); } }, icon('sun'), t('For Fresing Render…'))),
+      p === this.project && !this.isViewer() && this.tradeSheetsSheet ? h('div', { class: 'export-alt', id: 'ex-trades' }, h('div', null, h('b', null, t('Sheets for a trade')), h('span', { class: 'note-muted' }, t('A PDF for the tiler, the electrician, the kitchen fitter … with only his part.'))),
+        h('button', { class: 'btn sm', id: 'btn-export-trades', onclick: () => { const d = body.closest('.dialog'); if (d && d.closeWith) d.closeWith(null); this.tradeSheetsSheet(); } }, icon('print'), t('Sheets for a trade…'))) : null,
       this.folderSupported() ? h('div', { class: 'export-alt', id: 'ex-folder' }, h('div', null, h('b', null, t('Automatic backup into a folder')), h('span', { class: 'note-muted' }, this._folder ? this.folderStatusText() : t('A copy after each change, for example into your Proton Drive or OneDrive folder.'))),
         h('button', { class: 'btn sm', id: 'btn-export-folder', onclick: () => { const d = body.closest('.dialog'); if (d && d.closeWith) d.closeWith(null); this.folderDialog(); } }, icon('folder'), this._folder ? t('Folder…') : t('Choose folder…'))) : null);
     await prep();

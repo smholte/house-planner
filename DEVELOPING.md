@@ -313,6 +313,13 @@ The modules of the owner's own house (its plot, neighbourhood, documents …) ar
     src/pdfplans.js  plans as PDF to scale: an own small PDF writer (JPEG pictures, Helvetica), plan pictures from a
                      hidden PlanView at 4 px/mm, A4 / A3, the largest fitting scale or one you choose, scale bar,
                      north, title block; façades and sections from drawings.js
+    src/trades.js    sheets for a trade (task 0062): ⋯ → Sheets for a trade… – one PDF per trade (wall builder,
+                     tiler, electrician, plumber / heating, kitchen fitter, painter / floor layer) from one version:
+                     tradeWork() = the rooms where each has work, TradeDoc = text, tables and pictures on A4 pages,
+                     the pages reuse planPicture (any version, only some points, the Changes), wallViewPages
+                     (wallviews.js), the quantities, pointCounts, floorHeatR, kitchenParts and diffPlans; every page
+                     "planned – check on site" and page n of N. note.trade / step.trade (optional): the notes and
+                     task-board steps for that trade (the note's field: a wrapper of notePanel here)
     src/merge.js     merging a copy of the same house (file): mergeChanges(mine, theirs) lists differences per
                      version, plan list, garden, furniture, notes, task cells, budget, colours…; each taken or
                      skipped; a save point first
