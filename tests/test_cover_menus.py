@@ -100,6 +100,15 @@ def editor_menu(p, phone, theme):
         menu_entry(pg, phone, 'Home view', anchor='#btn-display')
     try: pg.wait_for_function("(v0) => window.__hp.app.panes[0].view.cam.ty !== v0", arg=v0, timeout=20000)
     except Exception: pass
+    if pg.evaluate("() => window.__hp.app.panes[0].view.cam.ty") == v0:
+        # (task 0057: on some GitHub runners this one press was lost, 4 of 5 runs of one group – the menu's entry is pressed once
+        # more and the state is written into the failure line, to find out why)
+        why = pg.evaluate("() => [document.querySelectorAll('body > .menu').length, [...document.querySelectorAll('body > .menu .mi')].map(m => m.textContent.trim()), window.__hp.app.view.dim, window.__hp.app.panes.map(p => p.kind)]")
+        print('Home view press was lost the first time:', why, flush=True)
+        if not pg.is_visible('#btn-fit'): menu_entry(pg, phone, 'Home view', anchor='#btn-display')
+        else: press(pg, phone, '#btn-fit')
+        try: pg.wait_for_function("(v0) => window.__hp.app.panes[0].view.cam.ty !== v0", arg=v0, timeout=20000)
+        except Exception: pass
     check(f'{tag}: Home view brings the plan back', pg.evaluate("() => window.__hp.app.panes[0].view.cam.ty") != v0)
     # covers: menu:All projects
     menu_entry(pg, phone, 'All projects')
