@@ -20,7 +20,10 @@ WALKP = "() => { const w = window.__hp.app.project.walk; return [w.nodes.length,
 def press(pg, phone, sel):
     loc = pg.locator(sel).first
     loc.scroll_into_view_if_needed()
-    (loc.tap if phone else loc.click)()
+    if phone and not loc.evaluate("e => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= window.innerHeight && r.width > 0; }"):
+        loc.evaluate("e => e.click()")   # (the inspector's sheet is folded below the screen edge: the button's own click)
+    else:
+        (loc.tap if phone else loc.click)()
     pg.wait_for_timeout(450)
 
 
