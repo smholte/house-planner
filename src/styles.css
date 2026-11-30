@@ -1160,6 +1160,9 @@ button.ord-main:hover:not(:disabled) { background: var(--surface-2); }
 .tp-phase-box { display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: var(--r); }
 .tp-row { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 8px; align-items: center; }
 .tp-row .input.sm { height: 32px; }
+.tp-step-fields { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.tp-step-fields .input { flex: 2 1 160px; min-width: 0; }
+.tp-step-fields .tp-trade { flex: 1 1 130px; min-width: 0; height: 32px; }
 .rl-area.rl-prog { fill: var(--ok); font-weight: 700; }
 /* dimension lines */
 .dimc .dim-line, .dimc .dim-ext, .dimc .dim-tick { stroke: var(--ink-3); stroke-width: 1; fill: none; pointer-events: none; }
@@ -1320,6 +1323,12 @@ button.sun-lab:hover, button.sun-lab:focus-visible { background: var(--surface-2
 .pdf-pages .check, .pdf-opts .check { font-size: 14px; align-items: center; }
 .pdf-pages .check input, .pdf-opts .check input { margin-top: 0; }
 .pdf-opts { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.trade-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px 14px; }
+.trade-list .check, .trade-rooms .check { font-size: 14px; align-items: center; }
+.trade-list .check input, .trade-rooms .check input { margin-top: 0; }
+.trade-rooms { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 4px 12px; margin-top: 8px; }
+.trade-rooms .eyebrow { grid-column: 1 / -1; margin-top: 4px; }
+.trade-result { flex-wrap: wrap; justify-content: flex-start; }
 .pdfplans .field-row { flex-wrap: wrap; }
 
 /* ───────── merge ───────── */

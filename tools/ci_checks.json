@@ -103,6 +103,7 @@
   "test_tilestart.py": 56,
   "test_toolbox.py": 90,
   "test_tour.py": 12,
+  "test_trades.py": 52,
   "test_view3d.py": 15,
   "test_viewer.py": 17,
   "test_voids.py": 36,
