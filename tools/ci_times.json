@@ -871,6 +871,17 @@
    },
    "set": "public"
   },
+  "test_furnlook.py": {
+   "seconds": 720.0,
+   "ok": true,
+   "checks": 42,
+   "made_up": {
+    "seconds": 720.0,
+    "ok": true,
+    "checks": 42
+   },
+   "set": "public"
+  },
   "test_trades.py": {
    "seconds": 37.0,
    "ok": true,

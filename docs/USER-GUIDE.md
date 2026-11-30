@@ -106,11 +106,16 @@ Tap **Furnish**. The walls stay as they are; you place furniture and the kitchen
 5. **Sets** keeps a group of pieces: select pieces, **Save as set**, later **Rename set** or **Delete set**.
 6. **Shopping list** lists what you placed.
 
+**Realistic look in 3D.** Sofas, armchairs, tables, chairs, bar stools, beds, cabinets, shelves and pendant lamps from the
+catalogue show in 3D as the library's realistic models when one fits the size you typed; the details say which (or why
+not). **Realistic size** gives a piece the size of the nearest model. The colour then only shows in 2D. ⋯ → **Settings** →
+*3D on this device* → **Furniture look** chooses **Realistic** or **Simple** (Auto: simple on a phone).
+
 **Kitchen.** Add a kitchen unit (**Add an appliance** for the oven, fridge …). The details have **Change this unit**, the
 width, **Wall cabinet above**, **Ventilation grilles above**, **Close off under the worktop**, **Place bar stools** and the
 colour and grain of the fronts. **Remove unit** deletes it.
 
-<!-- covers: #f-furn-col, #f-furn-name, #f-furn-rot, #f-kit-dd, #f-kit-grain, #f-kit-kind, #f-kit-lookall, #f-kit-parts, #f-kit-topimgw, #f-kit-w, #md-cat, #md-name, #md-unit, #md-width, #md-zup, #lib-file, #lib-load, #cat-lib-load, #mi-kparts, #mi-load, #fs-at, #fs-best, #fs-* -->
+<!-- covers: #f-furn-col, #f-furn-realsize, [data-act=set-furnlook-choice], #f-furn-name, #f-furn-rot, #f-kit-dd, #f-kit-grain, #f-kit-kind, #f-kit-lookall, #f-kit-parts, #f-kit-topimgw, #f-kit-w, #md-cat, #md-name, #md-unit, #md-width, #md-zup, #lib-file, #lib-load, #cat-lib-load, #mi-kparts, #mi-load, #fs-at, #fs-best, #fs-* -->
 
 ## Fit-out: floors, walls, tiles, electrics {#fitout}
 
