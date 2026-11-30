@@ -160,19 +160,22 @@ def levels(folder, aid, base_px=None, base_rough=None):
 
 
 def avg_colour(folder):
-    import numpy as np
-    from PIL import Image
+    from PIL import Image, ImageStat
     f = next(os.path.join(folder, n) for n in os.listdir(folder) if n.endswith(MAPS['color']))
     im = Image.open(f).convert('RGB')
-    small = np.asarray(im.resize((256, round(256 * im.size[1] / im.size[0])), Image.BOX), dtype=float) / 255
+    small = im.resize((256, round(256 * im.size[1] / im.size[0])), Image.BOX)
     r = next((os.path.join(folder, n) for n in os.listdir(folder) if n.endswith(MAPS['rough'])), None)
-    rough = float(np.asarray(Image.open(r).convert('L'), dtype=float).mean() / 255) if r else 0.5
-    return [round(v, 3) for v in small.reshape(-1, 3).mean(0)], round(rough, 3)
+    rough = ImageStat.Stat(Image.open(r).convert('L')).mean[0] / 255 if r else 0.5
+    return [round(v / 255, 3) for v in ImageStat.Stat(small).mean], round(rough, 3)
+
+
+def mean_rgb(im):
+    from PIL import Image, ImageStat
+    return [v / 255 for v in ImageStat.Stat(im.convert('RGB').resize((64, 64), Image.BOX)).mean]
 
 
 def do_import(work, lib=None, listing=None):
     import importlib.util
-    import numpy as np
     from PIL import Image
     spec = importlib.util.spec_from_file_location('build_library', os.path.join(ROOT, 'tools', 'build-library.py'))
     BL = importlib.util.module_from_spec(spec); spec.loader.exec_module(BL)
@@ -189,9 +192,9 @@ def do_import(work, lib=None, listing=None):
         mine = levels(folder, aid)
         # the same material? the 2K picture made small must have the colour of the library's own picture
         small = min(it['maps']['color'], key=lambda v: v['px'])
-        a = np.asarray(Image.open(io.BytesIO(open(os.path.join(lib, small['f']), 'rb').read())).convert('RGB').resize((64, 64), Image.BOX), dtype=float).reshape(-1, 3).mean(0) / 255
-        b = np.asarray(Image.open(io.BytesIO(mine['color'][512])).convert('RGB').resize((64, 64), Image.BOX), dtype=float).reshape(-1, 3).mean(0) / 255
-        diff = float(np.abs(a - b).max())
+        a = mean_rgb(Image.open(os.path.join(lib, small['f'])))
+        b = mean_rgb(Image.open(io.BytesIO(mine['color'][512])))
+        diff = max(abs(x - y) for x, y in zip(a, b))
         if diff > SAME_LOOK:
             left[aid] = f'the 2K picture differs from the library\'s ({diff:.3f} in mean colour) – not the same look, kept as it is'
             continue

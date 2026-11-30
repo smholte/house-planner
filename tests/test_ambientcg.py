@@ -10,13 +10,13 @@ import importlib.util
 def load(name, f):
     s = importlib.util.spec_from_file_location(name, os.path.join(ROOT, 'tools', f)); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 AC, BL = load('ambientcg', 'ambientcg.py'), load('build_library', 'build-library.py')
-import numpy as np
 from PIL import Image
 
-def pic(mode, base, w=2048, h=2048, noise=0):
-    x = np.linspace(0, 1, w)[None, :].repeat(h, 0)
-    a = np.stack([np.clip(base[i] + 0.1 * x, 0, 1) for i in range(3)], -1) if mode == 'RGB' else np.clip(base[0] + 0.1 * x, 0, 1)
-    return Image.fromarray((a * 255).astype(np.uint8), mode)
+def pic(mode, base, w=2048, h=2048):
+    "a made-up picture: one colour with a slight horizontal ramp"
+    row = Image.new(mode, (w, 1))
+    row.putdata([tuple(int(255 * min(1, c + 0.1 * x / w)) for c in base) if mode == 'RGB' else int(255 * min(1, base[0] + 0.1 * x / w)) for x in range(w)])
+    return row.resize((w, h), Image.NEAREST)
 
 def put(folder, aid, col, rough=0.5):
     os.makedirs(folder, exist_ok=True)
