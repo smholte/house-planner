@@ -1346,8 +1346,7 @@ const app = new (class App extends Emitter {
       box.appendChild(h('button', { class: 'chip', id: 'void-all-chip', 'aria-pressed': String(o.voidAll !== false), title: t2('Put it in every version, the original too (it is part of the house as built)'), onclick: () => { o.voidAll = o.voidAll === false; this.renderStageOverlays(); } }, t2('All versions')));
       box.appendChild(h('span', { class: 'hint' }, chain ? t2('Now tap the opposite corner.') : t2('Tap one corner of the opening in the floor, then the opposite corner.')));
     } else if (t === 'measure') {
-      box.appendChild(h('span', { class: 'hint' }, 'Tap two points to measure.'));
-      if (view && view.measure) box.appendChild(h('button', { class: 'btn sm ghost', onclick: () => { view.measure = null; view.drawLabels(); this.renderStageOverlays(); } }, 'Clear'));
+      this.measureOptions(box, view);
     }
     if (chain) box.appendChild(h('button', { class: 'btn sm ghost', onclick: () => view.cancelChain() }, 'Cancel'));
     box.appendChild(h('button', { class: 'btn sm ghost icon', 'aria-label': 'Back to select', title: 'Back to select (Esc)', onclick: () => this.setTool('select') }, icon('close')));
