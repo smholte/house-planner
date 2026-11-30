@@ -2,19 +2,22 @@
  "note": "Every action a person can take in the app (task 0047), found in src/ by tools/ui_inventory.py, with the public test files that press it. not_yet_tested: today's gaps – lane, size S/M/L, the task that tests it; it only shrinks. no_stable_id: buttons whose text is made at run time (lines in each file) – a follow-up gives them an id. Written by: python3 tools/ui_inventory.py --write",
  "counts": {
   "actions": 457,
-  "tested": 341,
-  "not_yet_tested": 116,
+  "tested": 379,
+  "not_yet_tested": 78,
   "no_stable_id": 169
  },
  "actions": {
   "#ar-across-m": {
-   "tests": [],
+   "tests": [
+    "test_cover_3d2.py"
+   ],
    "where": [
     "src/ar.js:338"
    ]
   },
   "#ar-across-p": {
    "tests": [
+    "test_cover_3d2.py",
     "test_round14.py"
    ],
    "where": [
@@ -30,13 +33,16 @@
    ]
   },
   "#ar-along-m": {
-   "tests": [],
+   "tests": [
+    "test_cover_3d2.py"
+   ],
    "where": [
     "src/ar.js:336"
    ]
   },
   "#ar-along-p": {
    "tests": [
+    "test_cover_3d2.py",
     "test_round14.py"
    ],
    "where": [
@@ -53,6 +59,7 @@
   },
   "#ar-place": {
    "tests": [
+    "test_cover_3d2.py",
     "test_round14.py"
    ],
    "where": [
@@ -61,10 +68,13 @@
   },
   "#ar-room": {
    "tests": [
+    "test_cover_3d2.py",
     "test_cover_fitout_board.py",
     "test_cover_fitout_docs.py",
     "test_cover_fitout_finish.py",
     "test_cover_fitout_notes.py",
+    "test_cover_plan.py",
+    "test_cover_site.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -117,10 +127,13 @@
   },
   "#ar-storey": {
    "tests": [
+    "test_cover_3d2.py",
     "test_cover_fitout_board.py",
     "test_cover_fitout_docs.py",
     "test_cover_fitout_finish.py",
     "test_cover_fitout_notes.py",
+    "test_cover_plan.py",
+    "test_cover_site.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -237,10 +250,13 @@
   "#bi-cat": {
    "tests": [
     "test_budget.py",
+    "test_cover_3d2.py",
     "test_cover_fitout_board.py",
     "test_cover_fitout_docs.py",
     "test_cover_fitout_finish.py",
     "test_cover_fitout_notes.py",
+    "test_cover_plan.py",
+    "test_cover_site.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -293,10 +309,13 @@
   },
   "#bi-room": {
    "tests": [
+    "test_cover_3d2.py",
     "test_cover_fitout_board.py",
     "test_cover_fitout_docs.py",
     "test_cover_fitout_finish.py",
     "test_cover_fitout_notes.py",
+    "test_cover_plan.py",
+    "test_cover_site.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -334,10 +353,13 @@
   "#bi-ver": {
    "tests": [
     "test_budget.py",
+    "test_cover_3d2.py",
     "test_cover_fitout_board.py",
     "test_cover_fitout_docs.py",
     "test_cover_fitout_finish.py",
     "test_cover_fitout_notes.py",
+    "test_cover_plan.py",
+    "test_cover_site.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -417,7 +439,9 @@
    ]
   },
   "#btn-add-stop": {
-   "tests": [],
+   "tests": [
+    "test_cover_3d.py"
+   ],
    "where": [
     "src/tour.js:295"
    ]
@@ -539,6 +563,8 @@
   },
   "#btn-history": {
    "tests": [
+    "test_cover_3d.py",
+    "test_cover_site.py",
     "test_install.py",
     "test_openings.py",
     "test_round12.py",
@@ -570,6 +596,7 @@
     "test_budget.py",
     "test_cover_fitout_docs.py",
     "test_cover_menus.py",
+    "test_cover_plan.py",
     "test_drawings.py",
     "test_levels.py",
     "test_merge.py",
@@ -588,6 +615,7 @@
   "#btn-new": {
    "tests": [
     "test_backup.py",
+    "test_cover_plan.py",
     "test_editing.py",
     "test_garden.py",
     "test_onewriter.py",
@@ -612,7 +640,7 @@
   "#btn-paste": {
    "tests": [],
    "where": [
-    "src/app.js:1204"
+    "src/app.js:1216"
    ]
   },
   "#btn-project-name": {
@@ -662,7 +690,7 @@
     "test_editing.py"
    ],
    "where": [
-    "src/edit.js:432"
+    "src/edit.js:433"
    ]
   },
   "#btn-share": {
@@ -722,6 +750,7 @@
   },
   "#btn-viewopts": {
    "tests": [
+    "test_cover_3d2.py",
     "test_doors_fill.py",
     "test_install.py",
     "test_round10.py",
@@ -766,10 +795,13 @@
   "#bud-cmp": {
    "tests": [
     "test_budget.py",
+    "test_cover_3d2.py",
     "test_cover_fitout_board.py",
     "test_cover_fitout_docs.py",
     "test_cover_fitout_finish.py",
     "test_cover_fitout_notes.py",
+    "test_cover_plan.py",
+    "test_cover_site.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -837,6 +869,7 @@
   "#dlg-input": {
    "tests": [
     "test_budget.py",
+    "test_cover_3d.py",
     "test_cover_fitout_notes.py",
     "test_cover_menus.py",
     "test_furniture.py",
@@ -873,7 +906,9 @@
    ]
   },
   "#draw-pdfset": {
-   "tests": [],
+   "tests": [
+    "test_cover_plan.py"
+   ],
    "where": [
     "src/drawings.js:330"
    ]
@@ -943,10 +978,13 @@
   },
   "#f-ceil-fin": {
    "tests": [
+    "test_cover_3d2.py",
     "test_cover_fitout_board.py",
     "test_cover_fitout_docs.py",
     "test_cover_fitout_finish.py",
     "test_cover_fitout_notes.py",
+    "test_cover_plan.py",
+    "test_cover_site.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -991,10 +1029,13 @@
   },
   "#f-compare-base": {
    "tests": [
+    "test_cover_3d2.py",
     "test_cover_fitout_board.py",
     "test_cover_fitout_docs.py",
     "test_cover_fitout_finish.py",
     "test_cover_fitout_notes.py",
+    "test_cover_plan.py",
+    "test_cover_site.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -1032,10 +1073,13 @@
   },
   "#f-ddoc": {
    "tests": [
+    "test_cover_3d2.py",
     "test_cover_fitout_board.py",
     "test_cover_fitout_docs.py",
     "test_cover_fitout_finish.py",
     "test_cover_fitout_notes.py",
+    "test_cover_plan.py",
+    "test_cover_site.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -1078,10 +1122,13 @@
   },
   "#f-doc-draw-storey": {
    "tests": [
+    "test_cover_3d2.py",
     "test_cover_fitout_board.py",
     "test_cover_fitout_docs.py",
     "test_cover_fitout_finish.py",
     "test_cover_fitout_notes.py",
+    "test_cover_plan.py",
+    "test_cover_site.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -1118,10 +1165,13 @@
   },
   "#f-doc-storey": {
    "tests": [
+    "test_cover_3d2.py",
     "test_cover_fitout_board.py",
     "test_cover_fitout_docs.py",
     "test_cover_fitout_finish.py",
     "test_cover_fitout_notes.py",
+    "test_cover_plan.py",
+    "test_cover_site.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -1158,10 +1208,13 @@
   },
   "#f-elec-color": {
    "tests": [
+    "test_cover_3d2.py",
     "test_cover_fitout_board.py",
     "test_cover_fitout_docs.py",
     "test_cover_fitout_finish.py",
     "test_cover_fitout_notes.py",
+    "test_cover_plan.py",
+    "test_cover_site.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -1198,10 +1251,13 @@
   },
   "#f-fh-under": {
    "tests": [
+    "test_cover_3d2.py",
     "test_cover_fitout_board.py",
     "test_cover_fitout_docs.py",
     "test_cover_fitout_finish.py",
     "test_cover_fitout_notes.py",
+    "test_cover_plan.py",
+    "test_cover_site.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -1252,10 +1308,13 @@
   },
   "#f-floor-mat": {
    "tests": [
+    "test_cover_3d2.py",
     "test_cover_fitout_board.py",
     "test_cover_fitout_docs.py",
     "test_cover_fitout_finish.py",
     "test_cover_fitout_notes.py",
+    "test_cover_plan.py",
+    "test_cover_site.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -1334,7 +1393,9 @@
    ]
   },
   "#f-garea-name": {
-   "tests": [],
+   "tests": [
+    "test_cover_site.py"
+   ],
    "where": [
     "src/garden.js:635"
    ]
@@ -1377,10 +1438,13 @@
   },
   "#f-kit-kind": {
    "tests": [
+    "test_cover_3d2.py",
     "test_cover_fitout_board.py",
     "test_cover_fitout_docs.py",
     "test_cover_fitout_finish.py",
     "test_cover_fitout_notes.py",
+    "test_cover_plan.py",
+    "test_cover_site.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -1453,10 +1517,13 @@
   },
   "#f-note-lay": {
    "tests": [
+    "test_cover_3d2.py",
     "test_cover_fitout_board.py",
     "test_cover_fitout_docs.py",
     "test_cover_fitout_finish.py",
     "test_cover_fitout_notes.py",
+    "test_cover_plan.py",
+    "test_cover_site.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -1513,10 +1580,13 @@
   },
   "#f-note-ver": {
    "tests": [
+    "test_cover_3d2.py",
     "test_cover_fitout_board.py",
     "test_cover_fitout_docs.py",
     "test_cover_fitout_finish.py",
     "test_cover_fitout_notes.py",
+    "test_cover_plan.py",
+    "test_cover_site.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -1566,7 +1636,9 @@
    ]
   },
   "#f-plant-name": {
-   "tests": [],
+   "tests": [
+    "test_cover_site.py"
+   ],
    "where": [
     "src/garden.js:692"
    ]
@@ -1581,10 +1653,13 @@
   },
   "#f-pt-kind": {
    "tests": [
+    "test_cover_3d2.py",
     "test_cover_fitout_board.py",
     "test_cover_fitout_docs.py",
     "test_cover_fitout_finish.py",
     "test_cover_fitout_notes.py",
+    "test_cover_plan.py",
+    "test_cover_site.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -1681,10 +1756,13 @@
   },
   "#f-shop-status": {
    "tests": [
+    "test_cover_3d2.py",
     "test_cover_fitout_board.py",
     "test_cover_fitout_docs.py",
     "test_cover_fitout_finish.py",
     "test_cover_fitout_notes.py",
+    "test_cover_plan.py",
+    "test_cover_site.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -1757,17 +1835,22 @@
    ]
   },
   "#f-water-range": {
-   "tests": [],
+   "tests": [
+    "test_cover_site.py"
+   ],
    "where": [
     "src/garden.js:588"
    ]
   },
   "#f-zone": {
    "tests": [
+    "test_cover_3d2.py",
     "test_cover_fitout_board.py",
     "test_cover_fitout_docs.py",
     "test_cover_fitout_finish.py",
     "test_cover_fitout_notes.py",
+    "test_cover_plan.py",
+    "test_cover_site.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -1827,9 +1910,11 @@
    ]
   },
   "#fe-copy": {
-   "tests": [],
+   "tests": [
+    "test_cover_plan.py"
+   ],
    "where": [
-    "src/edit.js:517"
+    "src/edit.js:519"
    ]
   },
   "#fe-mirror-x": {
@@ -1837,25 +1922,31 @@
     "test_editing.py"
    ],
    "where": [
-    "src/edit.js:519"
+    "src/edit.js:521"
    ]
   },
   "#fe-mirror-y": {
-   "tests": [],
+   "tests": [
+    "test_cover_plan.py"
+   ],
+   "where": [
+    "src/edit.js:522"
+   ]
+  },
+  "#fe-paste": {
+   "tests": [
+    "test_cover_plan.py"
+   ],
    "where": [
     "src/edit.js:520"
    ]
   },
-  "#fe-paste": {
-   "tests": [],
-   "where": [
-    "src/edit.js:518"
-   ]
-  },
   "#fe-spread-x": {
-   "tests": [],
+   "tests": [
+    "test_cover_plan.py"
+   ],
    "where": [
-    "src/edit.js:527"
+    "src/edit.js:529"
    ]
   },
   "#fe-spread-y": {
@@ -1863,7 +1954,7 @@
     "test_editing.py"
    ],
    "where": [
-    "src/edit.js:528"
+    "src/edit.js:530"
    ]
   },
   "#ff-tile-start": {
@@ -1892,10 +1983,13 @@
   },
   "#fs-at": {
    "tests": [
+    "test_cover_3d2.py",
     "test_cover_fitout_board.py",
     "test_cover_fitout_docs.py",
     "test_cover_fitout_finish.py",
     "test_cover_fitout_notes.py",
+    "test_cover_plan.py",
+    "test_cover_site.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -1939,7 +2033,9 @@
    ]
   },
   "#g-fit": {
-   "tests": [],
+   "tests": [
+    "test_cover_site.py"
+   ],
    "where": [
     "src/garden.js:542"
    ]
@@ -1970,7 +2066,9 @@
    ]
   },
   "#g-plot-btn": {
-   "tests": [],
+   "tests": [
+    "test_cover_site.py"
+   ],
    "where": [
     "src/garden.js:714"
    ]
@@ -2015,10 +2113,13 @@
   },
   "#md-cat": {
    "tests": [
+    "test_cover_3d2.py",
     "test_cover_fitout_board.py",
     "test_cover_fitout_docs.py",
     "test_cover_fitout_finish.py",
     "test_cover_fitout_notes.py",
+    "test_cover_plan.py",
+    "test_cover_site.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -2063,10 +2164,13 @@
   },
   "#md-unit": {
    "tests": [
+    "test_cover_3d2.py",
     "test_cover_fitout_board.py",
     "test_cover_fitout_docs.py",
     "test_cover_fitout_finish.py",
     "test_cover_fitout_notes.py",
+    "test_cover_plan.py",
+    "test_cover_site.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -2127,6 +2231,7 @@
   },
   "#mi-ar": {
    "tests": [
+    "test_cover_3d2.py",
     "test_round14.py"
    ],
    "where": [
@@ -2218,30 +2323,36 @@
   },
   "#ms-copy": {
    "tests": [
+    "test_cover_plan.py",
     "test_editing.py"
    ],
    "where": [
-    "src/edit.js:421"
+    "src/edit.js:422"
    ]
   },
   "#ms-delete": {
    "tests": [
+    "test_cover_plan.py",
     "test_editing.py"
+   ],
+   "where": [
+    "src/edit.js:428"
+   ]
+  },
+  "#ms-height": {
+   "tests": [
+    "test_cover_plan.py"
    ],
    "where": [
     "src/edit.js:427"
    ]
   },
-  "#ms-height": {
-   "tests": [],
+  "#ms-lineup": {
+   "tests": [
+    "test_cover_plan.py"
+   ],
    "where": [
     "src/edit.js:426"
-   ]
-  },
-  "#ms-lineup": {
-   "tests": [],
-   "where": [
-    "src/edit.js:425"
    ]
   },
   "#ms-mirror-x": {
@@ -2249,35 +2360,40 @@
     "test_editing.py"
    ],
    "where": [
-    "src/edit.js:423"
-   ]
-  },
-  "#ms-mirror-y": {
-   "tests": [],
-   "where": [
     "src/edit.js:424"
    ]
   },
-  "#ms-paste": {
-   "tests": [],
+  "#ms-mirror-y": {
+   "tests": [
+    "test_cover_plan.py"
+   ],
    "where": [
-    "src/edit.js:422"
+    "src/edit.js:425"
+   ]
+  },
+  "#ms-paste": {
+   "tests": [
+    "test_cover_plan.py"
+   ],
+   "where": [
+    "src/edit.js:423"
    ]
   },
   "#np-name": {
    "tests": [],
    "where": [
-    "src/app.js:342"
+    "src/app.js:354"
    ]
   },
   "#np-storeys": {
    "tests": [],
    "where": [
-    "src/app.js:343"
+    "src/app.js:355"
    ]
   },
   "#pdf-*": {
    "tests": [
+    "test_cover_plan.py",
     "test_pdf.py"
    ],
    "where": [
@@ -2286,6 +2402,7 @@
   },
   "#pdf-make": {
    "tests": [
+    "test_cover_plan.py",
     "test_pdf.py"
    ],
    "where": [
@@ -2302,10 +2419,13 @@
   },
   "#pt-kind-pick": {
    "tests": [
+    "test_cover_3d2.py",
     "test_cover_fitout_board.py",
     "test_cover_fitout_docs.py",
     "test_cover_fitout_finish.py",
     "test_cover_fitout_notes.py",
+    "test_cover_plan.py",
+    "test_cover_site.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -2477,7 +2597,7 @@
     "test_onewriter.py"
    ],
    "where": [
-    "src/app.js:895"
+    "src/app.js:907"
    ]
   },
   "#save-takeover": {
@@ -2485,7 +2605,7 @@
     "test_onewriter.py"
    ],
    "where": [
-    "src/app.js:883"
+    "src/app.js:895"
    ]
   },
   "#sb-add": {
@@ -2522,10 +2642,13 @@
   },
   "#sb-f-for": {
    "tests": [
+    "test_cover_3d2.py",
     "test_cover_fitout_board.py",
     "test_cover_fitout_docs.py",
     "test_cover_fitout_finish.py",
     "test_cover_fitout_notes.py",
+    "test_cover_plan.py",
+    "test_cover_site.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -2677,6 +2800,7 @@
   },
   "#set-speed": {
    "tests": [
+    "test_cover_3d2.py",
     "test_round11.py"
    ],
    "where": [
@@ -2709,13 +2833,16 @@
    ]
   },
   "#speed-all": {
-   "tests": [],
+   "tests": [
+    "test_cover_3d2.py"
+   ],
    "where": [
     "src/speed.js:123"
    ]
   },
   "#speed-use": {
    "tests": [
+    "test_cover_3d2.py",
     "test_round11.py"
    ],
    "where": [
@@ -2757,7 +2884,9 @@
    ]
   },
   "#sun-place": {
-   "tests": [],
+   "tests": [
+    "test_cover_3d2.py"
+   ],
    "where": [
     "src/sun.js:240"
    ]
@@ -2790,10 +2919,13 @@
   },
   "#sunh-day": {
    "tests": [
+    "test_cover_3d2.py",
     "test_cover_fitout_board.py",
     "test_cover_fitout_docs.py",
     "test_cover_fitout_finish.py",
     "test_cover_fitout_notes.py",
+    "test_cover_plan.py",
+    "test_cover_site.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -2876,10 +3008,13 @@
   },
   "#tb-phase-pick": {
    "tests": [
+    "test_cover_3d2.py",
     "test_cover_fitout_board.py",
     "test_cover_fitout_docs.py",
     "test_cover_fitout_finish.py",
     "test_cover_fitout_notes.py",
+    "test_cover_plan.py",
+    "test_cover_site.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -2972,10 +3107,13 @@
   },
   "#ts-x-*": {
    "tests": [
+    "test_cover_3d2.py",
     "test_cover_fitout_board.py",
     "test_cover_fitout_docs.py",
     "test_cover_fitout_finish.py",
     "test_cover_fitout_notes.py",
+    "test_cover_plan.py",
+    "test_cover_site.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -3012,10 +3150,13 @@
   },
   "#ts-y-*": {
    "tests": [
+    "test_cover_3d2.py",
     "test_cover_fitout_board.py",
     "test_cover_fitout_docs.py",
     "test_cover_fitout_finish.py",
     "test_cover_fitout_notes.py",
+    "test_cover_plan.py",
+    "test_cover_site.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -3055,7 +3196,7 @@
     "test_quickwins.py"
    ],
    "where": [
-    "src/app.js:111"
+    "src/app.js:123"
    ]
   },
   "#ve-draw": {
@@ -3074,10 +3215,13 @@
   },
   "#ve-lay": {
    "tests": [
+    "test_cover_3d2.py",
     "test_cover_fitout_board.py",
     "test_cover_fitout_docs.py",
     "test_cover_fitout_finish.py",
     "test_cover_fitout_notes.py",
+    "test_cover_plan.py",
+    "test_cover_site.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -3120,10 +3264,13 @@
   },
   "#ve-ver": {
    "tests": [
+    "test_cover_3d2.py",
     "test_cover_fitout_board.py",
     "test_cover_fitout_docs.py",
     "test_cover_fitout_finish.py",
     "test_cover_fitout_notes.py",
+    "test_cover_plan.py",
+    "test_cover_site.py",
     "test_drawings.py",
     "test_editing.py",
     "test_facade.py",
@@ -3171,7 +3318,7 @@
     "test_voids.py"
    ],
    "where": [
-    "src/app.js:1334"
+    "src/app.js:1346"
    ]
   },
   "#void-del-all": {
@@ -3271,6 +3418,7 @@
   },
   "[data-mode=furnish]": {
    "tests": [
+    "test_cover_plan.py",
     "test_editing.py",
     "test_furniture.py",
     "test_furniture_lib.py",
@@ -3408,7 +3556,9 @@
    ]
   },
   "btn:Again": {
-   "tests": [],
+   "tests": [
+    "test_cover_3d.py"
+   ],
    "where": [
     "src/tour.js:250"
    ]
@@ -3421,7 +3571,7 @@
     "test_notes.py"
    ],
    "where": [
-    "src/app.js:755"
+    "src/app.js:767"
    ]
   },
   "btn:All documents": {
@@ -3587,7 +3737,9 @@
    ]
   },
   "btn:Connect to a point": {
-   "tests": [],
+   "tests": [
+    "test_cover_3d.py"
+   ],
    "where": [
     "src/walk.js:613"
    ]
@@ -3603,8 +3755,10 @@
   "btn:Delete": {
    "tests": [
     "test_budget.py",
+    "test_cover_3d.py",
     "test_cover_fitout_docs.py",
     "test_cover_fitout_notes.py",
+    "test_cover_plan.py",
     "test_install.py",
     "test_models.py",
     "test_round11.py",
@@ -3617,7 +3771,9 @@
    ]
   },
   "btn:Delete all paths": {
-   "tests": [],
+   "tests": [
+    "test_cover_3d.py"
+   ],
    "where": [
     "src/walk.js:609"
    ]
@@ -3645,13 +3801,17 @@
    ]
   },
   "btn:Delete point": {
-   "tests": [],
+   "tests": [
+    "test_cover_3d.py"
+   ],
    "where": [
     "src/walk.js:614"
    ]
   },
   "btn:Delete route": {
-   "tests": [],
+   "tests": [
+    "test_cover_3d.py"
+   ],
    "where": [
     "src/tour.js:319"
    ]
@@ -3663,7 +3823,9 @@
    ]
   },
   "btn:Delete stair": {
-   "tests": [],
+   "tests": [
+    "test_cover_plan.py"
+   ],
    "where": [
     "src/stairs.js:210"
    ]
@@ -3681,7 +3843,9 @@
    ]
   },
   "btn:Draw paths": {
-   "tests": [],
+   "tests": [
+    "test_cover_3d.py"
+   ],
    "where": [
     "src/walk.js:608"
    ]
@@ -3697,7 +3861,9 @@
    ]
   },
   "btn:Earlier": {
-   "tests": [],
+   "tests": [
+    "test_cover_3d.py"
+   ],
    "where": [
     "src/tour.js:313"
    ]
@@ -3718,7 +3884,7 @@
     "test_round15.py"
    ],
    "where": [
-    "src/app.js:329"
+    "src/app.js:341"
    ]
   },
   "btn:Fill the wall": {
@@ -3760,7 +3926,9 @@
    ]
   },
   "btn:Garden tool": {
-   "tests": [],
+   "tests": [
+    "test_cover_site.py"
+   ],
    "where": [
     "src/garden.js:610",
     "src/garden.js:710",
@@ -3780,7 +3948,7 @@
     "test_quickwins.py"
    ],
    "where": [
-    "src/app.js:756"
+    "src/app.js:768"
    ]
   },
   "btn:Import a file": {
@@ -3811,14 +3979,17 @@
    ]
   },
   "btn:Later": {
-   "tests": [],
+   "tests": [
+    "test_cover_3d.py"
+   ],
    "where": [
-    "src/app.js:112",
+    "src/app.js:124",
     "src/tour.js:314"
    ]
   },
   "btn:Make paths from rooms and doors": {
    "tests": [
+    "test_cover_3d.py",
     "test_walk.py"
    ],
    "where": [
@@ -3847,7 +4018,9 @@
    ]
   },
   "btn:New route": {
-   "tests": [],
+   "tests": [
+    "test_cover_3d.py"
+   ],
    "where": [
     "src/tour.js:318"
    ]
@@ -3899,7 +4072,7 @@
     "test_sidebyside.py"
    ],
    "where": [
-    "src/app.js:1233"
+    "src/app.js:1245"
    ]
   },
   "btn:Pieces snap against walls and each other": {
@@ -3927,6 +4100,7 @@
   },
   "btn:Play": {
    "tests": [
+    "test_cover_3d.py",
     "test_tour.py"
    ],
    "where": [
@@ -3934,13 +4108,17 @@
    ]
   },
   "btn:Play and record as a video": {
-   "tests": [],
+   "tests": [
+    "test_cover_3d.py"
+   ],
    "where": [
     "src/tour.js:301"
    ]
   },
   "btn:Play from here": {
-   "tests": [],
+   "tests": [
+    "test_cover_3d.py"
+   ],
    "where": [
     "src/tour.js:312"
    ]
@@ -3955,14 +4133,18 @@
    ]
   },
   "btn:Previous stop": {
-   "tests": [],
+   "tests": [
+    "test_cover_3d.py"
+   ],
    "where": [
     "src/tour.js:248"
    ]
   },
   "btn:Remove": {
    "tests": [
+    "test_cover_3d.py",
     "test_cover_fitout_board.py",
+    "test_cover_site.py",
     "test_library.py"
    ],
    "where": [
@@ -4002,7 +4184,9 @@
    ]
   },
   "btn:Remove stop": {
-   "tests": [],
+   "tests": [
+    "test_cover_3d.py"
+   ],
    "where": [
     "src/tour.js:315"
    ]
@@ -4014,7 +4198,9 @@
    ]
   },
   "btn:Remove the plot?": {
-   "tests": [],
+   "tests": [
+    "test_cover_site.py"
+   ],
    "where": [
     "src/garden.js:614"
    ]
@@ -4119,7 +4305,9 @@
    ]
   },
   "btn:Start a new line": {
-   "tests": [],
+   "tests": [
+    "test_cover_3d.py"
+   ],
    "where": [
     "src/walk.js:612"
    ]
@@ -4134,6 +4322,7 @@
   },
   "btn:Stop the route": {
    "tests": [
+    "test_cover_3d.py",
     "test_tour.py"
    ],
    "where": [
@@ -4141,7 +4330,9 @@
    ]
   },
   "btn:Stop walking (Esc)": {
-   "tests": [],
+   "tests": [
+    "test_cover_3d.py"
+   ],
    "where": [
     "src/walk.js:575"
    ]
@@ -4151,13 +4342,15 @@
     "test_sidebyside.py"
    ],
    "where": [
-    "src/app.js:1235"
+    "src/app.js:1247"
    ]
   },
   "btn:Take out of the selection": {
-   "tests": [],
+   "tests": [
+    "test_cover_plan.py"
+   ],
    "where": [
-    "src/edit.js:415"
+    "src/edit.js:416"
    ]
   },
   "btn:Take photo": {
@@ -4363,7 +4556,7 @@
     "test_round12.py"
    ],
    "where": [
-    "src/app.js:1375"
+    "src/app.js:1387"
    ]
   },
   "menu:Colour library…": {
@@ -4380,7 +4573,7 @@
     "test_sidebyside.py"
    ],
    "where": [
-    "src/app.js:785"
+    "src/app.js:797"
    ]
   },
   "menu:Compare with the open version": {
@@ -4425,7 +4618,8 @@
   },
   "menu:Drawings: façades and sections…": {
    "tests": [
-    "test_cover_menus.py"
+    "test_cover_menus.py",
+    "test_cover_plan.py"
    ],
    "where": [
     "src/panels.js:516",
@@ -4437,7 +4631,7 @@
     "test_cover_menus.py"
    ],
    "where": [
-    "src/app.js:273"
+    "src/app.js:285"
    ]
   },
   "menu:Export": {
@@ -4448,7 +4642,7 @@
     "test_round15.py"
    ],
    "where": [
-    "src/app.js:274"
+    "src/app.js:286"
    ]
   },
   "menu:Export for viewing (family, suppliers)…": {
@@ -4489,7 +4683,7 @@
     "test_round11.py"
    ],
    "where": [
-    "src/app.js:786"
+    "src/app.js:798"
    ]
   },
   "menu:Import a house file…": {
@@ -4522,7 +4716,7 @@
     "test_cover_menus.py"
    ],
    "where": [
-    "src/app.js:276",
+    "src/app.js:288",
     "src/panels.js:700"
    ]
   },
@@ -4583,7 +4777,7 @@
     "test_cover_menus.py"
    ],
    "where": [
-    "src/app.js:272",
+    "src/app.js:284",
     "src/panels.js:694"
    ]
   },
@@ -4693,7 +4887,7 @@
     "test_sidebyside.py"
    ],
    "where": [
-    "src/app.js:784"
+    "src/app.js:796"
    ]
   },
   "menu:Storeys…": {
@@ -4734,9 +4928,9 @@
     "test_round15.py"
    ],
    "where": [
-    "src/app.js:696",
-    "src/app.js:703",
-    "src/app.js:1487"
+    "src/app.js:708",
+    "src/app.js:715",
+    "src/app.js:1499"
    ]
   },
   "menu:Undo history": {
@@ -4768,7 +4962,7 @@
     "test_cover_menus.py"
    ],
    "where": [
-    "src/app.js:964"
+    "src/app.js:976"
    ]
   },
   "menu:Versions…": {
@@ -4781,16 +4975,6 @@
   }
  },
  "not_yet_tested": {
-  "#ar-across-m": {
-   "lane": "3D",
-   "size": "M",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "#ar-along-m": {
-   "lane": "3D",
-   "size": "M",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
   "#bake-abs": {
    "lane": "Files & sharing",
    "size": "M",
@@ -4816,11 +5000,6 @@
    "size": "M",
    "task": "0047 (gap found; the lead makes the lane task)"
   },
-  "#btn-add-stop": {
-   "lane": "3D",
-   "size": "M",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
   "#btn-draw-doc": {
    "lane": "Shared (app, panels, ui)",
    "size": "S",
@@ -4838,11 +5017,6 @@
   },
   "#cat-lib-load": {
    "lane": "Furnish",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "#draw-pdfset": {
-   "lane": "Plan & edit",
    "size": "S",
    "task": "0047 (gap found; the lead makes the lane task)"
   },
@@ -4876,11 +5050,6 @@
    "size": "S",
    "task": "0047 (gap found; the lead makes the lane task)"
   },
-  "#f-garea-name": {
-   "lane": "Site",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
   "#f-item-add": {
    "lane": "Shared (app, panels, ui)",
    "size": "S",
@@ -4903,11 +5072,6 @@
   },
   "#f-notes": {
    "lane": "Shared (app, panels, ui)",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "#f-plant-name": {
-   "lane": "Site",
    "size": "S",
    "task": "0047 (gap found; the lead makes the lane task)"
   },
@@ -4936,41 +5100,6 @@
    "size": "S",
    "task": "0047 (gap found; the lead makes the lane task)"
   },
-  "#f-water-range": {
-   "lane": "Site",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "#fe-copy": {
-   "lane": "Plan & edit",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "#fe-mirror-y": {
-   "lane": "Plan & edit",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "#fe-paste": {
-   "lane": "Plan & edit",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "#fe-spread-x": {
-   "lane": "Plan & edit",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "#g-fit": {
-   "lane": "Site",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "#g-plot-btn": {
-   "lane": "Site",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
   "#hps-version": {
    "lane": "Files & sharing",
    "size": "S",
@@ -4991,26 +5120,6 @@
    "size": "S",
    "task": "0047 (gap found; the lead makes the lane task)"
   },
-  "#ms-height": {
-   "lane": "Plan & edit",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "#ms-lineup": {
-   "lane": "Plan & edit",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "#ms-mirror-y": {
-   "lane": "Plan & edit",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "#ms-paste": {
-   "lane": "Plan & edit",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
   "#np-name": {
    "lane": "Shared (app, panels, ui)",
    "size": "S",
@@ -5025,16 +5134,6 @@
    "lane": "Shared (app, panels, ui)",
    "size": "S",
    "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "#speed-all": {
-   "lane": "3D",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "#sun-place": {
-   "lane": "3D",
-   "size": "S",
-   "task": "0057"
   },
   "#tb-check": {
    "lane": "Files & sharing",
@@ -5064,11 +5163,6 @@
   "btn:Add furniture": {
    "lane": "Furnish",
    "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "btn:Again": {
-   "lane": "3D",
-   "size": "M",
    "task": "0047 (gap found; the lead makes the lane task)"
   },
   "btn:Ask to protect storage": {
@@ -5111,29 +5205,9 @@
    "size": "S",
    "task": "0047 (gap found; the lead makes the lane task)"
   },
-  "btn:Connect to a point": {
-   "lane": "3D",
-   "size": "M",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "btn:Delete all paths": {
-   "lane": "3D",
-   "size": "M",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
   "btn:Delete model": {
    "lane": "Furnish",
    "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "btn:Delete point": {
-   "lane": "3D",
-   "size": "M",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "btn:Delete route": {
-   "lane": "3D",
-   "size": "M",
    "task": "0047 (gap found; the lead makes the lane task)"
   },
   "btn:Delete set": {
@@ -5141,28 +5215,8 @@
    "size": "S",
    "task": "0047 (gap found; the lead makes the lane task)"
   },
-  "btn:Delete stair": {
-   "lane": "Plan & edit",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "btn:Draw paths": {
-   "lane": "3D",
-   "size": "M",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "btn:Earlier": {
-   "lane": "3D",
-   "size": "M",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
   "btn:Floor colour": {
    "lane": "Shared (app, panels, ui)",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "btn:Garden tool": {
-   "lane": "Site",
    "size": "S",
    "task": "0047 (gap found; the lead makes the lane task)"
   },
@@ -5176,11 +5230,6 @@
    "size": "S",
    "task": "0047 (gap found; the lead makes the lane task)"
   },
-  "btn:Later": {
-   "lane": "Shared (app, panels, ui)",
-   "size": "M",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
   "btn:Move left": {
    "lane": "Furnish",
    "size": "S",
@@ -5191,29 +5240,9 @@
    "size": "S",
    "task": "0047 (gap found; the lead makes the lane task)"
   },
-  "btn:New route": {
-   "lane": "3D",
-   "size": "M",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
   "btn:Pieces snap against walls and each other": {
    "lane": "Shared (app, panels, ui)",
    "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "btn:Play and record as a video": {
-   "lane": "3D",
-   "size": "M",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "btn:Play from here": {
-   "lane": "3D",
-   "size": "M",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "btn:Previous stop": {
-   "lane": "3D",
-   "size": "M",
    "task": "0047 (gap found; the lead makes the lane task)"
   },
   "btn:Remove from my colours": {
@@ -5221,18 +5250,8 @@
    "size": "S",
    "task": "0047 (gap found; the lead makes the lane task)"
   },
-  "btn:Remove stop": {
-   "lane": "3D",
-   "size": "M",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
   "btn:Remove the library from this device?": {
    "lane": "Shared (app, panels, ui)",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "btn:Remove the plot?": {
-   "lane": "Site",
    "size": "S",
    "task": "0047 (gap found; the lead makes the lane task)"
   },
@@ -5268,21 +5287,6 @@
   },
   "btn:Split in two": {
    "lane": "Furnish",
-   "size": "S",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "btn:Start a new line": {
-   "lane": "3D",
-   "size": "M",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "btn:Stop walking (Esc)": {
-   "lane": "3D",
-   "size": "M",
-   "task": "0047 (gap found; the lead makes the lane task)"
-  },
-  "btn:Take out of the selection": {
-   "lane": "Plan & edit",
    "size": "S",
    "task": "0047 (gap found; the lead makes the lane task)"
   },
@@ -5364,33 +5368,33 @@
  },
  "no_stable_id": {
   "src/app.js": [
-   258,
-   259,
-   260,
    270,
-   279,
-   289,
-   290,
-   753,
-   757,
-   925,
-   931,
-   932,
-   935,
-   1191,
-   1199,
-   1200,
-   1224,
-   1247,
-   1250,
-   1267,
-   1268,
-   1304,
-   1313,
+   271,
+   272,
+   282,
+   291,
+   301,
+   302,
+   765,
+   769,
+   937,
+   943,
+   944,
+   947,
+   1203,
+   1211,
+   1212,
+   1236,
+   1259,
+   1262,
+   1279,
+   1280,
+   1316,
    1325,
-   1338,
-   1340,
-   1341
+   1337,
+   1350,
+   1352,
+   1353
   ],
   "src/ar.js": [
    323
@@ -5421,8 +5425,8 @@
    324
   ],
   "src/edit.js": [
-   414,
-   525
+   415,
+   527
   ],
   "src/extras.js": [
    16,

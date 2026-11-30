@@ -1322,6 +1322,10 @@
    "test_plan_floor_start.py": 26.0,
    "test_ci_checks.py": 70.5,
    "test_cover_menus.py": 170.8,
+   "test_cover_plan.py": 240.0,
+   "test_cover_site.py": 150.0,
+   "test_cover_3d.py": 300.0,
+   "test_cover_3d2.py": 300.0,
    "test_example_house.py": 25.0
   },
   "recorded_from": "run 44947734594 (claude/brave-cray-nxapvs @ 3784786, 2026-11-21)"
