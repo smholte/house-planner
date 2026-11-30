@@ -43,14 +43,18 @@ def new_project(p, phone, theme):
     press(pg, phone, '#btn-new'); pg.wait_for_selector('#np-name')
     check(f'{tag}: New project: the dialog has a name and the storeys, one per line', pg.input_value('#np-name') != '' and len(pg.input_value('#np-storeys').split('\n')) == 3 and fits(pg))
     # covers: #np-name, #np-storeys
-    pg.fill('#np-name', 'Cover house'); pg.fill('#np-storeys', 'Kelder\nBegane grond')
+    for _ in range(5):      # the dialog may be drawn again once while the app settles (a slow runner): fill until it holds
+        pg.wait_for_timeout(600)
+        pg.fill(f'{DLG} #np-name', 'Cover house'); pg.fill(f'{DLG} #np-storeys', 'Kelder\nBegane grond')
+        if pg.input_value(f'{DLG} #np-name') == 'Cover house' and pg.input_value(f'{DLG} #np-storeys') == 'Kelder\nBegane grond':
+            break
     pg.wait_for_timeout(500)
     if phone:       # a tap right after typing missed the button on a slow runner: send the click itself
         pg.dispatch_event(f'{DLG} .btn.primary', 'click')
     else:
         pg.click(f'{DLG} .btn.primary')
     try: pg.wait_for_function("() => window.__hp.app.project && window.__hp.app.project.name === 'Cover house'", timeout=90000)
-    except Exception: print('  new project state:', pg.evaluate("() => [!!window.__hp.app.project, document.querySelectorAll('#sheet-root .scrim').length, document.body.innerText.slice(0, 200)]"))
+    except Exception: print('  new project state:', pg.evaluate("() => [window.__hp.app.project.name, document.querySelectorAll('#sheet-root .scrim').length, document.querySelectorAll('#np-name').length, window.__hp.sortedStoreys(window.__hp.app.project).map(s => s.name)]"))
     st = pg.evaluate("() => window.__hp.sortedStoreys(window.__hp.app.project).map(s => s.name)")
     check(f'{tag}: … the project is made with that name and exactly those storeys', st == ['Kelder', 'Begane grond'], st)
     check(f'{tag}: no page errors', not pg.errors, pg.errors[:3])
