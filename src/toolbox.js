@@ -1,5 +1,5 @@
 /* ───────────── toolbox.js — Send to Fresing Render through the Toolbox folder (task 0042) ─────────────
-   House Planner's side of the toolbox format 0.1 (smholte/toolbox-format, tag v0.1). The folder work itself is the
+   House Planner's side of the toolbox format 0.2 (smholte/toolbox-format, tag v0.2; task 0052). The folder work itself is the
    format's reference code, toolbox-folder.js (ToolboxFolder), copied unchanged; this file adds what is House Planner's:
    1. only on a PC in Chrome / Edge (showDirectoryPicker, a mouse) and never in a copy for viewing;
    2. Connect: the owner picks C:\Users\<name>\Toolbox once; a folder without toolbox-folder.json is refused and nothing
@@ -16,12 +16,15 @@
       (ToolboxFolder.take), then by the bake's scene id: the open house sent it → hpbakeImport, both jobs deleted;
       another house of this copy → status "waiting" with that house's name, taken in when it opens; no house of this
       copy → left alone for another copy of the app; a bad one → status "failed" with a code, deleted a day later;
+      a held reply's status is written again at least every 2 minutes (also "waiting" for a house that is not open); a
+      left reply (the copy that held it closed) is taken up only when this copy sent the house (takeUp … mine);
    7. a .hpbake double-clicked (installed web app: launchQueue, manifest file_handlers in build.py) → its house. */
 const TB_ME = 'nl.fresing.house-planner';
 const TB_RENDER = 'nl.fresing.render';
 const TB_URL = 'https://smholte.github.io/house-planner/';
 const TB_FAST = 2000, TB_SLOW = 10000;
 const TB_DAY = 24 * 3600 * 1000;
+const TB_RENEW = 90000;                                             // a held status is written again after this (format: at least every 2 min)
 
 /** the manifest House Planner writes (FORMAT.md 4): only what the app can take today */
 function tbManifest() {
@@ -65,6 +68,21 @@ async function tbSceneOf(file) {
   } catch (e) { return null; }
 }
 
+/** a ToolboxFolder error 'version' says "is version X.Y": true when X.Y is older than the format this app reads */
+function tbOlder(e) {
+  const m = /is version (\d+)\.(\d+)/.exec(e && e.message || ''), me = ToolboxFolder.VERSION.split('.').map(Number);
+  return !!m && (+m[1] < me[0] || (+m[1] === me[0] && +m[2] < me[1]));
+}
+/** what to tell the owner when the folder or a tool's file in it cannot be used (who = 'folder' | 'render') */
+function tbProblemText(e, who) {
+  if (e && e.code === 'not-complete') return t('The Toolbox folder cannot be read right now – try again in a moment.');
+  if (e && e.code === 'version') {
+    if (tbOlder(e)) return t('Update Fresing Render – it still uses the old folder version.');
+    return who === 'render' ? t('Fresing Render in this folder is of a newer version: update House Planner.') : t('This Toolbox folder is of a newer version. Update House Planner to use it.');
+  }
+  return null;
+}
+
 Object.assign(app, {
   /** the Toolbox folder can work here: Chrome / Edge on a PC, not a copy for viewing */
   tbAvailable() {
@@ -105,7 +123,7 @@ Object.assign(app, {
     if (!S.root) return null;
     const perm = await ToolboxFolder.permission(S.root, ask);
     if (perm !== 'granted') return null;
-    try { S.box = await ToolboxFolder.open(S.root, TB_ME); } catch (e) { S.box = null; S.boxError = e; return null; }
+    try { S.box = await ToolboxFolder.open(S.root, TB_ME); } catch (e) { S.box = null; S.boxError = e; return null; }   // 'not-complete': tried again at the next look
     // our manifest: once a session (FORMAT.md 9: when the folder is picked and when the version changes)
     if (!S.wrote) { try { await S.box.writeManifest(tbManifest()); S.wrote = true; } catch (e) { console.warn('[toolbox] manifest', e); } }
     this.tbSchedule();
@@ -133,11 +151,12 @@ Object.assign(app, {
       if (await ToolboxFolder.permission(root, true) !== 'granted') return null;
       box = await ToolboxFolder.open(root, TB_ME);
     } catch (e) {
-      const ver = e && e.code === 'version';
-      await UI.dialog({ title: ver ? t('A newer Toolbox folder') : t('This is not the Toolbox folder'), body: h('div', { id: 'tb-wrong', style: { display: 'grid', gap: '8px' } },
-        ver ? h('p', null, t('This Toolbox folder is of a newer version. Update House Planner to use it.'))
+      const known = tbProblemText(e, 'folder');
+      const title = e && e.code === 'not-complete' ? t('The Toolbox folder cannot be read right now') : e && e.code === 'version' ? (tbOlder(e) ? t('Update Fresing Render') : t('A newer Toolbox folder')) : t('This is not the Toolbox folder');
+      await UI.dialog({ title, body: h('div', { id: 'tb-wrong', style: { display: 'grid', gap: '8px' } },
+        known ? h('p', null, known)
           : h('p', null, t('“{f}” is not the Toolbox folder: it has no toolbox-folder.json. Nothing was written there.', { f: root.name })),
-        ver ? null : h('p', null, t('Open Fresing Render once (it makes the folder), then pick C:\\Users\\<your name>\\Toolbox.'))),
+        known ? null : h('p', null, t('Open Fresing Render once (it makes the folder), then pick C:\\Users\\<your name>\\Toolbox.'))),
         actions: [{ label: t('OK'), value: true, kind: 'primary' }] });
       return null;
     }
@@ -179,12 +198,12 @@ Object.assign(app, {
     if (!S.root) { await this.tbConnect(); if (!S.root) return false; }
     const box = await this.tbOpenBox(true);
     if (!box) {
-      if (S.boxError) { say(t('The Toolbox folder cannot be read: {e}', { e: S.boxError.message })); S.boxError = null; }
+      if (S.boxError) { say(tbProblemText(S.boxError, 'folder') || t('The Toolbox folder cannot be read: {e}', { e: S.boxError.message })); S.boxError = null; }
       else say(t('House Planner may not use the Toolbox folder: allow it when the browser asks.'));
       return false;
     }
     let render;
-    try { render = await box.tool(TB_RENDER); } catch (e) { say(e.code === 'version' ? t('Fresing Render in this folder is of another version: update both apps.') : t('Fresing Render’s file in the Toolbox folder cannot be read.')); return false; }
+    try { render = await box.tool(TB_RENDER); } catch (e) { say(tbProblemText(e, 'render') || t('Fresing Render’s file in the Toolbox folder cannot be read.')); return false; }
     const act = render && render.manifest.actions.find(a => a.accepts.includes('hpscene'));
     if (!render || !act) { say(t('Fresing Render is not set up in this folder yet – open it once.')); return false; }
     let res;
@@ -195,7 +214,10 @@ Object.assign(app, {
     const title = [p.name, res.doc.house.version_name].filter(Boolean).join(' – ');
     let job;
     try { job = await box.send({ to: TB_RENDER, action: act.id, files: [new File([res.blob], res.name)], ret: 'import-bake', title }); }
-    catch (e) { console.error(e); say(t('The house could not be handed over: {e}', { e: String(e && e.message || e) })); return false; }
+    catch (e) {
+      if (e && e.code === 'not-complete') { say(t('The Toolbox folder cannot be read right now – try again in a moment.')); return false; }
+      console.error(e); say(t('The house could not be handed over: {e}', { e: String(e && e.message || e) })); return false;
+    }
     const rec = { job, to: TB_RENDER, houseId: p.id, houseName: p.name, versionId: v && v.id, sceneId: res.doc.id, title, sent: Date.now(), state: 'sent', text: '', open: render.open };
     S.jobs = [...S.jobs.filter(j => j.job !== job), rec];
     await TbJobs.put(rec); await TbJobs.trim();
@@ -302,19 +324,53 @@ Object.assign(app, {
     }
   },
 
-  /** our inbox: replies (6.3), jobs left waiting for another house, and the clean-up of a day-old final job (7.4) */
+  /** our inbox: replies (6.3), held ones renewed, left ones taken up, final statuses that could not be written yet, clean-up (7.4) */
   async tbReadInbox() {
     const S = this._tbState(), box = S.box, me = tbManifest();
-    // waiting: for another house of this copy; working: being taken in – by a copy that stopped, after 5 minutes
-    const left = (await box.unfinished()).filter(u => u.status.state === 'waiting' || (u.status.state === 'working' && ToolboxFolder.stalled(u.status)));
-    const ids = [...await box.pending(), ...left.map(u => u.id)];
+    S.held = S.held || {}; S.later = S.later || {}; S.taken = S.taken || new Set();
+    // a final status (and the delete after it) that was refused last time: again now
+    for (const [id, w] of Object.entries(S.later)) {
+      try { await box.writeStatus(id, w.state, w.extra); delete S.later[id]; if (w.after) await w.after(); }
+      catch (e) { if (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) throw e; console.warn('[toolbox] final status', id, e); }
+    }
+    // a reply held for a house that is not open: its status is written again every 90 s (6.3: at least every 2 minutes)
+    for (const [id, h] of Object.entries(S.held)) {
+      const st = await box.status(TB_ME, id);
+      if (!st || ToolboxFolder.FINAL.includes(st.state)) { delete S.held[id]; continue; }
+      if (Date.now() - h.at > TB_RENEW) { try { if (await box.writeStatus(id, 'waiting', { text: h.text })) h.at = Date.now(); } catch (e) { console.warn('[toolbox] renew', id, e); } }
+    }
+    const ids = new Set([...await box.pending(), ...Object.keys(S.held)]);
+    // left behind by a copy that closed: at start and about once a minute – only a reply to a house this copy sent (takeUp … mine)
+    if (Date.now() - (S.leftAt || 0) > 60000) {
+      S.leftAt = Date.now();
+      const mine = job => !!(job && job.reply_to && S.jobs.some(j => j.job === job.reply_to.job && j.to === job.reply_to.tool));
+      for (const u of await box.unfinished()) {
+        if (S.taken.has(u.id) || S.later[u.id]) continue;
+        try {
+          const text = t('Taking the baked light in.');
+          if (await box.takeUp(u.id, 'working', { text }, Date.now(), mine)) { ids.add(u.id); S.held[u.id] = { at: Date.now(), text }; }   // held: renewed until it is placed
+        } catch (e) { console.warn('[toolbox] take up', u.id, e); }
+      }
+    }
     for (const id of ids) {
-      if (S.taken && S.taken.has(id)) continue;                     // taken in already; its delete failed (Windows held it)
+      if (S.taken.has(id) || S.later[id]) continue;                 // taken in already; its final status or delete is still to do
       if (S.retry && S.retry[id] > Date.now()) continue;            // a passing problem: tried again later
       try { await this.tbOneJob(id, me); }
       catch (e) { if (e && e.name === 'NotFoundError' && !(await box.status(TB_ME, id))) continue; if (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) throw e; console.warn('[toolbox] job', id, e); }
     }
     await this.tbClean();
+  },
+  /** a final status; when the system refuses it now (a program holds the file) it is written at the next look, then `after` runs */
+  async tbFinal(id, state, extra, after) {
+    const S = this._tbState();
+    try { await S.box.writeStatus(id, state, extra); }                // false = it was final already: nothing to write
+    catch (e) {
+      if (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) throw e;
+      S.later[id] = { state, extra, after }; return false;
+    }
+    delete S.held[id];
+    if (after) await after();
+    return true;
   },
   /** one job of our inbox */
   async tbOneJob(id, me) {
@@ -324,24 +380,19 @@ Object.assign(app, {
       try { got = await box.take(me, id); }
       catch (e) {
         if (!(e instanceof ToolboxFolder.TbError)) throw e;
-        if (e.code === 'not-complete') {
-          // a file still being written gets a minute
-          S.seen[id] = S.seen[id] || Date.now();
-          if (Date.now() - S.seen[id] < 60000) return;
-        }
+        if (e.code === 'not-complete') return;                      // still being written, or a program holds it: at the next look
+        if (e.code === 'cancelled') { await box.refuse(id, e); return; }   // its sender took it back before it was taken
         const code = ['bad-job', 'unknown-action', 'wrong-type'].includes(e.code) ? e.code : 'bad-job';
-        const newer = /is version (\d+\.\d+)/.exec(e.message);
-        const text = newer ? t('This job was written by a newer tool (toolbox format {v}). Update House Planner to read it.', { v: newer[1] }) : t('House Planner cannot take this: {e}', { e: e.message });
-        await box.writeStatus(id, 'failed', { code, text });
-        this.toast(t('Something arrived from the Toolbox folder that House Planner cannot take: {e}', { e: text }), { ms: 9000 });
+        const v = /is version (\d+\.\d+)/.exec(e.message);
+        const text = v ? (tbOlder(e) ? t('This job was written by an older tool (toolbox format {v}). Update Fresing Render.', { v: v[1] }) : t('This job was written by a newer tool (toolbox format {v}). Update House Planner to read it.', { v: v[1] })) : t('House Planner cannot take this: {e}', { e: e.message });
+        if (await box.writeStatus(id, 'failed', { code, text })) this.toast(t('Something arrived from the Toolbox folder that House Planner cannot take: {e}', { e: text }), { ms: 9000 });
         return;
       }
       const file = got.files[0].file;
       const scene = S.places[id] !== undefined ? S.places[id].scene : await tbSceneOf(file);
       if (!scene) {
         const text = t('House Planner cannot take this: {e}', { e: t('the bake has no scene House Planner can read') });
-        await box.writeStatus(id, 'failed', { code: 'bad-job', text });
-        this.toast(t('Something arrived from the Toolbox folder that House Planner cannot take: {e}', { e: text }), { ms: 9000 });
+        if (await box.writeStatus(id, 'failed', { code: 'bad-job', text })) this.toast(t('Something arrived from the Toolbox folder that House Planner cannot take: {e}', { e: text }), { ms: 9000 });
         return;
       }
       // which house of this copy sent that scene?
@@ -358,13 +409,17 @@ Object.assign(app, {
         try { for (const p of await DB.all('projects')) if (!p.viewer && (p.hpScenes || []).some(x => x.id === scene)) { house = { id: p.id, name: p.name }; break; } } catch (e) { /* no list */ }
         S.places[id] = { scene, house };
       }
-      if (!house) return;                                           // not this copy's: left alone for another one
+      if (!house) return;                                           // not this copy's: left alone for another one, nothing written
       const text = t('Baked light for “{name}” has arrived – open that house to take it in.', { name: house.name });
       const st = await box.status(TB_ME, id);
+      let wrote = false;
       if (!st || st.state !== 'waiting' || st.text !== text) {
-        await box.writeStatus(id, 'waiting', { text });
+        wrote = await box.writeStatus(id, 'waiting', { text });     // false: not written now (refused, or final) – at the next look
+        if (!wrote) return;
         this.toast(text, { ms: 9000, action: { label: t('Open'), fn: () => this.openProject(house.id) } });
       }
+      const h = S.held[id];
+      if (!h) S.held[id] = { at: wrote ? Date.now() : 0, text }; else { h.text = text; if (wrote) h.at = Date.now(); }
     }
   },
   /** nothing in the way: no dialog, no sheet, nothing being dragged */
@@ -379,59 +434,66 @@ Object.assign(app, {
     // the version it was sent from is gone: not into whatever version shows
     if (!rec || (rec.versionId && !getVersion(p, rec.versionId))) {
       const text = t('Baked light for a version of “{name}” that is no longer there: not taken in.', { name: p.name });
-      await box.writeStatus(id, 'failed', { code: 'error', text });
-      this.toast(text, { ms: 9000 });
+      if (await box.writeStatus(id, 'failed', { code: 'error', text })) this.toast(text, { ms: 9000 });
       return;
     }
     // taken: other copies (the other kind of copy has another Web Lock) leave a job with a status alone
-    await box.writeStatus(id, 'working', { text: t('Taking the baked light in.') });
-    if (rec.versionId && this.shownVersion().id !== rec.versionId) {
-      const v = getVersion(p, rec.versionId);
-      this.setActiveVersion(rec.versionId);
-      this.toast(t('Baked light for “{v}”: that version is shown now.', { v: v.name || t('Original') }), { ms: 6000 });
+    delete S.held[id];
+    const working = () => box.writeStatus(id, 'working', { text: t('Taking the baked light in.') });
+    if (!await working()) {                                         // false = not written now, or final already
+      const st = await box.status(TB_ME, id);
+      if (!st || ToolboxFolder.FINAL.includes(st.state)) return;
     }
-    const sent = S.jobs.find(j => got.job.reply_to && j.job === got.job.reply_to.job && j.to === got.job.from);
-    if (sent) { sent.state = 'done'; await TbJobs.put(sent); this.tbBar(); }
-    if (this.project !== p) { await box.writeStatus(id, 'waiting', { text: t('Baked light has arrived – open its house to take it in.') }); return; }
-    const why = {};
-    const ok = await this.hpbakeImport(new File([file], file.name || 'bake.hpbake'), why);
-    if (ok) {
-      // final first: should the delete fail (Windows holds a file), the job is not taken in twice
-      await box.writeStatus(id, 'done', { text: t('The baked light is in.') });
-      (S.taken || (S.taken = new Set())).add(id);
-      await box.remove(TB_ME, id);
-      // the job it answers: only one this device sent to that tool (7.4)
-      if (sent) await box.remove(sent.to, sent.job);
-      if (sent) { sent.state = 'imported'; await TbJobs.put(sent); }
-    } else if (why.reason === 'declined') {
-      await box.writeStatus(id, 'cancelled', { text: t('The owner kept the baked light the house had.') });
-      if (sent) { sent.state = 'cancelled'; await TbJobs.put(sent); }
-    } else if (why.reason === 'refused') {
-      await box.writeStatus(id, 'failed', { code: 'error', text: t('House Planner did not take this bake in.') });
-      if (sent) { sent.state = 'failed'; sent.text = t('House Planner did not take this bake in.'); await TbJobs.put(sent); }
-    } else {
-      // a passing problem (no room, no 3D, an error): kept, tried again in 5 minutes
-      await box.writeStatus(id, 'waiting', { text: t('Not taken in yet – House Planner tries again.') });
-      (S.retry || (S.retry = {}))[id] = Date.now() + 5 * 60000;
-    }
+    // while the owner is asked ("Replace?") the status is written again every minute (6.3)
+    const keep = setInterval(() => { working().catch(() => {}); }, 60000);
+    try {
+      if (rec.versionId && this.shownVersion().id !== rec.versionId) {
+        const v = getVersion(p, rec.versionId);
+        this.setActiveVersion(rec.versionId);
+        this.toast(t('Baked light for “{v}”: that version is shown now.', { v: v.name || t('Original') }), { ms: 6000 });
+      }
+      const sent = S.jobs.find(j => got.job.reply_to && j.job === got.job.reply_to.job && j.to === got.job.from);
+      if (sent) { sent.state = 'done'; await TbJobs.put(sent); this.tbBar(); }
+      if (this.project !== p) {
+        const text = t('Baked light has arrived – open its house to take it in.');
+        if (await box.writeStatus(id, 'waiting', { text })) S.held[id] = { at: Date.now(), text };
+        return;
+      }
+      const why = {};
+      const ok = await this.hpbakeImport(new File([file], file.name || 'bake.hpbake'), why);
+      if (ok) {
+        // taken for good: never imported twice, even when the final status or the delete has to wait for Windows
+        S.taken.add(id);
+        await this.tbFinal(id, 'done', { text: t('The baked light is in.') }, async () => {
+          await box.remove(TB_ME, id);
+          // the job it answers: only one this device sent to that tool (7.4)
+          if (sent) await box.remove(sent.to, sent.job);
+        });
+        if (sent) { sent.state = 'imported'; await TbJobs.put(sent); }
+      } else if (why.reason === 'declined') {
+        // the owner said no: the job ends "cancelled", not "failed" (7.3, 0.2 point 7)
+        S.taken.add(id);
+        await this.tbFinal(id, 'cancelled', { text: t('The owner kept the baked light the house had.') });
+        if (sent) { sent.state = 'cancelled'; await TbJobs.put(sent); }
+      } else if (why.reason === 'refused') {
+        S.taken.add(id);
+        await this.tbFinal(id, 'failed', { code: 'error', text: t('House Planner did not take this bake in.') });
+        if (sent) { sent.state = 'failed'; sent.text = t('House Planner did not take this bake in.'); await TbJobs.put(sent); }
+      } else {
+        // a passing problem (no room, no 3D, an error): kept, tried again in 5 minutes; the status is renewed meanwhile
+        const text = t('Not taken in yet – House Planner tries again.');
+        if (await box.writeStatus(id, 'waiting', { text })) S.held[id] = { at: Date.now(), text };
+        (S.retry || (S.retry = {}))[id] = Date.now() + 5 * 60000;
+      }
+    } finally { clearInterval(keep); }
     delete S.places[id];
   },
-  /** jobs of our inbox whose status became final a day ago go (7.4) */
+  /** the clean-up of our inbox (7.4): a final job after a day, any job after 30 days – the reference code's clean() */
   async tbClean() {
     const S = this._tbState();
     if (Date.now() - (S.cleaned || 0) < 60000) return;
     S.cleaned = Date.now();
-    let inbox;
-    try { inbox = await (await S.box.tools.getDirectoryHandle(TB_ME)).getDirectoryHandle('inbox'); } catch (e) { return; }
-    for await (const [name, hd] of inbox.entries()) {
-      if (hd.kind !== 'directory' || !ToolboxFolder.isJobId(name)) continue;
-      try {
-        const f = await (await hd.getFileHandle('status.json')).getFile();
-        const st = ToolboxFolder.parseJson(new Uint8Array(await f.arrayBuffer()));
-        const age = Date.now() - Date.parse(st.updated);
-        if ((ToolboxFolder.FINAL.includes(st.state) && age > TB_DAY) || age > 30 * TB_DAY) await S.box.remove(TB_ME, name);
-      } catch (e) { /* no status, or being replaced: next time */ }
-    }
+    try { await S.box.clean(); } catch (e) { if (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) throw e; /* next time */ }
   },
 
   /** a .hpbake opened with the installed app (double-click): to the house that sent its scene */
