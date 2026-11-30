@@ -39,6 +39,7 @@ def run(p, phone):
     open_example(pg)
     press('#mode-switch button[data-mode="furnish"]'); pg.wait_for_timeout(800)
     pg.evaluate("() => { window.__hp.app.settings.pip = false; window.__hp.app.updatePip(); }")
+    pg.evaluate("() => window.__hp.Settings.set('furnLook', undefined)")   # (common.py starts the tests in the simple look)
     lvl = pg.evaluate("() => window.__hp.level3d(window.__hp.app.settings)")
     auto_real = pg.evaluate("() => window.__hp.furnLookReal()")
     check(f'{tag}: Auto at the level {lvl}: ' + ('Simple (Phone: less memory)' if lvl == 'phone' else 'Realistic'), auto_real == (lvl != 'phone'), (lvl, auto_real))

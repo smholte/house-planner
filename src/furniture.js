@@ -498,7 +498,8 @@ function furnMesh(it, ceilingH, evening) {
   if (look && look.real) { const rm = realMesh(it, look.real); if (rm) return rm; }
   const g = new THREE.Group();
   // sofas: the real fabric picture (texlib.js) in the sofa's colour, on boxes whose UVs are in metres
-  const fab = (T.kind === 'sofa' || T.kind === 'corner') && libSet('Fabric028');
+  // (a piece whose realistic model is still being read stands in plain: no fabric picture decoded for a moment)
+  const fab = (T.kind === 'sofa' || T.kind === 'corner') && !(look && look.real) && libSet('Fabric028');
   const fabM = c => libMaterial('Fabric028', { tint: c, contrast: 0.9 });
   const M = fab ? fabM(col) : fmat(col), Mdark = fab ? fabM(tint(col, 0.72)) : fmat(tint(col, 0.72)), Mlight = fab ? fabM(tint(col, 1.08)) : fmat(tint(col, 1.08));
   const box = (bw, bh, bd, x, y, z, m = M) => { if (bw <= 0 || bh <= 0 || bd <= 0) return null; const me = new THREE.Mesh(fab ? meterBox(bw, bh, bd) : new THREE.BoxGeometry(bw, bh, bd), m); me.position.set(x, y + bh / 2, z); me.castShadow = true; me.receiveShadow = true; g.add(me); return me; };
