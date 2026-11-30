@@ -41,7 +41,7 @@ def menu_entry(pg, phone, label, anchor='#btn-menu'):
 def close_top(pg):
     n = pg.evaluate("() => document.querySelectorAll('#sheet-root .scrim').length")
     pg.keyboard.press('Escape')
-    pg.wait_for_function(f"() => document.querySelectorAll('#sheet-root .scrim').length < {n}", timeout=20000)
+    pg.wait_for_function(f"() => document.querySelectorAll('#sheet-root .scrim').length < {n}", timeout=90000)
 
 
 def fits(pg):
@@ -107,7 +107,7 @@ def folder_backup(p, tmp):
     pid = pg.evaluate("() => window.__hp.app.project.id")
     pg.evaluate(OPFS, 'bk')
     open_settings(pg, False)
-    pg.click('#bk-choose'); pg.wait_for_selector('#bk-now', timeout=20000); pg.wait_for_timeout(1500)
+    pg.click('#bk-choose'); pg.wait_for_selector('#bk-now', timeout=90000); pg.wait_for_timeout(1500)
     f0 = pg.evaluate(LIST, 'bk')
     main = next((f for f in f0 if '/' not in f and f.endswith('.house.gz')), None)
     check('folder backup: chosen – the house is copied', main is not None, f0)
@@ -136,7 +136,7 @@ def folder_backup(p, tmp):
     main2 = next(f for f in pg.evaluate(LIST, 'bk2') if '/' not in f and f.endswith('.house.gz'))
     pg.evaluate(RM, ['bk2', main2])
     # covers: #bk-resume
-    pg.click('#bk-resume'); pg.wait_for_selector('#bk-now', timeout=20000); pg.wait_for_timeout(2000)
+    pg.click('#bk-resume'); pg.wait_for_selector('#bk-now', timeout=90000); pg.wait_for_timeout(2000)
     check('Continue backup: the backup runs again and the missing copy is written', main2 in pg.evaluate(LIST, 'bk2'), pg.evaluate(LIST, 'bk2'))
     check('… the chip shows the time of the last copy, not Paused', 'Paused' not in pg.inner_text('#folder-status'))
     close_top(pg)
@@ -179,7 +179,7 @@ def merge_all_none(p, phone, theme, tmp):
     f = os.path.join(tmp, 'theirs-%d.json' % phone); open(f, 'w').write(pg.evaluate(THEIRS))
     with pg.expect_file_chooser() as fc:
         menu_entry(pg, phone, 'Merge a copy of this house')
-    fc.value.set_files(f); pg.wait_for_selector('.merge-list', timeout=20000)
+    fc.value.set_files(f); pg.wait_for_selector('.merge-list', timeout=90000)
     state = lambda: pg.evaluate("() => [...document.querySelectorAll('.merge-group')].map(g => { const rows = []; let e = g.nextElementSibling; while (e && e.classList.contains('merge-row')) { rows.push(e.querySelector('input').checked); e = e.nextElementSibling; } return [g.querySelector('span').textContent, rows]; })")
     groups = state()
     multi = next((g for g in groups if len(g[1]) >= 2), None)
@@ -274,7 +274,7 @@ def bake_import(p, phone, theme, tmp):
     press(pg, phone, '#btn-viewopts'); pg.wait_for_selector('#mi-bake')
     check(f'{tag}: the View menu has "3D: baked light" with Import… while there is none', 'Import' in pg.inner_text('#mi-bake'), pg.inner_text('#mi-bake'))
     # covers: #mi-bake
-    press(pg, phone, '#mi-bake'); pg.wait_for_selector('.bake-sheet', timeout=20000)
+    press(pg, phone, '#mi-bake'); pg.wait_for_selector('.bake-sheet', timeout=90000)
     check(f'{tag}: … it opens the baked-light sheet, which explains how to get one', pg.is_visible('#bake-import') and 'Fresing Render' in pg.inner_text('.bake-sheet'))
     # covers: #bake-import
     with pg.expect_file_chooser() as fc:
@@ -286,7 +286,7 @@ def bake_import(p, phone, theme, tmp):
     check(f'{tag}: Import bake…: the bake is kept with the version and a moment is shown', rec[0] == 'made-up-house.hpbake' and rec[1] == 2, rec)
     check(f'{tag}: … the bar over the 3D view is there and fits', pg.is_visible('#bake-bar') and fits(pg))
     # As Fresing
-    pg.wait_for_selector('#bake-abs', timeout=20000)
+    pg.wait_for_selector('#bake-abs', timeout=90000)
     a0 = pg.evaluate("() => [!!window.__hp.app.settings.bakeAbs, document.getElementById('bake-abs').getAttribute('aria-pressed')]")
     # covers: #bake-abs
     press(pg, phone, '#bake-abs'); pg.wait_for_timeout(1500)

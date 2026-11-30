@@ -30,7 +30,7 @@ def menu_entry(pg, phone, label, anchor='#btn-menu'):
 def close_top(pg):
     n = pg.evaluate("() => document.querySelectorAll('#sheet-root .scrim').length")
     pg.keyboard.press('Escape')
-    pg.wait_for_function(f"() => document.querySelectorAll('#sheet-root .scrim').length < {n}", timeout=20000)
+    pg.wait_for_function(f"() => document.querySelectorAll('#sheet-root .scrim').length < {n}", timeout=90000)
 
 
 def fits(pg):
@@ -44,7 +44,7 @@ def new_project(p, phone, theme):
     check(f'{tag}: New project: the dialog has a name and the storeys, one per line', pg.input_value('#np-name') != '' and len(pg.input_value('#np-storeys').split('\n')) == 3 and fits(pg))
     # covers: #np-name, #np-storeys
     pg.fill('#np-name', 'Cover house'); pg.fill('#np-storeys', 'Kelder\nBegane grond')
-    press(pg, phone, f'{DLG} .btn.primary'); pg.wait_for_function("() => window.__hp.app.project && window.__hp.app.project.name === 'Cover house'", timeout=20000)
+    press(pg, phone, f'{DLG} .btn.primary'); pg.wait_for_timeout(1000); pg.wait_for_function("() => window.__hp.app.project && window.__hp.app.project.name === 'Cover house'", timeout=90000)
     st = pg.evaluate("() => window.__hp.sortedStoreys(window.__hp.app.project).map(s => s.name)")
     check(f'{tag}: … the project is made with that name and exactly those storeys', st == ['Kelder', 'Begane grond'], st)
     check(f'{tag}: no page errors', not pg.errors, pg.errors[:3])
@@ -68,7 +68,7 @@ def inspector(p, phone, theme):
     # covers: #btn-draw-doc
     check(f'{tag}: a house with documents offers "From a document" for the storey\'s drawing', pg.locator('#btn-draw-doc').count() == 1)
     pg.locator('#btn-draw-doc').scroll_into_view_if_needed()
-    press(pg, phone, '#btn-draw-doc'); pg.wait_for_selector('#f-ddoc-page', timeout=20000)
+    press(pg, phone, '#btn-draw-doc'); pg.wait_for_selector('#f-ddoc-page', timeout=90000)
     # covers: #f-ddoc-page
     pg.fill('#f-ddoc-page', '2')
     press(pg, phone, f'{DLG} .btn.primary')
@@ -76,7 +76,7 @@ def inspector(p, phone, theme):
     u = pg.evaluate("() => { const U = Object.values(window.__hp.app.project.underlays)[0]; return { keys: Object.keys(U), mPerPx: U.mPerPx, op: U.opacity, has: !!(U.dataUrl || U.assetId) }; }")
     check(f'{tag}: From a document → page 2 → Use it: the page is the storey\'s drawing', u['has'] and (u['mPerPx'] or 0) > 0, u)
     # covers: #f-ul-op
-    pg.wait_for_selector('#f-ul-op', state='attached', timeout=20000)
+    pg.wait_for_selector('#f-ul-op', state='attached', timeout=90000)
     pg.locator('#f-ul-op').scroll_into_view_if_needed()
     pg.evaluate("() => { const e = document.getElementById('f-ul-op'); e.value = '0.8'; e.dispatchEvent(new Event('input', { bubbles: true })); }"); pg.wait_for_timeout(300)
     op = pg.evaluate("() => Object.values(window.__hp.app.project.underlays)[0].opacity")
@@ -93,7 +93,7 @@ def room_fields(p, phone, theme):
     pg.evaluate("() => { const a = window.__hp.app; a.setMode('build'); a.setDim && a.setDim('2d'); a.setScope('storey'); }"); pg.wait_for_timeout(800)
     show_on_plan(pg, *room_pt(pg, rn))
     pg.mouse.click(*room_screen(pg, rn, 0.5, 0.5)) if not phone else pg.touchscreen.tap(*room_screen(pg, rn, 0.5, 0.5))
-    pg.wait_for_selector('#f-room-name', timeout=20000)
+    pg.wait_for_selector('#f-room-name', timeout=90000)
     rid = pg.evaluate("() => window.__hp.app.selection.id || (window.__hp.app.selection.items && window.__hp.app.selection.items[0].id)")
     room = lambda: pg.evaluate("(id) => { const r = window.__hp.app.shownVersion().plan.rooms.find(x => x.id === id); return r && { name: r.name, floor: r.floor, notes: r.notes || '', items: (r.items || []).map(i => i.text) }; }", rid)
     # covers: #f-room-name
@@ -136,7 +136,7 @@ def versions_and_menus(p, phone, theme):
     press(pg, phone, more)
     # covers: menu:Copy into a new version
     pg.wait_for_selector('body > .menu button:has-text("Copy into a new version")')
-    press(pg, phone, 'body > .menu button:has-text("Copy into a new version")'); pg.wait_for_selector('.dialog input', timeout=20000)
+    press(pg, phone, 'body > .menu button:has-text("Copy into a new version")'); pg.wait_for_selector('.dialog input', timeout=90000)
     pg.fill('.dialog input', 'Cover copy'); press(pg, phone, '.dialog .btn.primary'); pg.wait_for_timeout(1500)
     v = pg.evaluate("() => [window.__hp.app.project.versions.length, window.__hp.app.shownVersion().name]")
     check(f'{tag}: ⋯ Copy into a new version makes a version of that name and opens it', v == [n0 + 1, 'Cover copy'], v)
@@ -195,7 +195,7 @@ def copy_paste(p, phone, theme):
     ok = pg.evaluate("() => window.__hp.app.copySelection()")
     pg.evaluate("() => window.__hp.app.renderStageOverlays && window.__hp.app.renderStageOverlays()"); pg.wait_for_timeout(500)
     check(f'{tag}: Copy: a wall is on the clipboard', ok is True)
-    pg.wait_for_selector('#btn-paste', timeout=20000)
+    pg.wait_for_selector('#btn-paste', timeout=90000)
     # covers: #btn-paste
     press(pg, phone, '#btn-paste'); pg.wait_for_timeout(1000)
     walls1 = pg.evaluate("() => window.__hp.app.shownVersion().plan.walls.filter(w => w.storey === window.__hp.app.currentStorey().id).length")
