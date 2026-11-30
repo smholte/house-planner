@@ -108,7 +108,7 @@ def addon_factory(rel):
     return json.dumps(rel) + ': function (THREE, req) {\n' + src + '\nreturn {' + ', '.join(dict.fromkeys(exported)) + '};\n}'
 addons_js = 'return {\n' + ',\n'.join(addon_factory(r) for r in ADDONS) + '\n};\n'
 
-order = ['util.js', 'house.js', 'i18n.js', 'store.js', 'library.js', 'model.js', 'outline.js', 'furniture.js', 'renato.js', 'ifc.js', 'ifc2house.js', 'ui.js', 'plan2d.js', 'plan2d-x.js', 'view3d.js', 'view3d-x.js', 'texlib.js', 'sunnear.js', 'reuse.js', 'smooth.js', 'batch.js', 'app.js', 'history.js', 'search.js', 'help.js', 'panels.js', 'modes.js', 'furnish.js', 'kitchen.js', 'models.js', 'space.js', 'notes.js', 'diary.js', 'docs.js', 'share.js', 'walk.js', 'tour.js', 'ral.js', 'extras.js', 'edit.js', 'finish.js', 'materials.js', 'wallviews.js', 'quantities.js', 'install.js', 'budget.js', 'tasks.js', 'samples.js', 'stairs.js', 'voids.js', 'openings.js', 'facade.js', 'drawings.js', 'garden.js', 'trees.js', 'around.js', 'hood.js', 'gate.js', 'sun.js', 'hq.js', 'glow.js', 'speed.js', 'autoq.js', 'autoexp.js', 'denoise.js', 'render.js', 'hphash.js', 'hpuv.js', 'hpscene.js', 'hpbake.js', 'toolbox-folder.js', 'toolbox.js', 'ar.js', 'pdfplans.js', 'merge.js', 'backup.js', 'feedback.js', 'fullscreen.js', 'main.js']
+order = ['util.js', 'house.js', 'i18n.js', 'store.js', 'library.js', 'model.js', 'outline.js', 'furniture.js', 'renato.js', 'ifc.js', 'ifc2house.js', 'ui.js', 'plan2d.js', 'plan2d-x.js', 'view3d.js', 'view3d-x.js', 'texlib.js', 'sunnear.js', 'reuse.js', 'smooth.js', 'batch.js', 'app.js', 'history.js', 'search.js', 'help.js', 'panels.js', 'modes.js', 'measure2d.js', 'furnish.js', 'kitchen.js', 'models.js', 'space.js', 'notes.js', 'diary.js', 'docs.js', 'share.js', 'walk.js', 'tour.js', 'ral.js', 'extras.js', 'edit.js', 'finish.js', 'materials.js', 'wallviews.js', 'quantities.js', 'install.js', 'budget.js', 'tasks.js', 'samples.js', 'stairs.js', 'voids.js', 'openings.js', 'facade.js', 'drawings.js', 'garden.js', 'trees.js', 'around.js', 'hood.js', 'gate.js', 'sun.js', 'hq.js', 'glow.js', 'speed.js', 'autoq.js', 'autoexp.js', 'denoise.js', 'render.js', 'hphash.js', 'hpuv.js', 'hpscene.js', 'hpbake.js', 'toolbox-folder.js', 'toolbox.js', 'ar.js', 'pdfplans.js', 'merge.js', 'backup.js', 'feedback.js', 'fullscreen.js', 'main.js']
 # the public app's modules; a house built in adds its own just before main.js (its big files between two marks, left
 # out of copies for viewing: share.js viewerScript)
 public_js = '\n'.join(read(os.path.join(SRC, f)) for f in order)
@@ -324,9 +324,17 @@ def make_lib(dst, extra=()):
 HOUSE_MODELS = house_models()
 HOUSE_DOCS = house_docs()
 
+# the user guide (task 0050): one self-contained page (docs/USER-GUIDE.md, tools/build_guide.py), inside the app as GUIDE_HTML
+# (⋯ → Help → User guide opens it in the app, offline) and beside it as guide.html
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import build_guide
+GUIDE_HTML = build_guide.build()
+GUIDE_SECTIONS = [a for _, a in build_guide.sections(read(build_guide.SRC))]
+
 def wrap(body, inline_tex, house_models=0):
     pre = ('const TEXLIB_DATA = ' + tex_json + ';\n') if (inline_tex and tex_json) else 'const TEXLIB_DATA = null;\n'
     # (the owner's app knows how many models its library brings, so Add furniture can say where to get it; task 0028)
+    pre += 'const GUIDE_HTML = ' + json.dumps(GUIDE_HTML) + ';\n'
     pre += f'const LIB_HOUSE_MODELS = {int(house_models)};\n'
     pre += ("const MODEL_LIB_BLOB = '" + MODEL_SRC['blob'] + "';\n") if (inline_tex and MODEL_SRC) else 'const MODEL_LIB_BLOB = null;\n'
     # (the KTX2 transcoder is taken from the library only when it is exactly this app's copy)
@@ -421,6 +429,8 @@ with open(os.path.join(app_dir, 'manifest.webmanifest'), 'w') as f:
 sw = read(os.path.join(SRC, 'sw.js')).replace('__VERSION__', ver)
 with open(os.path.join(app_dir, 'sw.js'), 'w') as f:
     f.write(sw)
+with open(os.path.join(app_dir, 'guide.html'), 'w', encoding='utf-8') as f:
+    f.write(GUIDE_HTML)
 shutil.copy(os.path.join(ROOT, 'README-app.txt'), os.path.join(app_dir, 'README.txt'))
 shutil.copy(os.path.join(ROOT, 'OFL-barlow.txt'), os.path.join(app_dir, 'LICENSE-font-barlow.txt'))
 shutil.copy(os.path.join(VENDOR, 'LICENSE-pdfjs.txt'), os.path.join(app_dir, 'LICENSE-pdfjs.txt'))
@@ -443,7 +453,7 @@ with zipfile.ZipFile(zpath, 'w', zipfile.ZIP_DEFLATED) as z:
     for name in ('build.py', 'DEVELOPING.md', 'DEPLOY.md', 'barlow-Medium.woff', 'barlow-SemiBold.woff', 'OFL-barlow.txt', 'README-app.txt'):
         z.write(os.path.join(ROOT, name), arcname='house-planner-source/' + name)
     # vendored libraries, the automatic tests, the tools (with the made-up example house) and the house built in
-    subs = ['vendor', 'tests', 'i18n', 'tools'] + ([os.path.relpath(HOUSE_DIR, ROOT)] if HOUSE_CFG and os.path.abspath(HOUSE_DIR).startswith(ROOT + os.sep) else [])
+    subs = ['vendor', 'tests', 'i18n', 'tools', 'docs'] + ([os.path.relpath(HOUSE_DIR, ROOT)] if HOUSE_CFG and os.path.abspath(HOUSE_DIR).startswith(ROOT + os.sep) else [])
     for sub in subs:
         base = os.path.join(ROOT, sub)
         if not os.path.isdir(base):
@@ -453,7 +463,7 @@ with zipfile.ZipFile(zpath, 'w', zipfile.ZIP_DEFLATED) as z:
                 # (the house's furniture models and documents stay out: makers' licences, and they are in the library
                 #  already – 0005, 0022)
                 if (name.endswith('.png') and sub != 'tools') or '__pycache__' in dirpath or os.sep + 'shots' in dirpath or 'node_modules' in dirpath \
-                        or (sub not in ('vendor', 'tests', 'i18n', 'tools') and os.path.relpath(dirpath, base).split(os.sep)[0] in ('models', 'docs')):
+                        or (sub not in ('vendor', 'tests', 'i18n', 'tools', 'docs') and os.path.relpath(dirpath, base).split(os.sep)[0] in ('models', 'docs')):
                     continue
                 full = os.path.join(dirpath, name)
                 z.write(full, arcname='house-planner-source/' + os.path.relpath(full, ROOT))
