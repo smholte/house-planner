@@ -117,7 +117,7 @@ def run(p, phone, theme):
     press(pg, phone, '#mode-switch button[data-mode="furnish"]')
     pg.wait_for_timeout(600)
     ids = pg.evaluate("""() => { const a = window.__hp.app; const st = a.currentStorey().id;
-      const made = [['armchair', 1.0, 3.0, 0], ['armchair', 2.0, 3.4, 0], ['armchair', 4.5, 3.1, 0]].map(([type, x, y, rot]) => ({ id: 'f_c' + Math.random().toString(36).slice(2, 7), type, x, y, rot, storey: st }));
+      const made = [['armchair', 1.0, 3.0, 0], ['armchair', 2.0, 3.4, 0], ['armchair', 4.5, 3.1, 0]].map(([type, x, y, rot]) => ({ id: 'f_c' + Math.random().toString(36).slice(2, 7), type, x, y, rot, w: 0.8, d: 0.8, storey: st }));
       a.furnMutate(l => { l.items.push(...made); }); a.select({ type: 'furn', ids: made.map(f => f.id) }); return made.map(f => f.id); }""")
     pg.wait_for_timeout(600)
     F = "(ids) => window.__hp.app.activeLayout().items.filter(f => ids.includes(f.id)).map(f => ({ id: f.id, x: f.x, y: f.y, rot: f.rot, flip: !!f.flip }))"
@@ -136,7 +136,7 @@ def run(p, phone, theme):
     f0 = pg.evaluate(F, pids)
     press(pg, phone, '#fe-mirror-y')
     f1 = pg.evaluate(F, pids)
-    cy = (min(f['y'] for f in f0) + max(f['y'] for f in f0)) / 2
+    cy = (min(f['y'] for f in f0) + max(f['y'] for f in f0)) / 2   # (equal sizes: the middle of the boxes is the middle of the centres)
     ok = all(near(a1['y'], 2 * cy - a0['y'], 0.01) and a1['flip'] != a0['flip'] for a0, a1 in zip(f0, f1))
     check(f'{tag}: furniture Mirror ↕: front and back swap, the pieces are drawn mirrored', ok, (f0, f1))
     # spread left to right: the gaps between the three become equal
