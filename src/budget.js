@@ -99,13 +99,13 @@ Object.assign(app, {
           h('div', { class: 'bud-cat-bar' }, h('i', { class: 'pd', style: { width: (c.planned ? Math.min(100, c.paid / c.planned * 100) : 0) + '%' } }))));
         for (const L of c.lines) {
           if (L.furn) {
-            list.appendChild(h('button', { class: 'bud-line furn', onclick: () => { close(null); this.setMode('furnish'); setTimeout(() => this.shoppingSheet(), 300); } },
+            list.appendChild(h('button', { 'data-act': 'budget-shopping-line', class: 'bud-line furn', onclick: () => { close(null); this.setMode('furnish'); setTimeout(() => this.shoppingSheet(), 300); } },
               h('span', { class: 'bud-thumb' }, icon('sofa')), h('span', { class: 'bud-l1' }, h('strong', null, t('Furniture: shopping list')), h('small', null, t('{n} pieces in “{l}”', { n: L.count, l: L.furn.name }))),
               h('span', { class: 'bud-amt num' }, fmtEuro(L.total), h('small', null, L.paid ? t('{p} paid', { p: fmtEuro(L.paid) }) : ''))));
             continue;
           }
           const it = L.it, ph = it.photo && Assets.get(it.photo);
-          list.appendChild(h('button', { class: 'bud-line' + (it.status === 'idea' ? ' idea' : ''), 'data-item': it.id, onclick: () => this.budgetItemDialog(it).then(paint) },
+          list.appendChild(h('button', { 'data-act': 'budget-line', class: 'bud-line' + (it.status === 'idea' ? ' idea' : ''), 'data-item': it.id, onclick: () => this.budgetItemDialog(it).then(paint) },
             h('span', { class: 'bud-thumb' }, ph ? h('img', { src: ph.url, alt: '' }) : icon(it.mat ? 'table' : 'cart')),
             h('span', { class: 'bud-l1' }, h('strong', null, it.name || t('Item')),
               h('small', null, [it.mat ? `${fmtQty(L.qty)} ${it.unit || ''} × ${fmtEuro(it.price || 0)}` : (L.qty !== 1 ? `${fmtQty(L.qty)} × ${fmtEuro(it.price || 0)}` : ''), it.store, it.ver ? t('only in “{v}”', { v: (getVersion(p, it.ver) || {}).name || '?' }) : ''].filter(Boolean).join(' · '))),
@@ -148,7 +148,7 @@ Object.assign(app, {
     const unit = inp('bi-unit', d.unit, t('pieces, m², L …'));
     const price = inp('bi-price', d.price, '0', 'decimal');
     const paid = inp('bi-paid', d.paid, t('nothing yet'), 'decimal');
-    const status = h('div', { class: 'seg wrap', id: 'bi-status' }, ...BUDGET_STATUS.map(([k, lab]) => h('button', { 'aria-pressed': String((d.status || 'planned') === k), 'data-k': k, onclick: () => { d.status = k; for (const b of status.children) b.setAttribute('aria-pressed', String(b.dataset.k === k)); } }, t(lab))));
+    const status = h('div', { class: 'seg wrap', id: 'bi-status' }, ...BUDGET_STATUS.map(([k, lab]) => h('button', { 'data-act': 'budget-status', 'aria-pressed': String((d.status || 'planned') === k), 'data-k': k, onclick: () => { d.status = k; for (const b of status.children) b.setAttribute('aria-pressed', String(b.dataset.k === k)); } }, t(lab))));
     const store = inp('bi-store', d.store, t('e.g. Gamma, Praxis, Bol'));
     const link = inp('bi-link', d.link, 'https://…', 'url');
     const note = h('textarea', { class: 'textarea', id: 'bi-note', placeholder: t('Model, colour, delivery …') }); note.value = d.note || '';

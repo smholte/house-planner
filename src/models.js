@@ -552,7 +552,7 @@ Object.assign(app, {
     return list.map(info => {
       const prev = furnPreview({ type: 'model', model: info.key, w: info.size[0], d: info.size[1], h: info.size[2], color: info.color, rot: 0, x: 0, y: 0 });
       const holder = h('span', { class: 'cc-pic' }, prev);
-      const card = h('button', { class: 'cat-card model-card', 'data-model': info.key, onclick: () => onPick(info) }, holder,
+      const card = h('button', { 'data-act': 'model-card', class: 'cat-card model-card', 'data-model': info.key, onclick: () => onPick(info) }, holder,
         h('span', { class: 'cc-name' }, t(info.name)),
         h('span', { class: 'cc-size num' }, `${Math.round(info.size[0] * 100)} × ${Math.round(info.size[1] * 100)}`, h('span', { class: 'cc-3d' }, '3D')));
       card._load = () => (info.thumb ? libUrl(info.thumb.f).then(u => u || modelThumb(info.key)) : modelThumb(info.key)).then(url => { if (url) { holder.textContent = ''; const img = h('img', { src: url, alt: '', class: 'cc-img' });
@@ -588,7 +588,7 @@ Object.assign(app, {
     const rooms = LIB_ROOMS.map(r => r[0]).filter(k => all.some(i => i.room === k));
     for (const i of all) if (!rooms.includes(i.room)) rooms.push(i.room);
     if (room !== 'all' && !rooms.includes(room)) room = 'all';
-    grid.appendChild(h('div', { class: 'chips lib-rooms' }, ...['all', ...rooms].map(k => h('button', { class: 'chip', 'data-room': k, 'aria-pressed': String(k === room), onclick: () => setRoom(k) },
+    grid.appendChild(h('div', { class: 'chips lib-rooms' }, ...['all', ...rooms].map(k => h('button', { 'data-act': 'model-room-chip', class: 'chip', 'data-room': k, 'aria-pressed': String(k === room), onclick: () => setRoom(k) },
       k === 'all' ? t('All') : t(libRoomLabel(k)), h('span', { class: 'note-muted' }, ' ' + (k === 'all' ? all.length : all.filter(i => i.room === k).length))))));
     const shown = room === 'all' ? all : all.filter(i => i.room === room);
     for (const c of this.modelCards(shown, onPick)) grid.appendChild(c);

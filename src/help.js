@@ -107,7 +107,7 @@ Object.assign(app, {
     const list = h('ol', { class: 'help-list', id: 'help-list' });
     items.forEach((it, i) => {
       const n = i + 1;
-      const b = h('button', { class: 'help-badge', 'data-n': n, style: { left: Math.max(2, Math.min(innerWidth - 24, it.r.left - 6)) + 'px', top: Math.max(2, Math.min(innerHeight - 24, it.r.top - 6)) + 'px' }, onclick: e => { e.stopPropagation(); pick(n); } }, String(n));
+      const b = h('button', { 'data-act': 'help-badge', class: 'help-badge', 'data-n': n, style: { left: Math.max(2, Math.min(innerWidth - 24, it.r.left - 6)) + 'px', top: Math.max(2, Math.min(innerHeight - 24, it.r.top - 6)) + 'px' }, onclick: e => { e.stopPropagation(); pick(n); } }, String(n));
       const box = h('div', { class: 'help-box', 'data-n': n, style: { left: it.r.left + 'px', top: it.r.top + 'px', width: it.r.width + 'px', height: it.r.height + 'px' } });
       marks.append(box, b);
       list.appendChild(h('li', { 'data-n': n, onclick: e => { e.stopPropagation(); pick(n); } }, h('span', { class: 'hl-n' }, String(n)), h('span', null, it.name ? h('strong', null, it.name) : null, it.name && it.text ? ' – ' + it.text : it.text)));
