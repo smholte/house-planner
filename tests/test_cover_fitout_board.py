@@ -76,7 +76,8 @@ def board(p, phone, theme):
     pg.select_option('#bi-room', index=1)
     # covers: #bi-note
     pg.fill('#bi-note', 'Graco, the red one; delivery on Friday')
-    dlg_btn(pg, phone, 'Save'); pg.wait_for_timeout(500)
+    dlg_btn(pg, phone, 'Save')
+    pg.wait_for_function("() => ((window.__hp.app.project.budget || {}).items || []).some(i => i.name === 'Paint sprayer')", timeout=30000)
     it = pg.evaluate("() => (window.__hp.app.project.budget.items || []).filter(i => i.name === 'Paint sprayer')")
     check(f'{tag}: the budget item keeps its note and its room', len(it) == 1 and it[0]['note'].startswith('Graco') and it[0].get('room'), it)
     pg.keyboard.press('Escape'); pg.wait_for_timeout(400)
