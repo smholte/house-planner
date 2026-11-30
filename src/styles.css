@@ -1807,11 +1807,12 @@ button.sun-lab:hover, button.sun-lab:focus-visible { background: var(--surface-2
 .fbar { background: #1A2027; border-bottom: 1px solid #2B343D; }
 .fbar-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 1040px; margin: 0 auto; min-height: 52px; padding: 6px max(16px, env(safe-area-inset-right, 0px)) 6px max(16px, env(safe-area-inset-left, 0px)); }
 .fbar-logo { flex: none; display: block; line-height: 0; }
-.fbar-logo img { height: 30px; width: auto; max-width: 100%; }
+.fbar-logo { padding: 6px 0; }
+.fbar-logo img { height: 30px; width: auto; max-width: none; }
 .fbar-tools { display: flex; align-items: center; gap: 6px; font-size: 14px; flex: none; }
 .ftool, .fmore summary { color: #D3D9DE; background: none; font: inherit; text-decoration: none; padding: 5px 10px; border: 1px solid #3A4550; border-radius: 3px; cursor: pointer; white-space: nowrap; min-height: 32px; display: inline-flex; align-items: center; }
 .ftool:hover, .fmore summary:hover { color: #fff; border-color: #5B6670; }
-.ftool.here { color: #fff; border-color: #479B29; background: rgba(71, 155, 41, .16); cursor: default; }
+.ftool.here { color: #fff; border-color: #5CBF37; background: rgba(92, 191, 55, .14); cursor: default; }
 .fmore { position: relative; }
 .fmore summary { list-style: none; }
 .fmore summary::-webkit-details-marker { display: none; }
@@ -1826,6 +1827,5 @@ button.sun-lab:hover, button.sun-lab:focus-visible { background: var(--surface-2
   .fbar-in { gap: 6px; }
   .fbar-tools { gap: 4px; font-size: 13px; }
   .ftool, .fmore summary { padding: 4px 7px; }
-  .fbar-logo img { height: 26px; }
 }
 @media (max-width: 400px) { .ftool.here { display: none; } }
