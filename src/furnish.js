@@ -285,7 +285,7 @@ Object.assign(app, {
     const paint = () => {
       tabs.textContent = '';
       if (cat === 'lib' && !hasLib()) cat = 'living';
-      for (const [k, lab] of [...(hasLib() ? [['lib', 'Library']] : []), ...FURN_CATS, ['mine', 'My models']]) tabs.appendChild(h('button', { 'aria-pressed': String(!q && k === cat), 'data-cat': k, onclick: () => { cat = k; q = ''; search.value = ''; paint(); } }, t(lab)));
+      for (const [k, lab] of [...(hasLib() ? [['lib', 'Library']] : []), ...FURN_CATS, ['mine', 'My models']]) tabs.appendChild(h('button', { 'data-act': 'furniture-category', 'aria-pressed': String(!q && k === cat), 'data-cat': k, onclick: () => { cat = k; q = ''; search.value = ''; paint(); } }, t(lab)));
       grid.textContent = '';
       mineList.textContent = '';
       if (!q && cat === 'lib') { this.libCatalog(grid, room, r => { room = this._catRoom = r; paint(); }, pickModel, () => paint()); return; }
@@ -307,7 +307,7 @@ Object.assign(app, {
       const list = FURN_TYPES.filter(T => !T.hidden && (q ? (t(T.name) + ' ' + T.name + ' ' + T.cat).toLowerCase().includes(q) : T.cat === cat));
       if (list.length) grid.appendChild(sub(t('Drawn pieces'), t('simple shapes, any size')));
       for (const T of list) {
-        grid.appendChild(h('button', { class: 'cat-card', onclick: () => { this._catLast = T.cat; close(true); this.addFurniture(T.id); } },
+        grid.appendChild(h('button', { 'data-act': 'furniture-template-card', class: 'cat-card', onclick: () => { this._catLast = T.cat; close(true); this.addFurniture(T.id); } },
           furnPreview({ type: T.id, w: T.w, d: T.d, h: T.h, color: T.color, rot: 0, x: 0, y: 0 }),
           h('span', { class: 'cc-name' }, t(T.name)),
           h('span', { class: 'cc-size num' }, `${Math.round(T.w * 100)} × ${Math.round(T.d * 100)}`)));
@@ -506,7 +506,7 @@ Object.assign(app, {
     this.inspHead(el, t('{n} pieces', { n: items.length }), t('Selected together'));
     const total = items.reduce((s2, f) => s2 + price(f), 0);
     el.appendChild(h('div', { class: 'insp-sec' },
-      h('div', { class: 'room-list' }, ...items.map(f => h('button', { class: 'room-row', onclick: () => this.select({ type: 'furn', ids: [f.id] }) }, h('span', { class: 'sw', style: { background: f.color } }), h('span', null, furnName(f)), h('span', { class: 'ar' }, price(f) ? fmtEuro(price(f)) : '')))),
+      h('div', { class: 'room-list' }, ...items.map(f => h('button', { 'data-act': 'furniture-room-row', class: 'room-row', onclick: () => this.select({ type: 'furn', ids: [f.id] }) }, h('span', { class: 'sw', style: { background: f.color } }), h('span', null, furnName(f)), h('span', { class: 'ar' }, price(f) ? fmtEuro(price(f)) : '')))),
       total ? h('div', { class: 'room-row total' }, h('span'), h('span', null, t('Together')), h('span', { class: 'ar' }, fmtEuro(total))) : null));
     if (!ro) el.appendChild(h('div', { class: 'insp-sec' }, h('div', { class: 'actions' },
       h('button', { class: 'btn sm primary', onclick: () => this.saveSet(ids) }, icon('group'), t('Save as set')),
@@ -535,7 +535,7 @@ Object.assign(app, {
       const items = (lay ? lay.items : []).filter(f => f.storey === st.id);
       if (!items.length) continue;
       list.appendChild(h('div', { class: 'group-title' }, st.name));
-      for (const f of items) list.appendChild(h('button', { class: 'room-row', onclick: () => { if (this.view.storeyId !== f.storey || this.view.scope !== 'storey') this.setScope('storey', f.storey); this.select({ type: 'furn', ids: [f.id] }); } },
+      for (const f of items) list.appendChild(h('button', { 'data-act': 'furniture-list-row', class: 'room-row', onclick: () => { if (this.view.storeyId !== f.storey || this.view.scope !== 'storey') this.setScope('storey', f.storey); this.select({ type: 'furn', ids: [f.id] }); } },
         h('span', { class: 'sw', style: { background: f.color } }), h('span', null, furnName(f)), h('span', { class: 'ar' }, price(f) ? fmtEuro(price(f)) : '')));
     }
     if (!lay || !lay.items.length) list.appendChild(h('p', { class: 'note-muted' }, t('No furniture yet. Tap “Add furniture”.')));

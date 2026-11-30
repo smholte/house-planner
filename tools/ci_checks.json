@@ -3,7 +3,7 @@
  "files": {
   "test_backup.py": 22,
   "test_budget.py": 21,
-  "test_ci_checks.py": 26,
+  "test_ci_checks.py": 29,
   "test_cover_fitout_board.py": 26,
   "test_cover_fitout_docs.py": 20,
   "test_cover_fitout_finish.py": 14,

@@ -31,7 +31,7 @@ Object.assign(app, {
 
   renderModeRail(rail) {
     const box = h('div', { class: 'rail-tools' });
-    const btn = (id, label, ic, fn, pressed, extra = {}) => box.appendChild(h('button', { class: 'tool', 'aria-pressed': pressed == null ? null : String(!!pressed), title: label + (extra.key ? ` (${extra.key})` : ''), 'aria-label': label, disabled: extra.disabled, onclick: fn, 'data-tool': id }, icon(ic), h('span', { class: 'tl' }, extra.short || label), extra.key ? h('span', { class: 'key' }, extra.key) : null));
+    const btn = (id, label, ic, fn, pressed, extra = {}) => box.appendChild(h('button', { 'data-act': 'mode-tool', class: 'tool', 'aria-pressed': pressed == null ? null : String(!!pressed), title: label + (extra.key ? ` (${extra.key})` : ''), 'aria-label': label, disabled: extra.disabled, onclick: fn, 'data-tool': id }, icon(ic), h('span', { class: 'tl' }, extra.short || label), extra.key ? h('span', { class: 'key' }, extra.key) : null));
     if (this.mode === 'furnish') {
       const can = !this.comparing;
       btn('select', t('Select'), 'select', () => this.setTool('select'), this.tool === 'select', { key: 'V' });
@@ -55,10 +55,10 @@ Object.assign(app, {
     rail.appendChild(box);
     const end = h('div', { class: 'rail-end' });
     end.appendChild(h('div', { class: 'rail-sep' }));
-    end.appendChild(h('button', { class: 'tool compact', title: 'Undo (Ctrl+Z)', 'aria-label': 'Undo', disabled: !this.undoStack.length, onclick: () => this.undo() }, icon('undo'), h('span', { class: 'tl' }, 'Undo')));
-    end.appendChild(h('button', { class: 'tool compact', title: 'Redo (Ctrl+Shift+Z)', 'aria-label': 'Redo', disabled: !this.redoStack.length, onclick: () => this.redo() }, icon('redo'), h('span', { class: 'tl' }, 'Redo')));
+    end.appendChild(h('button', { 'data-act': 'undo-bar', class: 'tool compact', title: 'Undo (Ctrl+Z)', 'aria-label': 'Undo', disabled: !this.undoStack.length, onclick: () => this.undo() }, icon('undo'), h('span', { class: 'tl' }, 'Undo')));
+    end.appendChild(h('button', { 'data-act': 'redo-bar', class: 'tool compact', title: 'Redo (Ctrl+Shift+Z)', 'aria-label': 'Redo', disabled: !this.redoStack.length, onclick: () => this.redo() }, icon('redo'), h('span', { class: 'tl' }, 'Redo')));
     end.appendChild(this.historyButton());
-    end.appendChild(h('button', { class: 'tool mobile-only', 'aria-pressed': String(this.inspOpen), 'aria-label': 'Details', onclick: () => this.toggleInspector() }, icon('info'), h('span', { class: 'tl' }, 'Details')));
+    end.appendChild(h('button', { 'data-act': 'inspector-toggle', class: 'tool mobile-only', 'aria-pressed': String(this.inspOpen), 'aria-label': 'Details', onclick: () => this.toggleInspector() }, icon('info'), h('span', { class: 'tl' }, 'Details')));
     rail.appendChild(end);
   },
 
@@ -106,7 +106,7 @@ Object.assign(app, {
       const s = this.settings;
       bar.appendChild(h('button', { class: 'chip', 'aria-pressed': String(s.furnSnap !== false), title: t('Pieces snap against walls and each other'), onclick: () => { Settings.set('furnSnap', s.furnSnap === false); this.renderStageOverlays(); } }, icon('magnet'), h('span', { class: 'hide-xs' }, t('Snap'))));
       const rot = h('div', { class: 'seg rotseg', title: t('Turning steps') }, icon('rotate'));
-      for (const [v, lab] of [[90, '90°'], [15, '15°'], [0, t('Free')]]) rot.appendChild(h('button', { 'aria-pressed': String((s.furnRot ?? 90) === v), onclick: () => { Settings.set('furnRot', v); this.renderStageOverlays(); } }, lab));
+      for (const [v, lab] of [[90, '90°'], [15, '15°'], [0, t('Free')]]) rot.appendChild(h('button', { 'data-act': 'furniture-rotation', 'aria-pressed': String((s.furnRot ?? 90) === v), onclick: () => { Settings.set('furnRot', v); this.renderStageOverlays(); } }, lab));
       bar.appendChild(rot);
       bar.appendChild(h('button', { class: 'chip', 'aria-pressed': String(!!this.multiSel), title: t('Tap pieces to add them to the selection (or hold Shift)'), onclick: () => { this.multiSel = !this.multiSel; this.renderStageOverlays(); } }, icon('group'), h('span', { class: 'hide-xs' }, t('Several'))));
       const pc = this.pipChip();

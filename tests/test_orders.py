@@ -68,6 +68,7 @@ with sync_playwright() as p:
     # the line itself: shop, link, price per bucket, status and the dates by hand
     pg.click(ROW(paint['key']) + ' .ord-main'); line_open(pg, None); pg.wait_for_timeout(300)
     pg.fill('#ol-store', 'Verfwinkel'); pg.fill('#ol-link', 'https://example.com/sigma'); pg.fill('#ol-price', '64,50')
+    # covers: [data-act=orders-line-status], [data-act=orders-status], [data-act=orders-line], [data-act=orders-figure]
     pg.click('#ol-status button[data-k="delivered"]')
     pg.fill('#ol-d-ordered', '2026-11-02')
     save_line(pg)

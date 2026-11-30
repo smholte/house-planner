@@ -13,7 +13,7 @@ Object.assign(app, {
     const pickIt = (hex, name) => { close({ hex, name }); };
     const paint = () => {
       body.textContent = '';
-      body.appendChild(h('div', { class: 'seg' }, ...[['mine', t('My colours')], ['ral', 'RAL']].map(([k, lab]) => h('button', { 'aria-pressed': String(tab === k), onclick: () => { tab = this._colTab = k; paint(); } }, lab))));
+      body.appendChild(h('div', { class: 'seg' }, ...[['mine', t('My colours')], ['ral', 'RAL']].map(([k, lab]) => h('button', { 'data-act': 'colour-tab', 'aria-pressed': String(tab === k), onclick: () => { tab = this._colTab = k; paint(); } }, lab))));
       if (tab === 'ral') {
         const search = h('input', { class: 'input', type: 'search', value: q, placeholder: t('Search: 9010, white, antraciet …'), 'aria-label': t('Search RAL colours'), autocomplete: 'off' });
         search.addEventListener('input', () => { q = search.value.trim().toLowerCase(); grid(); setTimeout(() => search.focus(), 0); });
@@ -22,7 +22,7 @@ Object.assign(app, {
         const grid = () => {
           box.textContent = '';
           const list = RAL.filter(c => !q || ('ral ' + c.join(' ')).toLowerCase().includes(q));
-          for (const c of list) box.appendChild(h('button', { class: 'col-card' + (value && value.toLowerCase() === c[2].toLowerCase() ? ' on' : ''), title: ralLabel(c), onclick: () => pickIt(c[2], ralLabel(c)) },
+          for (const c of list) box.appendChild(h('button', { 'data-act': 'colour-ral-card', class: 'col-card' + (value && value.toLowerCase() === c[2].toLowerCase() ? ' on' : ''), title: ralLabel(c), onclick: () => pickIt(c[2], ralLabel(c)) },
             h('span', { class: 'col-sw', style: { background: c[2] } }), h('span', { class: 'col-code num' }, c[0]), h('span', { class: 'col-name' }, c[3] || c[1])));
           if (!list.length) box.appendChild(h('p', { class: 'note-muted' }, t('No RAL colour matches.')));
         };
@@ -32,7 +32,7 @@ Object.assign(app, {
       } else {
         const box = h('div', { class: 'col-grid mine' });
         for (const c of p.colours) box.appendChild(h('div', { class: 'col-card mine' + (value && value.toLowerCase() === c.hex.toLowerCase() ? ' on' : '') },
-          h('button', { class: 'col-pick', onclick: () => pickIt(c.hex, c.name), title: c.name }, h('span', { class: 'col-sw', style: { background: c.hex } }), h('span', { class: 'col-name' }, c.name)),
+          h('button', { 'data-act': 'colour-mine-card', class: 'col-pick', onclick: () => pickIt(c.hex, c.name), title: c.name }, h('span', { class: 'col-sw', style: { background: c.hex } }), h('span', { class: 'col-name' }, c.name)),
           h('button', { class: 'col-del', 'aria-label': t('Remove from my colours'), title: t('Remove'), onclick: () => { this.mutate(pr => { pr.colours = pr.colours.filter(x => x !== c); }, { project: true, keepInspector: true }); paint(); } }, icon('close'))));
         if (!p.colours.length) box.appendChild(h('p', { class: 'note-muted' }, t('No colours of your own yet. Add the colours you are considering (a paint name and code, or a sample), so you can use them everywhere in this house.')));
         body.appendChild(box);

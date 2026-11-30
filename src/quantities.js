@@ -226,7 +226,7 @@ Object.assign(app, {
       const Q = houseQuantities(p, plan);
       body.textContent = '';
       body.appendChild(h('p', { class: 'note-muted' }, t('Version “{v}”: {n} rooms counted. Walls without doors, windows and openings, up to the ceiling. Check the rates against the tins and rolls you buy.', { v: this.shownVersion().name, n: Q.use.length })));
-      body.appendChild(h('div', { class: 'seg wrap qty-tabs' }, ...[['materials', t('Materials')], ['rooms', t('Per room')], ['rates', t('Rates')]].map(([k, lab]) => h('button', { 'aria-pressed': String(cur === k), 'data-k': k, onclick: () => { cur = this._qtyTab = k; paint(); } }, lab))));
+      body.appendChild(h('div', { class: 'seg wrap qty-tabs' }, ...[['materials', t('Materials')], ['rooms', t('Per room')], ['rates', t('Rates')]].map(([k, lab]) => h('button', { 'data-act': 'qty-tab', 'aria-pressed': String(cur === k), 'data-k': k, onclick: () => { cur = this._qtyTab = k; paint(); } }, lab))));
       if (cur === 'materials') {
         const tb = h('table', { class: 'qty-table' }, h('thead', null, h('tr', null, h('th', null, t('Material')), h('th', { class: 'r' }, t('To buy')))));
         const tbody = h('tbody');
@@ -338,7 +338,7 @@ Object.assign(app, {
 Object.assign(app, {
   /** the overview's buttons for the fit-out: quantities, budget, task board */
   fitoutSection(el) {
-    const b = (id, ic, label, fn) => h('button', { class: 'btn sm', id, onclick: fn }, icon(ic), label);
+    const b = (id, ic, label, fn) => h('button', { 'data-act': 'qty-action', class: 'btn sm', id, onclick: fn }, icon(ic), label);
     const list = [b('btn-qty', 'table', t('Quantities'), () => this.quantitiesSheet())];
     if (this.budgetSheet) list.push(b('btn-budget', 'euro', t('Budget'), () => this.budgetSheet()));
     if (this.ordersSheet) list.push(b('btn-orders', 'cart', t('Orders'), () => this.ordersSheet()));

@@ -179,7 +179,7 @@ Object.assign(app, {
       const sum = live.filter(L => L.state !== 'idea').reduce((a, L) => a + L.total, 0), paid = live.reduce((a, L) => a + (L.paid || 0), 0);
       body.appendChild(h('div', { class: 'bud-sum ord-sum' },
         h('div', { class: 'bud-figs ord-figs' },
-          ...ORD_STATES.map(([k, lab]) => h('button', { class: 'bud-fig ord-fig st-' + k + (F.show === k ? ' on' : ''), 'data-show': k, onclick: () => { F.show = F.show === k ? 'all' : k; paint(); } }, h('span', null, t(lab)), h('strong', { class: 'num', id: 'ord-n-' + k }, String(cnt(k)))))),
+          ...ORD_STATES.map(([k, lab]) => h('button', { 'data-act': 'orders-figure', class: 'bud-fig ord-fig st-' + k + (F.show === k ? ' on' : ''), 'data-show': k, onclick: () => { F.show = F.show === k ? 'all' : k; paint(); } }, h('span', null, t(lab)), h('strong', { class: 'num', id: 'ord-n-' + k }, String(cnt(k)))))),
         nSoon ? h('button', { class: 'ord-soon', id: 'ord-soon', onclick: () => { F.show = 'week'; paint(); } }, icon('problem'), t('{n} to order this week', { n: nSoon })) : null,
         viewer ? null : h('div', { class: 'ord-money note-muted' }, t('Total {a} · paid {b}', { a: fmtEuro(sum), b: fmtEuro(paid) }))));
       // filters
@@ -240,8 +240,8 @@ Object.assign(app, {
     const sub = [ordAmountText(L), L.store, L.rooms.map(r => r.name).join(', ')].filter(Boolean).join(' · ');
     const need = L.needBy ? h('small', { class: 'ord-need ' + late }, (late === 'late' ? t('Needed since {d}', { d: ordDay(L.needBy) }) : t('Needed by {d}', { d: ordDay(L.needBy) })) + (L.needFrom === 'step' ? ' · ' + L.stepInfo.s.name : '')) : null;
     const dates = ORD_DATED.filter(k => L.dates[k]).map(k => t((ORD_STATES.find(s => s[0] === k) || [])[1]) + ' ' + ordDay(L.dates[k]));
-    const btn = h('button', { class: 'ord-state st-' + st, 'data-k': st, disabled: viewer, 'aria-label': t('Status of {n}: {s}. Tap for the next.', { n: L.name, s: lab }), onclick: e => { e.stopPropagation(); this.orderWrite(L, rec => ordSetState(rec, ORD_NEXT[st], !!L.furn, today)); paint(); } }, lab);
-    const main = h('button', { class: 'ord-main', disabled: viewer, onclick: () => this.orderLineDialog(L).then(paint) },
+    const btn = h('button', { 'data-act': 'orders-status', class: 'ord-state st-' + st, 'data-k': st, disabled: viewer, 'aria-label': t('Status of {n}: {s}. Tap for the next.', { n: L.name, s: lab }), onclick: e => { e.stopPropagation(); this.orderWrite(L, rec => ordSetState(rec, ORD_NEXT[st], !!L.furn, today)); paint(); } }, lab);
+    const main = h('button', { 'data-act': 'orders-line', class: 'ord-main', disabled: viewer, onclick: () => this.orderLineDialog(L).then(paint) },
       h('span', { class: 'bud-l1' }, h('strong', null, L.color ? h('i', { class: 'ord-sw', style: { background: L.color } }) : null, L.name),
         sub ? h('small', null, sub) : null,
         need,
@@ -277,7 +277,7 @@ Object.assign(app, {
     const dateRow = h('div', { class: 'field-row three ord-dates' });
     const paintState = () => {
       seg.textContent = ''; dateRow.textContent = '';
-      for (const [k, lab] of ORD_STATES) seg.appendChild(h('button', { 'aria-pressed': String(state === k), 'data-k': k, onclick: () => { const r = { status: '', dates }; ordSetState(r, k, false, today); Object.keys(dates).forEach(x => delete dates[x]); Object.assign(dates, r.dates || {}); state = k; paintState(); } }, t(lab)));
+      for (const [k, lab] of ORD_STATES) seg.appendChild(h('button', { 'data-act': 'orders-line-status', 'aria-pressed': String(state === k), 'data-k': k, onclick: () => { const r = { status: '', dates }; ordSetState(r, k, false, today); Object.keys(dates).forEach(x => delete dates[x]); Object.assign(dates, r.dates || {}); state = k; paintState(); } }, t(lab)));
       for (const k of ORD_DATED) {
         const d = inp('ol-d-' + k, dates[k] || '', '', null, 'date');
         d.disabled = ORD_DATED.indexOf(k) > ORD_DATED.indexOf(state);

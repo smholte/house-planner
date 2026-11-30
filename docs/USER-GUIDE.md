@@ -134,7 +134,7 @@ the line itself for the shop, link, price, the amount (type one to keep it; **Us
 again), the task-board step it is needed for or a date of your own, and a note; **Leave out** takes it off the list.
 **Needed by** comes from that step's date on the task board. Pick **To order this week**, a shop or a room at the top;
 **Spreadsheet (.csv)** and **Print or save as PDF** (per shop, with boxes to tick).
-<!-- covers: btn:Status of {n}: {s}. Tap for the next. -->
+<!-- covers: [data-act=orders-figure], [data-act=orders-line-status], [data-act=orders-line], [data-act=orders-status] -->
 
 **Notes and documents.** **Add a note** pins a note to a spot (also in 3D) or to a room; add photos. **Documents** keeps the
 PDFs and pictures kept with the house: drawings, quotes, photos. **Sample boards** hold photos of finishes per room.

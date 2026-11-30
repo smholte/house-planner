@@ -503,7 +503,7 @@ Object.assign(app, {
     const counts = ptm => ptm ? PT_SAMPLES : RENDER_PASSES;
     const est = (ptm, n) => { const sp = (this.settings.renderSpeed || {})[ptm ? 'pt' : 'passes'], [W, H] = dims(); return sp ? sp * n * W * H / 1e6 : 0; };
     const twoRow = (label, items, cur0, onPick, cls) => h('div', { class: 'field' }, h('span', { class: 'flabel' }, label),
-      h('div', { class: 'seg wrap two ' + cls }, ...items.map(([k, main, sub]) => h('button', { 'aria-pressed': String(cur0 === k), 'data-k': k, disabled: running, onclick: () => onPick(k) }, h('span', null, main), sub ? h('small', null, sub) : null))));
+      h('div', { class: 'seg wrap two ' + cls }, ...items.map(([k, main, sub]) => h('button', { 'data-act': 'render-choice', 'aria-pressed': String(cur0 === k), 'data-k': k, disabled: running, onclick: () => onPick(k) }, h('span', null, main), sub ? h('small', null, sub) : null))));
     const resRow = h('div');
     const paintRes = () => {
       resRow.textContent = '';
@@ -573,7 +573,7 @@ Object.assign(app, {
     };
     const paintStrip = () => {
       strip.textContent = '';
-      results.forEach((R0, i) => strip.appendChild(h('button', { class: 'rn-th', 'aria-pressed': String(i === cur), disabled: running, onclick: () => { cur = i; showShot(); paintStrip(); paintActs(); }, title: R0.name },
+      results.forEach((R0, i) => strip.appendChild(h('button', { 'data-act': 'render-thumb', class: 'rn-th', 'aria-pressed': String(i === cur), disabled: running, onclick: () => { cur = i; showShot(); paintStrip(); paintActs(); }, title: R0.name },
         h('img', { src: R0.thumb || R0.url, alt: '' }), h('span', null, R0.name))));
     };
     const paintActs = () => {

@@ -268,9 +268,9 @@ const app = new (class App extends Emitter {
         h('strong', null, 'No projects on this device yet'),
         h('span', null, 'Start a new project, open the example, or import a house file someone sent you or the builder\'s IFC model.'),
         h('div', { class: 'actions' },
-          h('button', { class: 'btn primary', onclick: () => this.newProjectDialog() }, icon('plus'), 'New project'),
-          h('button', { class: 'btn', onclick: () => this.openExample() }, icon('home'), 'Example house'),
-          h('button', { class: 'btn', onclick: () => this.importFlow() }, icon('upload'), 'Import file'))));
+          h('button', { 'data-act': 'new-project', class: 'btn primary', onclick: () => this.newProjectDialog() }, icon('plus'), 'New project'),
+          h('button', { 'data-act': 'example-house', class: 'btn', onclick: () => this.openExample() }, icon('home'), 'Example house'),
+          h('button', { 'data-act': 'import-file', class: 'btn', onclick: () => this.importFlow() }, icon('upload'), 'Import file'))));
       return;
     }
     for (const p of list) el.appendChild(this.projectCard(p));
@@ -280,7 +280,7 @@ const app = new (class App extends Emitter {
     const plans = p.versions.filter(v => v.kind !== 'original' && v.status !== 'disabled');
     const active = getVersion(p, p.activeVersionId) || getOriginal(p);
     const open = () => this.openProject(p.id);
-    const more = h('button', { class: 'btn ghost icon sm', 'aria-label': 'More for ' + p.name }, icon('more'));
+    const more = h('button', { 'data-act': 'project-more', class: 'btn ghost icon sm', 'aria-label': 'More for ' + p.name }, icon('more'));
     more.onclick = () => UI.menu(more, [
       { label: 'Rename', icon: 'edit', fn: () => this.renameProject(p) },
       { label: 'Duplicate', icon: 'copy', fn: () => this.duplicateProject(p) },
@@ -289,7 +289,7 @@ const app = new (class App extends Emitter {
       { label: 'Move to trash', icon: 'trash', danger: true, fn: () => this.deleteProject(p) },
     ]);
     return h('article', { class: 'pcard' },
-      h('button', { class: 'pcard-thumb', onclick: open, 'aria-label': 'Open ' + p.name }, this.thumbnail(p, active)),
+      h('button', { 'data-act': 'project-thumb', class: 'pcard-thumb', onclick: open, 'aria-label': 'Open ' + p.name }, this.thumbnail(p, active)),
       h('div', { class: 'pcard-body' },
         h('div', { class: 'pcard-title', title: p.name }, p.name, p.viewer ? h('span', { class: 'badge viewer-badge' }, t('Viewer copy')) : null),
         h('div', { class: 'pcard-meta' },
@@ -299,8 +299,8 @@ const app = new (class App extends Emitter {
           h('span', null, t('Changed {when}', { when: fmtAgo(p.updated) }))),
           this.exportedLine(p),
         h('div', { class: 'pcard-actions' },
-          h('button', { class: 'btn primary sm', onclick: open }, 'Open'),
-          h('button', { class: 'btn sm', onclick: () => this.exportDialog(p) }, icon('share'), 'Export'),
+          h('button', { 'data-act': 'project-open', class: 'btn primary sm', onclick: open }, 'Open'),
+          h('button', { 'data-act': 'project-export', class: 'btn sm', onclick: () => this.exportDialog(p) }, icon('share'), 'Export'),
           more)));
   }
 
@@ -763,11 +763,11 @@ const app = new (class App extends Emitter {
     // the names in full, and short on phones (BG · 1e · 2e)
     const two = (long, short) => [h('span', { class: 'st-long' }, long), h('span', { class: 'st-short', 'aria-hidden': 'true' }, short)];
     for (const st of sortedStoreys(p)) {
-      tabs.appendChild(h('button', { 'aria-pressed': String(this.view.scope === 'storey' && this.view.storeyId === st.id), title: st.name, onclick: () => this.setScope('storey', st.id) }, ...two(st.name, shortStoreyName(st.name))));
+      tabs.appendChild(h('button', { 'data-act': 'storey-tab', 'aria-pressed': String(this.view.scope === 'storey' && this.view.storeyId === st.id), title: st.name, onclick: () => this.setScope('storey', st.id) }, ...two(st.name, shortStoreyName(st.name))));
     }
     tabs.appendChild(h('button', { 'aria-pressed': String(this.view.scope === 'side'), title: 'All storeys next to each other', onclick: () => this.setScope('side') }, icon('layers'), ...two('All storeys', t('All'))));
     tabs.appendChild(h('button', { 'aria-pressed': String(this.view.scope === 'house'), title: 'The whole house in 3D', onclick: () => this.setScope('house') }, icon('cube'), ...two('Whole house', t('House'))));
-    tabs.appendChild(h('button', { title: 'Storeys', 'aria-label': 'Edit storeys', onclick: () => this.storeysSheet() }, icon('edit')));
+    tabs.appendChild(h('button', { 'data-act': 'storeys-edit', title: 'Storeys', 'aria-label': 'Edit storeys', onclick: () => this.storeysSheet() }, icon('edit')));
     $('#btn-compare').setAttribute('aria-pressed', String(this.sideBySide));
     $('#btn-compare').classList.toggle('primary', this.sideBySide);
     $('#btn-swipe').setAttribute('aria-pressed', String(this.swipe));
@@ -935,17 +935,17 @@ const app = new (class App extends Emitter {
     if (edit2d) {
       for (const [id, label, key] of tools) {
         const disabled = !can && !['select', 'measure'].includes(id);
-        box.appendChild(h('button', { class: 'tool', 'aria-pressed': String(this.tool === id), 'data-tool': id, disabled, title: `${label} (${key})`, 'aria-label': label, onclick: () => this.setTool(id) }, icon(id), h('span', { class: 'tl' }, label), h('span', { class: 'key' }, key)));
+        box.appendChild(h('button', { 'data-act': 'tool-rail', class: 'tool', 'aria-pressed': String(this.tool === id), 'data-tool': id, disabled, title: `${label} (${key})`, 'aria-label': label, onclick: () => this.setTool(id) }, icon(id), h('span', { class: 'tl' }, label), h('span', { class: 'key' }, key)));
       }
     }
     rail.appendChild(box);
     const end = h('div', { class: 'rail-end' });
     if (edit2d) end.appendChild(h('div', { class: 'rail-sep' }));
-    end.appendChild(h('button', { class: 'tool compact', title: 'Undo (Ctrl+Z)', 'aria-label': 'Undo', disabled: !this.undoStack.length, onclick: () => this.undo() }, icon('undo'), h('span', { class: 'tl' }, 'Undo')));
-    end.appendChild(h('button', { class: 'tool compact', title: 'Redo (Ctrl+Shift+Z)', 'aria-label': 'Redo', disabled: !this.redoStack.length, onclick: () => this.redo() }, icon('redo'), h('span', { class: 'tl' }, 'Redo')));
+    end.appendChild(h('button', { 'data-act': 'undo-bar', class: 'tool compact', title: 'Undo (Ctrl+Z)', 'aria-label': 'Undo', disabled: !this.undoStack.length, onclick: () => this.undo() }, icon('undo'), h('span', { class: 'tl' }, 'Undo')));
+    end.appendChild(h('button', { 'data-act': 'redo-bar', class: 'tool compact', title: 'Redo (Ctrl+Shift+Z)', 'aria-label': 'Redo', disabled: !this.redoStack.length, onclick: () => this.redo() }, icon('redo'), h('span', { class: 'tl' }, 'Redo')));
     end.appendChild(this.historyButton());
     const isDiff = this.display === 'diff';
-    end.appendChild(h('button', { class: 'tool mobile-only', 'aria-pressed': String(this.inspOpen), 'aria-label': isDiff ? 'Changes' : 'Details', onclick: () => this.toggleInspector() }, icon(isDiff ? 'layers' : 'info'), h('span', { class: 'tl' }, isDiff ? 'Changes' : 'Details')));
+    end.appendChild(h('button', { 'data-act': 'inspector-toggle', class: 'tool mobile-only', 'aria-pressed': String(this.inspOpen), 'aria-label': isDiff ? 'Changes' : 'Details', onclick: () => this.toggleInspector() }, icon(isDiff ? 'layers' : 'info'), h('span', { class: 'tl' }, isDiff ? 'Changes' : 'Details')));
     rail.appendChild(end);
   }
 
@@ -1201,7 +1201,7 @@ const app = new (class App extends Emitter {
     const pane2d = this.panes.find(x => x.kind === '2d' && x.role === 'main');
     // picking points for a drawing
     if (this.picking) {
-      top.appendChild(h('div', { class: 'banner' }, h('span', null, this.picking.text), h('button', { class: 'btn ghost sm', onclick: () => this.cancelPicking() }, 'Cancel')));
+      top.appendChild(h('div', { class: 'banner' }, h('span', null, this.picking.text), h('button', { 'data-act': 'picking-cancel', class: 'btn ghost sm', onclick: () => this.cancelPicking() }, 'Cancel')));
       return;
     }
     // furnish and view mode: their own bar (layout, snap, walking …)
@@ -1209,8 +1209,8 @@ const app = new (class App extends Emitter {
     if (edit2d && shown.locked && this.mode === 'build') {
       top.appendChild(h('div', { class: 'banner' }, icon('lock'),
         h('span', null, shown.kind === 'original' ? 'The original is locked, so it stays as delivered.' : 'This version is locked.'),
-        shown.kind === 'original' && !this.planVersions().length ? h('button', { class: 'btn sm primary', onclick: () => this.setDisplay('plan') }, 'Make a planned version') : null,
-        h('button', { class: 'btn ghost sm', onclick: () => this.toggleLock(shown) }, icon('unlock'), 'Unlock')));
+        shown.kind === 'original' && !this.planVersions().length ? h('button', { 'data-act': 'make-planned-version', class: 'btn sm primary', onclick: () => this.setDisplay('plan') }, 'Make a planned version') : null,
+        h('button', { 'data-act': 'unlock-version', class: 'btn ghost sm', onclick: () => this.toggleLock(shown) }, icon('unlock'), 'Unlock')));
     }
     if (edit2d && this.tool !== 'select' && this.mode === 'build') { const to = this.toolOptions(pane2d && pane2d.view); const pc = this.pipChip(); if (pc) to.insertBefore(pc, to.firstChild); top.appendChild(to); }
     else if (edit2d && this.mode === 'build' && !shown.locked && this.canEdit()) top.appendChild(h('div', { class: 'modebar build-bar' }, this.pipChip(), this.multiBuildChip(),
@@ -1234,7 +1234,7 @@ const app = new (class App extends Emitter {
       lg.style.top = 'auto'; lg.style.bottom = this.view.dim === '2d' ? '40px' : '12px';
       host.appendChild(lg);
     } else if (this.display === 'diff' && !this.currentDiff) {
-      top.appendChild(h('div', { class: 'banner' }, h('span', null, 'This version is the one it is compared with. Pick another version to compare.'), h('button', { class: 'btn ghost sm', onclick: () => this.versionsSheet() }, 'Versions')));
+      top.appendChild(h('div', { class: 'banner' }, h('span', null, 'This version is the one it is compared with. Pick another version to compare.'), h('button', { 'data-act': 'compare-pick-other', class: 'btn ghost sm', onclick: () => this.versionsSheet() }, 'Versions')));
     }
     if (this.sideBySide) {
       const base = this.baseVersion();
@@ -1257,10 +1257,10 @@ const app = new (class App extends Emitter {
       }
     } else if (this.swipe) {
       // which two are compared stays in view while the slider is on
-      const pick = (mode, label) => h('button', { 'aria-pressed': String(this.display === mode), onclick: () => this.setDisplay(mode) }, label);
+      const pick = (mode, label) => h('button', { 'data-act': 'display-mode', 'aria-pressed': String(this.display === mode), onclick: () => this.setDisplay(mode) }, label);
       top.appendChild(h('div', { class: 'swipe-pick' }, h('span', { class: 'sp-k' }, icon('swipe'), h('span', { class: 'sp-t' }, 'Original vs')),
         h('div', { class: 'seg' }, pick('plan', 'Planned'), pick('diff', 'Changes')),
-        h('button', { class: 'btn ghost icon sm', 'aria-label': 'Close compare', title: 'Close compare', onclick: () => this.toggleSwipe() }, icon('close'))));
+        h('button', { 'data-act': 'compare-close', class: 'btn ghost icon sm', 'aria-label': 'Close compare', title: 'Close compare', onclick: () => this.toggleSwipe() }, icon('close'))));
       if (this.swipeEls) {
         const { left, right } = this.swipeEls;
         left.textContent = 'Original'; left.title = this.baseVersion().name;
@@ -1277,8 +1277,8 @@ const app = new (class App extends Emitter {
           h('h3', null, `Nothing on ${st.name} yet`),
           h('p', null, 'Load the builder\'s drawing for this storey (PDF or photo) and trace over it, or start drawing walls straight away.'),
           h('div', { class: 'row' },
-            shown.locked ? null : h('button', { class: 'btn primary', onclick: () => this.importDrawing(st.id) }, icon('image'), 'Load drawing'),
-            shown.locked ? null : h('button', { class: 'btn', onclick: () => this.setTool('wall') }, icon('wall'), 'Draw walls'))));
+            shown.locked ? null : h('button', { 'data-act': 'drawing-load-empty', class: 'btn primary', onclick: () => this.importDrawing(st.id) }, icon('image'), 'Load drawing'),
+            shown.locked ? null : h('button', { 'data-act': 'drawing-draw-walls', class: 'btn', onclick: () => this.setTool('wall') }, icon('wall'), 'Draw walls'))));
         this.panes[0].el.appendChild(box);
       }
     }
@@ -1314,7 +1314,7 @@ const app = new (class App extends Emitter {
     const t2 = tx;   // t is the tool's name here
     const o = this.toolOpts;
     const box = h('div', { class: 'toolopts' });
-    const chip = (label, pressed, fn) => h('button', { class: 'chip', 'aria-pressed': String(!!pressed), onclick: () => { fn(); this.renderStageOverlays(); } }, label);
+    const chip = (label, pressed, fn) => h('button', { 'data-act': 'stage-chip', class: 'chip', 'aria-pressed': String(!!pressed), onclick: () => { fn(); this.renderStageOverlays(); } }, label);
     const chain = view && view.chain;
     const t = this.tool;
     if (t === 'wall') {
@@ -1323,7 +1323,7 @@ const app = new (class App extends Emitter {
         box.appendChild(chip(label, Math.abs(o.wallT - mm / 1000) < 1e-6 && o.wallKind === kind, () => { o.wallT = mm / 1000; o.wallKind = kind; }));
       }
       box.appendChild(h('span', { class: 'hint' }, chain ? 'Tap the next corner. Tap the last point again to stop.' : 'Drag to draw a wall, or tap corner to corner.'));
-      if (chain) box.appendChild(h('button', { class: 'btn sm primary', onclick: () => view.finishChain() }, icon('check'), 'Done'));
+      if (chain) box.appendChild(h('button', { 'data-act': 'chain-done', class: 'btn sm primary', onclick: () => view.finishChain() }, icon('check'), 'Done'));
     } else if (t === 'door' || t === 'window' || t === 'opening') {
       const key = t === 'door' ? 'doorW' : t === 'window' ? 'winW' : 'gapW';
       const opts = t === 'door' ? [730, 830, 930, 1030] : t === 'window' ? [600, 900, 1200, 1800, 2400] : [800, 900, 1200, 2000];
@@ -1335,7 +1335,7 @@ const app = new (class App extends Emitter {
       box.appendChild(chip('Tap inside walls', o.roomMode === 'auto' && !chain, () => { o.roomMode = 'auto'; view && view.cancelChain(); }));
       box.appendChild(chip('Draw corners', o.roomMode === 'draw' || chain, () => { o.roomMode = 'draw'; }));
       box.appendChild(h('span', { class: 'hint' }, chain ? 'Tap each corner. Tap the first corner to close.' : o.roomMode === 'auto' ? 'Tap inside an area closed by walls.' : 'Tap each corner of the room.'));
-      if (chain) box.appendChild(h('button', { class: 'btn sm primary', disabled: chain.pts.length < 3, onclick: () => view.finishChain() }, icon('check'), 'Done'));
+      if (chain) box.appendChild(h('button', { 'data-act': 'chain-done-area', class: 'btn sm primary', disabled: chain.pts.length < 3, onclick: () => view.finishChain() }, icon('check'), 'Done'));
     } else if (t === 'install') {
       this.installOptions(box, chip);
     } else if (t === 'stair') {
@@ -1349,8 +1349,8 @@ const app = new (class App extends Emitter {
     } else if (t === 'measure') {
       this.measureOptions(box, view);
     }
-    if (chain) box.appendChild(h('button', { class: 'btn sm ghost', onclick: () => view.cancelChain() }, 'Cancel'));
-    box.appendChild(h('button', { class: 'btn sm ghost icon', 'aria-label': 'Back to select', title: 'Back to select (Esc)', onclick: () => this.setTool('select') }, icon('close')));
+    if (chain) box.appendChild(h('button', { 'data-act': 'chain-cancel', class: 'btn sm ghost', onclick: () => view.cancelChain() }, 'Cancel'));
+    box.appendChild(h('button', { 'data-act': 'back-to-select', class: 'btn sm ghost icon', 'aria-label': 'Back to select', title: 'Back to select (Esc)', onclick: () => this.setTool('select') }, icon('close')));
     return box;
   }
 

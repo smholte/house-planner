@@ -554,7 +554,7 @@ Object.assign(app, {
       sec.appendChild(h('div', { class: 'chips-row' }, h('button', { class: 'chip', id: 'f-pt-turn', disabled: ro, onclick: () => upd(x => { x.rot = ((x.rot || 0) + 90) % 360; }, { keepInspector: false }) }, icon('rotate'), t('Turn 90°'))));
     } else if (K.wall) {
       sec.appendChild(h('div', { class: 'field-row' }, this.mmField(t('Height above the floor'), 'f-pt-h', pt.h ?? K.h, val => upd(x => { x.h = clamp(val, 0.05, 3); }, { keepInspector: false }), { disabled: ro }), h('div')));
-      sec.appendChild(h('div', { class: 'chips-row' }, ...[[0.3, t('Low (300)')], [1.05, t('Switch (1050)')], [1.2, t('Above worktop (1200)')], [1.5, '1500'], [1.8, '1800'], [2.2, '2200']].map(([hh, lab]) => h('button', { class: 'chip', disabled: ro, 'aria-pressed': String(Math.abs((pt.h ?? K.h) - hh) < 0.001), onclick: () => upd(x => { x.h = hh; }, { keepInspector: false }) }, lab))));
+      sec.appendChild(h('div', { class: 'chips-row' }, ...[[0.3, t('Low (300)')], [1.05, t('Switch (1050)')], [1.2, t('Above worktop (1200)')], [1.5, '1500'], [1.8, '1800'], [2.2, '2200']].map(([hh, lab]) => h('button', { 'data-act': 'point-height', class: 'chip', disabled: ro, 'aria-pressed': String(Math.abs((pt.h ?? K.h) - hh) < 0.001), onclick: () => upd(x => { x.h = hh; }, { keepInspector: false }) }, lab))));
     } else sec.appendChild(h('p', { class: 'note-muted' }, t('On the ceiling ({h} mm).', { h: fmtMM(ptHeight(pt, plan, st)) })));
     const lab = h('input', { class: 'input', id: 'f-pt-label', value: pt.label || '', placeholder: t('e.g. TV wall, bed left, kitchen island'), disabled: ro, autocomplete: 'off' });
     lab.addEventListener('input', () => upd(x => { x.label = lab.value; }, { coalesce: 'ptl:' + pt.id }));
@@ -610,7 +610,7 @@ Object.assign(app, {
     if (pts.length) {
       sec.appendChild(h('div', { class: 'pt-counts' }, ...pointCounts(pts).map(c => h('span', { class: 'pt-chip pt-' + (PT_KINDS[c.kind] || {}).color }, countLabel(c)))));
       const list = h('div', { class: 'pt-list' });
-      for (const pt of pts) list.appendChild(h('button', { class: 'pt-row', onclick: () => this.select({ type: 'point', id: pt.id }) },
+      for (const pt of pts) list.appendChild(h('button', { 'data-act': 'point-row', class: 'pt-row', onclick: () => this.select({ type: 'point', id: pt.id }) },
         h('span', { class: 'pt-dot pt-' + ptKind(pt).color }), h('span', null, ptName(pt) + (pt.label ? ' · ' + pt.label : '')), h('span', { class: 'num' }, ptKind(pt).wall ? fmtMM(pt.h ?? ptKind(pt).h) : t('ceiling'))));
       sec.appendChild(list);
     } else sec.appendChild(h('p', { class: 'note-muted' }, t('No sockets, switches or light points yet. Use the Electrics tool (E) on the plan.')));
