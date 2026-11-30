@@ -107,14 +107,14 @@ Object.assign(app, {
       for (let j = 0; j < R.length; j++) {
         const before = j === R.length - 1 ? now : R[j + 1].s;
         const steps = R.length - j;
-        list.appendChild(h('button', { class: 'hist-row fwd', 'data-n': -steps, onclick: () => { close && close(null); this.historyJump(-steps); } },
+        list.appendChild(h('button', { 'data-act': 'history-row-forward', class: 'hist-row fwd', 'data-n': -steps, onclick: () => { close && close(null); this.historyJump(-steps); } },
           h('span', { class: 'hist-t' }, histClock(R[j].t)), h('span', { class: 'hist-d' }, this.historyName({ s: before, t: R[j].t, _k: R[j] }, R[j].s)), h('span', { class: 'hist-go' }, t('Redo to here'))));
       }
       list.appendChild(h('div', { class: 'hist-now', id: 'hist-now' }, t('Now')));
       for (let i = U.length - 1; i >= 0; i--) {
         const after = i === U.length - 1 ? now : U[i + 1].s;
         const steps = U.length - i;
-        list.appendChild(h('button', { class: 'hist-row', 'data-n': steps, onclick: () => { close && close(null); this.historyJump(steps); } },
+        list.appendChild(h('button', { 'data-act': 'history-row', class: 'hist-row', 'data-n': steps, onclick: () => { close && close(null); this.historyJump(steps); } },
           h('span', { class: 'hist-t' }, histClock(U[i].t)), h('span', { class: 'hist-d' }, this.historyName(U[i], after)), h('span', { class: 'hist-go' }, steps === 1 ? t('Undo this') : t('Back to before this ({n} steps)', { n: steps }))));
       }
       body.appendChild(list);

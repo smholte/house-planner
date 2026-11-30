@@ -205,7 +205,7 @@ Object.assign(app, {
     const forSel = h('select', { class: 'select', id: 'sb-f-for' }, ...SAMPLE_FOR.map(([k, l]) => h('option', { value: k, selected: forNow === k }, t(l))));
     let status = (x && x.status) || 'maybe';
     const stSeg = h('div', { class: 'seg', role: 'radiogroup', id: 'sb-f-status' });
-    const paintSt = () => { stSeg.textContent = ''; for (const [k, l] of SAMPLE_STATUS) stSeg.appendChild(h('button', { type: 'button', role: 'radio', 'data-st': k, 'aria-checked': String(status === k), 'aria-pressed': String(status === k), onclick: () => { status = k; paintSt(); } }, t(l))); };
+    const paintSt = () => { stSeg.textContent = ''; for (const [k, l] of SAMPLE_STATUS) stSeg.appendChild(h('button', { 'data-act': 'sample-status', type: 'button', role: 'radio', 'data-st': k, 'aria-checked': String(status === k), 'aria-pressed': String(status === k), onclick: () => { status = k; paintSt(); } }, t(l))); };
     paintSt();
     const inp = (id, v, ph0, type = 'text') => h('input', { class: 'input', id, value: v || '', placeholder: ph0, type, autocomplete: 'off' });
     const name = inp('sb-f-name', x && x.name, t('e.g. Mosa Terra Beige 30 × 60'));
@@ -474,7 +474,7 @@ Object.assign(app, {
         const list = samplesOf(p, r.id), chosen = list.filter(x => x.status === 'chosen').length;
         if (list.length) any = true;
         if (st !== lastSt && sortedStoreys(p).length > 1) { body.appendChild(h('div', { class: 'group-title' }, st.name)); lastSt = st; }
-        body.appendChild(h('button', { class: 'sb-room' + (list.length ? '' : ' empty'), 'data-room': r.id, onclick: async () => { await this.sampleBoard(r); paint(); } },
+        body.appendChild(h('button', { 'data-act': 'sample-room', class: 'sb-room' + (list.length ? '' : ' empty'), 'data-room': r.id, onclick: async () => { await this.sampleBoard(r); paint(); } },
           h('span', { class: 'sb-rname' }, r.name),
           h('span', { class: 'note-muted sb-rcount' }, list.length ? t('Samples: {n} · chosen: {c}', { n: list.length, c: chosen }) : t('no samples')),
           h('span', { class: 'sb-rthumbs' }, ...list.slice(0, 4).map(x => { const a = Assets.get(x.thumb) || Assets.get(x.photo); return a ? h('img', { src: a.url, alt: '' }) : null; }))));

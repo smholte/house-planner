@@ -60,7 +60,7 @@ Object.assign(app, {
       for (const d of docs) {
         const th = d.thumb && Assets.get(d.thumb);
         const links = sortedStoreys(p).filter(st => docPagesOf(d, st.id).length).map(st => st.name + ' · ' + docPagesOf(d, st.id).map(pg => t('p. {n}', { n: pg })).join(', '));
-        grid.appendChild(h('button', { class: 'doc-card', 'data-doc': d.id, title: d.name, onclick: () => { if (close) close(null); this.docViewer(d.id, null, { back: () => this.documentsSheet() }); } },
+        grid.appendChild(h('button', { 'data-act': 'doc-card', class: 'doc-card', 'data-doc': d.id, title: d.name, onclick: () => { if (close) close(null); this.docViewer(d.id, null, { back: () => this.documentsSheet() }); } },
           h('span', { class: 'doc-th' }, th ? h('img', { src: th.url, alt: '' }) : icon(d.type === 'pdf' ? 'doc' : 'image')),
           h('span', { class: 'doc-name', translate: 'no' }, d.name),
           h('span', { class: 'doc-meta' }, docMeta(d)),
@@ -196,7 +196,7 @@ Object.assign(app, {
     const stage = h('div', { class: 'dv-stage', id: 'dv-stage', tabindex: '0', 'aria-label': d.name }, sheet, h('div', { class: 'dv-wait', id: 'dv-wait', hidden: true }, h('span', { class: 'spinner' })));
     const pageLbl = h('span', { class: 'dv-page num', id: 'dv-page' });
     const zoomLbl = h('button', { class: 'btn ghost sm dv-zoom num', id: 'dv-zoom', title: t('Fit the page'), onclick: () => fit() });
-    const ib = (ic, label, fn, idv) => h('button', { class: 'btn ghost icon sm', title: label, 'aria-label': label, id: idv, onclick: fn }, icon(ic));
+    const ib = (ic, label, fn, idv) => h('button', { 'data-act': 'doc-viewer-action', class: 'btn ghost icon sm', title: label, 'aria-label': label, id: idv, onclick: fn }, icon(ic));
     const prev = ib('prev', t('Previous page'), () => go(S.page - 1), 'dv-prev'), next = ib('next', t('Next page'), () => go(S.page + 1), 'dv-next');
     const more = ib('more', t('More'), e => this.docMenu(e.currentTarget, d, S.page, { close: () => close(), refresh: () => { title.textContent = d.name; } }), 'dv-more');
     const title = h('b', { translate: 'no' }, d.name);
