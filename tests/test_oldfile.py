@@ -37,6 +37,11 @@ with sync_playwright() as p:
     pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
     pg.evaluate("() => { window.__hp.app.budgetSheet(); }"); pg.wait_for_timeout(600); pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
     pg.evaluate("() => { window.__hp.app.tasksSheet(); }"); pg.wait_for_timeout(600); pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
+    # (task 0063: the Orders list on a file from before it – nothing written until something is changed)
+    before = pg.evaluate("() => JSON.stringify([window.__hp.app.project.budget || null, window.__hp.app.project.furniture])")
+    pg.evaluate("() => { window.__hp.app.ordersSheet(); }"); pg.wait_for_selector('#ord-list')
+    check('orders work on the old file, and change nothing in it', pg.evaluate("() => document.querySelectorAll('.ord-line').length") > 0 and pg.evaluate("() => JSON.stringify([window.__hp.app.project.budget || null, window.__hp.app.project.furniture])") == before)
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
     # session 4: stairs, dimension lines, a façade window, drawings
     st = pg.evaluate("() => { const a = window.__hp.app, pl = a.shownVersion().plan; return Array.isArray(pl.stairs); }")
     check('the old file gets an empty list of stairs', st)
