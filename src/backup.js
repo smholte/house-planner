@@ -338,7 +338,7 @@ Object.assign(app, {
   backupSettings() {
     const s = this.settings;
     const remind = s.backupRemind ?? 7;
-    const seg = h('div', { class: 'seg', id: 'bk-remind' }, ...[[7, t('Every week')], [14, t('Every 2 weeks')], [0, t('Never')]].map(([v, l]) => h('button', { 'data-k': String(v), 'aria-pressed': String(remind === v), onclick: e => { Settings.set('backupRemind', v); for (const b of e.currentTarget.parentNode.children) b.setAttribute('aria-pressed', String(b === e.currentTarget)); } }, l)));
+    const seg = h('div', { class: 'seg', id: 'bk-remind' }, ...[[7, t('Every week')], [14, t('Every 2 weeks')], [0, t('Never')]].map(([v, l]) => h('button', { 'data-act': 'backup-remind-choice', 'data-k': String(v), 'aria-pressed': String(remind === v), onclick: e => { Settings.set('backupRemind', v); for (const b of e.currentTarget.parentNode.children) b.setAttribute('aria-pressed', String(b === e.currentTarget)); } }, l)));
     const box = h('div', { style: { display: 'grid', gap: '10px' } });
     const folderPart = this.folderPanel();
     box.append(

@@ -3,7 +3,7 @@
  "files": {
   "test_backup.py": 22,
   "test_budget.py": 21,
-  "test_ci_checks.py": 26,
+  "test_ci_checks.py": 29,
   "test_cover_fitout_board.py": 26,
   "test_cover_fitout_docs.py": 20,
   "test_cover_fitout_finish.py": 14,
@@ -93,7 +93,7 @@
   "test_tasks.py": 18,
   "test_tiles3d.py": 23,
   "test_tilestart.py": 56,
-  "test_toolbox.py": 71,
+  "test_toolbox.py": 90,
   "test_tour.py": 12,
   "test_view3d.py": 15,
   "test_viewer.py": 17,

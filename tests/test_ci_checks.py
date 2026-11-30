@@ -84,6 +84,13 @@ bad = ui_inventory.check(copy)
 check('guard: a new menu entry with no test fails (menu:<its text>)', len(bad) == 1 and 'menu:Zz entry…' in bad[0], bad)
 open(os.path.join(copy, 'tests', 'test_zz.py'), 'w').write("pg.click('.menu .mi:has-text(\"Zz entry\")')\n")
 check('guard: … pressed by its text: passes', ui_inventory.check(copy) == [])
+# a button whose text is made at run time names its group (task 0059): one action per group, none left without a name
+open(APP, 'w', encoding='utf-8').write(src + "\nconst __z = (k, lab) => h('button', { 'data-act': 'zz-group', onclick: () => k }, lab);\n")
+bad = ui_inventory.check(copy)
+check('guard: a segment button with a data-act group name is an action ([data-act=zz-group]) that needs a test', len(bad) == 1 and '[data-act=zz-group]' in bad[0], bad)
+open(APP, 'w', encoding='utf-8').write(src + "\nconst __w = (k, lab) => h('button', { onclick: () => k }, lab);\n")
+check('guard: … a segment button with no name at all is listed as loose', len(ui_inventory.scan(copy)[1]) == 1)
+check('the app has no button left without a stable id (0059)', not ui_inventory.load_features().get('no_stable_id'), list(ui_inventory.load_features().get('no_stable_id', {}))[:3])
 shutil.rmtree(copy, ignore_errors=True)
 
 # the precheck runs the guard and the counts (no browser, a few seconds)
