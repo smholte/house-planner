@@ -5,7 +5,7 @@ last in view for that room (a new room at the top). PC light and phone dark (chi
 sideways)."""
 from common import *
 
-KEYS = ['floor', 'walls', 'ceiling', 'electrics', 'heating', 'qty', 'diary', 'notes']
+KEYS = ['floor', 'walls', 'ceiling', 'electrics', 'heating', 'samples', 'qty', 'diary', 'notes']
 ROOM = "(name) => window.__hp.app.shownVersion().plan.rooms.find(r => r.name === name && r.storey === window.__hp.app.view.storeyId)"
 # how far the section's top is from the bottom of the sticky head, and which chip is marked
 WHERE = """(key) => { const el = document.querySelector('#inspector'), head = el.querySelector('.insp-head');

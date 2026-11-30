@@ -134,6 +134,12 @@ The modules of the owner's own house (its plot, neighbourhood, documents …) ar
     src/tasks.js     task board: project.tasks {phases [{id, name, steps [{id, name, who}]}] (default = the work
                      schedule), cells {'roomId|stepId': {s todo | doing | done | skip, who, date, note}}};
                      roomProgress(), colorBy 'progress' on the plan
+    src/samples.js   sample board per room (task 0065): project.samples [{id, room, for floor | walls | tiles | ceiling |
+                     kitchen | other, name, code, shop, link, note, price, status chosen | maybe | no, photo, thumb}]
+                     and project.samplePics [{room, asset (≤ 640 px JPEG), at, versionId}] – house-level like the wall
+                     photos (shrinkWallPhoto / pickWallPhotos); appFinishOf() = the room's finish in the app; the
+                     board dialog, the form, the full-screen viewer, the 3D picture (a hidden mini View3D, camera in a
+                     corner), the board drawn on a canvas (picture, PDF pages), the overview (Fit-out → Sample boards)
     src/edit.js      drawing and editing (session 4): rooms follow the walls (roomAnchors / followRooms around a wall
                      change; settings.roomFollow), dimension chains (dimChain: wall length, openings and the gaps between;
                      tap a number → <input class="dim-input"> → app.applyDim), several at once (selection {type: 'multi',

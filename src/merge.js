@@ -101,6 +101,8 @@ function mergeChanges(mine, theirs) {
   lists(t('Saved views'), mine.viewpoints, theirs.viewpoints, x => x.name || t('View'), m => (m.viewpoints = m.viewpoints || []), pNewer);
   lists(t('Documents'), mine.docs, theirs.docs, x => x.name || t('Document'), m => (m.docs = m.docs || []), pNewer);
   lists(t('Photos of the bare walls'), mine.wallPhotos, theirs.wallPhotos, x => fmtDate(x.date, false) + (x.text ? ' · ' + x.text : ''), m => (m.wallPhotos = m.wallPhotos || []), pNewer);
+  lists(t('Samples'), mine.samples, theirs.samples, x => (x.name || t('Sample')) + (x.code ? ' · ' + x.code : ''), m => (m.samples = m.samples || []), pNewer);
+  lists(t('3D pictures of the sample boards'), mine.samplePics, theirs.samplePics, x => fmtDate(x.at, false) + (x.versionName ? ' · ' + x.versionName : ''), m => (m.samplePics = m.samplePics || []), pNewer);
   lists(t('Walking routes'), mine.walk && mine.walk.routes, theirs.walk && theirs.walk.routes, x => x.name || t('Route'), m => { m.walk = m.walk || { nodes: [], edges: [], routes: [] }; return m.walk.routes; }, pNewer);
   for (const key of ['images', 'models']) for (const [id, x] of Object.entries(theirs[key] || {})) {
     const y = (mine[key] || {})[id];
