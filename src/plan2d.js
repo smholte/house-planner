@@ -111,6 +111,9 @@ class PlanView extends Emitter {
     const old = this.insets || { top: 0, bottom: 0 };
     this.insets = { top, bottom };
     if (!shift || !this.W) return;
+    // Home view still gliding (tapped in a phone menu that then closes): glide to the home view with the new insets
+    // instead of panning – the pan stopped the glide and the drawing stayed where it was (task 0063, slow phones)
+    if (this._fitting && this._fitting.id === this._animId) { this.fit(this._fitting.pad, true); return; }
     let dy = ((top - bottom) - (old.top - old.bottom)) / 2;
     if (focus) {
       const c = this.toScreen([(focus.minX + focus.maxX) / 2, (focus.minY + focus.maxY) / 2])[1] + dy;
@@ -172,6 +175,7 @@ class PlanView extends Emitter {
     const to = { s: sc, tx: (this.W - bb.w * sc) / 2 - bb.minX * sc, ty: padTop + (H - bb.h * sc) / 2 - bb.minY * sc + (this.spec.entries.length > 1 ? 24 : 0) };
     const id = ++this._animId;
     if (!animate) { Object.assign(this.cam, to); this.applyCam(); return; }
+    this._fitting = { id, pad };   // (a menu closing while this glides: setInsets glides here again, task 0063)
     // glide: move the world point at the middle of the screen and zoom geometrically
     const mid = [this.W / 2, this.H / 2], from = { ...this.cam };
     const c0 = [(mid[0] - from.tx) / from.s, (mid[1] - from.ty) / from.s], c1 = [(mid[0] - to.tx) / to.s, (mid[1] - to.ty) / to.s];
@@ -183,7 +187,7 @@ class PlanView extends Emitter {
       const s = from.s * Math.pow(to.s / from.s, k), c = V.lerp(c0, c1, k);
       Object.assign(this.cam, k >= 1 ? to : { s, tx: mid[0] - c[0] * s, ty: mid[1] - c[1] * s });
       this.applyCam();
-      if (k < 1) requestAnimationFrame(step);
+      if (k < 1) requestAnimationFrame(step); else if (this._fitting && this._fitting.id === id) this._fitting = null;
     };
     requestAnimationFrame(step);
   }
