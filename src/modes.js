@@ -38,6 +38,7 @@ Object.assign(app, {
       btn('add', t('Add furniture'), 'catalog', () => this.catalogSheet(), null, { short: t('Add'), key: 'A', disabled: !can });
       btn('sets', t('Furniture sets'), 'group', () => this.setsSheet(), null, { short: t('Sets'), disabled: !can });
       btn('shop', t('Shopping list'), 'cart', () => this.shoppingSheet(), null, { short: t('Shopping') });
+      btn('measure', t('Measure on the plan'), 'measure', () => this.setTool(this.tool === 'measure' ? 'select' : 'measure'), this.tool === 'measure', { short: t('Measure'), key: 'M' });
       btn('space', t('Check space'), 'space', () => this.runSpaceCheck(), !!(this.spaceCheck && this.spaceCheck.shown), { short: t('Check') });
     } else {
       btn('select', t('Look and select'), 'select', () => this.setTool('select'), this.tool === 'select', { short: t('Select'), key: 'V' });
@@ -62,9 +63,9 @@ Object.assign(app, {
   },
 
   setModeTool(tl, silent) {
-    const ok = this.mode === 'furnish' ? ['select'] : ['select', 'note', 'path', 'measure'];
+    const ok = this.mode === 'furnish' ? ['select', 'measure'] : ['select', 'note', 'path', 'measure'];
     if (!ok.includes(tl)) tl = 'select';
-    const needs2d = tl === 'path';
+    const needs2d = tl === 'path' || (tl === 'measure' && this.mode === 'furnish');
     if (needs2d && !silent && (this.view.dim !== '2d' || this.view.scope !== 'storey')) {
       if (this.walking) this.stopWalk(true);
       this.view.dim = '2d'; if (this.view.scope !== 'storey') this.view.scope = 'storey';
@@ -91,6 +92,16 @@ Object.assign(app, {
     const layBtn = h('button', { class: 'btn sm layout-pill', title: t('Furniture layout'), onclick: e => this.layoutMenu(e.currentTarget) }, icon('sofa'), h('span', { class: 'lp-name' }, lay ? lay.name : '—'), icon('chevron'));
     if (furn && this.comparing) { top.appendChild(this.furnCompareBar()); return; }
     bar.appendChild(layBtn);
+    if (this.tool === 'measure' && this.view.dim !== '3d') {
+      // Measure on the plan (Furnish and View): two points or free space, Keep, Clear
+      const box = h('div', { class: 'toolopts m2-bar' });
+      const pane = (this.panes || []).find(x => x.kind === '2d');
+      this.measureOptions(box, pane && pane.view);
+      box.appendChild(h('button', { class: 'btn sm ghost icon', id: 'm2-close', 'aria-label': t('Back to select'), title: t('Back to select (Esc)'), onclick: () => this.setTool('select') }, icon('close')));
+      bar.appendChild(box);
+      top.appendChild(bar);
+      return;
+    }
     if (furn) {
       const s = this.settings;
       bar.appendChild(h('button', { class: 'chip', 'aria-pressed': String(s.furnSnap !== false), title: t('Pieces snap against walls and each other'), onclick: () => { Settings.set('furnSnap', s.furnSnap === false); this.renderStageOverlays(); } }, icon('magnet'), h('span', { class: 'hide-xs' }, t('Snap'))));
@@ -220,6 +231,8 @@ Object.assign(app, {
     const k = e.key, mod = e.ctrlKey || e.metaKey;
     if (this.mode === 'furnish') {
       const sel = this.selection && this.selection.type === 'furn' ? this.selection : null;
+      if (k === 'Escape' && view2d && view2d.measure) { view2d.cancelChain(); this.renderStageOverlays(); return true; }
+      if (k === 'Escape' && this.tool !== 'select') { this.setTool('select'); return true; }
       if (k === 'Escape') { if (this.multiSel) { this.multiSel = false; this.renderStageOverlays(); } if (sel) this.select(null); return true; }
       if (sel && (k === 'Delete' || k === 'Backspace')) { e.preventDefault(); this.deleteFurniture(sel.ids); return true; }
       if (sel && mod && (k === 'd' || k === 'D')) { e.preventDefault(); this.duplicateFurniture(sel.ids); return true; }
@@ -233,6 +246,7 @@ Object.assign(app, {
       }
       if (k === 'a' || k === 'A') { this.catalogSheet(); return true; }
       if (k === 'v' || k === 'V') { this.setTool('select'); return true; }
+      if (k === 'm' || k === 'M') { this.setTool(this.tool === 'measure' ? 'select' : 'measure'); return true; }
       if (k === 'f' || k === 'F') { this.fitViews(); return true; }
       return true;
     }
