@@ -92,6 +92,8 @@ Object.assign(app, {
     if (!o.drawings) c.underlays = {};
     // what things cost stays at home, and so do the documents (quotes, drawings with your name)
     delete c.budget;
+    // (task 0063: … and so do the furniture's prices – the viewer sees the orders' states and dates, never what they cost)
+    for (const l of c.furniture.layouts) for (const f of l.items) if (f.shop) { delete f.shop.price; delete f.shop.paid; }
     // the sample boards go along, without what the samples cost (task 0065)
     // (only the rooms in the copy, and no name of a version left out)
     const roomsIn = new Set(c.versions.flatMap(v => v.plan.rooms.map(r => r.id)));

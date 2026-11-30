@@ -860,6 +860,17 @@
    },
    "note": "task 0042 (local web session; GitHub: ~2 min)"
   },
+  "test_orders.py": {
+   "seconds": 40.0,
+   "ok": true,
+   "checks": 53,
+   "made_up": {
+    "seconds": 34.0,
+    "ok": true,
+    "checks": 53
+   },
+   "set": "public"
+  },
   "test_trades.py": {
    "seconds": 37.0,
    "ok": true,

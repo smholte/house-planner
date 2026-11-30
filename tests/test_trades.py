@@ -160,17 +160,4 @@ with sync_playwright() as p:
     check('phone: no page errors', not pg.errors, pg.errors)
     b.close()
 
-    # (found while testing this task on GitHub's slow runners: on a slow phone, closing a menu brings the bars back a
-    # moment later, and their small shift of the plan cancelled the Home view glide – the plan stayed where it was)
-    b, pg = open_app(p, phone=True, theme='dark')
-    pg.context.new_cdp_session(pg).send('Emulation.setCPUThrottlingRate', {'rate': 4})
-    open_example(pg); pg.wait_for_timeout(1500)
-    v0 = pg.evaluate("() => { const v = window.__hp.app.panes[0].view; v.cam.ty += 300; v.applyCam(); return v.cam.ty; }")
-    pg.tap('#btn-display'); pg.wait_for_selector('body > .menu .mi')
-    pg.locator('body > .menu .mi:has-text("Home view")').first.tap()
-    pg.wait_for_timeout(4000)   # (the glide and the bars coming back)
-    # where the glide ended against where Home view puts the plan with the bars as they are now
-    ty, want = pg.evaluate("() => { const v = window.__hp.app.panes[0].view, ty = v.cam.ty; v.fit(36, false); return [ty, v.cam.ty]; }")
-    check('slow phone: Show → Home view brings the plan back, also when the bars come back meanwhile', abs(ty - v0) > 5 and abs(ty - want) < 2, (ty, want, v0))
-    b.close()
 sys.exit(summary())

@@ -1081,6 +1081,40 @@ button.bud-line:hover { background: var(--surface-2); }
 .bud-amt { display: grid; justify-items: end; font-weight: 600; white-space: nowrap; }
 .bud-amt small.st-paid { color: var(--ok); }
 .bud-edit { display: grid; gap: 10px; }
+/* Orders (task 0063): one line per thing to buy, the status one tap on the left (44 px on a phone) */
+.ord-figs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+button.ord-fig { border: 1px solid transparent; background: none; text-align: left; padding: 4px 6px; border-radius: 6px; font: inherit; color: inherit; min-height: 44px; }
+button.ord-fig.on { border-color: var(--accent); background: var(--accent-soft); }
+.ord-soon { display: flex; gap: 6px; align-items: center; border: 0; background: color-mix(in srgb, var(--demo) 22%, transparent); color: inherit; font: inherit; font-weight: 600; padding: 8px 10px; border-radius: var(--r); text-align: left; min-height: 44px; }
+.ord-money { margin: 0; font-size: 13px; }
+.ord-filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ord-filters .select { width: auto; max-width: 220px; height: 36px; }
+.ord-ver { margin-left: auto; font-size: 12.5px; }
+.ord-line { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 8px; align-items: center; padding: 5px 2px; border-bottom: 1px solid var(--line); }
+.ord-line.idea { opacity: .65; }
+.ord-line.soon { box-shadow: inset 3px 0 0 var(--demo); }
+.ord-line.late { box-shadow: inset 3px 0 0 var(--danger); }
+.ord-state { min-height: 44px; border-radius: 22px; border: 1.5px solid var(--line); background: var(--surface-2); color: var(--ink); font: inherit; font-size: 12.5px; font-weight: 650; padding: 0 8px; }
+.ord-state.st-ordered { border-color: var(--changed); color: var(--changed); background: color-mix(in srgb, var(--changed) 12%, transparent); }
+.ord-state.st-delivered { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.ord-state.st-paid { border-color: var(--ok); color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, transparent); }
+.ord-state:disabled { opacity: 1; cursor: default; }
+.ord-main { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; border: 0; background: none; text-align: left; padding: 4px; border-radius: 4px; font: inherit; color: inherit; min-height: 44px; }
+button.ord-main:hover:not(:disabled) { background: var(--surface-2); }
+.ord-main .bud-l1 small { white-space: normal; }
+.ord-sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; border: 1px solid var(--line); vertical-align: 0; }
+.ord-need { font-weight: 600; }
+.ord-need.soon { color: color-mix(in srgb, var(--demo) 70%, var(--ink)); }
+.ord-need.late { color: var(--danger); }
+.ord-diff { color: var(--changed) !important; font-weight: 600; }
+.ord-dates .input { min-width: 0; }
+@media (max-width: 600px) {
+  .ord-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ord-line { grid-template-columns: 92px minmax(0, 1fr); }
+  .ord-filters .select { flex: 1 1 40%; max-width: none; }
+  .ord-ver { margin-left: 0; }
+  .ord-dates { grid-template-columns: 1fr; }
+}
 .bi-photo { display: flex; gap: 10px; align-items: center; }
 .bi-photo img { width: 72px; height: 72px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); }
 .bi-mat { display: flex; gap: 6px; align-items: center; }
