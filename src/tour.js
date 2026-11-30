@@ -248,7 +248,7 @@ Object.assign(app, {
         h('button', { class: 'btn sm ghost icon', 'aria-label': t('Previous stop'), title: t('Previous stop'), disabled: T.i <= 0, onclick: () => { w.tourStep(-1); } }, icon('prev')),
         T.phase === 'end'
           ? h('button', { class: 'btn sm', onclick: () => w.startTour(T.route, 0) }, icon('restore'), t('Again'))
-          : h('button', { class: 'btn sm ghost icon', 'aria-label': T.playing ? t('Pause') : t('Play'), title: T.playing ? t('Pause') : t('Play'), onclick: () => { T.playing = !T.playing; this.renderTourCard(); } }, icon(T.playing ? 'pause' : 'play')),
+          : h('button', { 'data-act': 'tour-play', class: 'btn sm ghost icon', 'aria-label': T.playing ? t('Pause') : t('Play'), title: T.playing ? t('Pause') : t('Play'), onclick: () => { T.playing = !T.playing; this.renderTourCard(); } }, icon(T.playing ? 'pause' : 'play')),
         h('button', { class: 'btn sm ghost icon', 'aria-label': t('Next stop'), title: t('Next stop'), disabled: T.phase === 'end', onclick: () => { w.tourStep(1); } }, icon('next')),
         h('button', { class: 'btn sm ghost icon', 'aria-label': t('Stop the route'), title: t('Stop the route'), onclick: () => this.stopTour() }, icon('close'))));
   },
@@ -296,7 +296,7 @@ Object.assign(app, {
     for (const r of R) {
       const on = cur && cur.id === r.id;
       const row = h('div', { class: 'route-row' + (on ? ' on' : '') },
-        h('button', { class: 'route-name', onclick: () => { this.routeId = on ? null : r.id; this.renderInspector(); } }, icon('flag'), h('span', null, r.name), h('span', { class: 'note-muted num' }, ' · ' + t('{n} stops', { n: r.stops.length }))),
+        h('button', { 'data-act': 'tour-route', class: 'route-name', onclick: () => { this.routeId = on ? null : r.id; this.renderInspector(); } }, icon('flag'), h('span', null, r.name), h('span', { class: 'note-muted num' }, ' · ' + t('{n} stops', { n: r.stops.length }))),
         h('button', { class: 'btn sm', onclick: () => this.playRoute(r.id) }, icon('play'), t('Play')),
         this.canRecord() ? h('button', { class: 'btn sm ghost icon', title: t('Play and record as a video'), 'aria-label': t('Play and record as a video'), onclick: () => this.playRoute(r.id, { record: true }) }, icon('record', 'rec-ic')) : null);
       sec.appendChild(row);

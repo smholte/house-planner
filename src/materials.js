@@ -364,14 +364,14 @@ Object.assign(app, {
     box.appendChild(this.segRow(t('Laid as'), FLOOR_PATTERNS[F.kind], F.pattern, k => set({ pattern: k, ...(F.kind === 'wood' ? { l: null, w: null } : {}) }), ro, 'floor-pat'));
     if (F.kind === 'tile') {
       box.appendChild(h('div', { class: 'field' }, h('span', { class: 'flabel' }, t('Tile size')),
-        h('div', { class: 'chips floor-sizes' }, ...FLOOR_TILE_SIZES.map(([l, w]) => h('button', { class: 'chip', 'data-k': fmtMM(l) + 'x' + fmtMM(w), disabled: ro, 'aria-pressed': String(Math.abs(F.l - l) < 1e-4 && Math.abs(F.w - w) < 1e-4), onclick: () => set({ l, w }) }, fmtMM(l / 10) + ' × ' + fmtMM(w / 10))))));
+        h('div', { class: 'chips floor-sizes' }, ...FLOOR_TILE_SIZES.map(([l, w]) => h('button', { 'data-act': 'floor-tile-size', class: 'chip', 'data-k': fmtMM(l) + 'x' + fmtMM(w), disabled: ro, 'aria-pressed': String(Math.abs(F.l - l) < 1e-4 && Math.abs(F.w - w) < 1e-4), onclick: () => set({ l, w }) }, fmtMM(l / 10) + ' × ' + fmtMM(w / 10))))));
     }
     box.appendChild(h('div', { class: 'field-row' },
       this.mmField(F.kind === 'wood' ? t('Plank length') : t('Tile length'), 'f-floor-l', F.l, v => set({ l: clamp(v, 0.05, 3), w: F.w }), { disabled: ro }),
       this.mmField(F.kind === 'wood' ? t('Plank width') : t('Tile width'), 'f-floor-w', F.w, v => set({ w: clamp(v, 0.03, 1.5), l: F.l }), { disabled: ro })));
     box.appendChild(this.segRow(t('Direction'), [['0', '↔ ' + t('Left–right')], ['90', '↕ ' + t('Top–bottom')]], String(F.dir), k => set({ dir: +k || null }), ro, 'floor-dir'));
     if (F.kind === 'wood') box.appendChild(h('div', { class: 'field' }, h('span', { class: 'flabel' }, t('Wood tone')),
-      h('div', { class: 'chips wood-tones' }, ...WOOD_TONES.map(([name, c]) => h('button', { class: 'chip tone', disabled: ro, 'aria-pressed': String((r.floor.color || '').toLowerCase() === c.toLowerCase()), onclick: () => set({ color: c }) }, h('span', { class: 'tone-dot', style: { background: c } }), t(name))))));
+      h('div', { class: 'chips wood-tones' }, ...WOOD_TONES.map(([name, c]) => h('button', { 'data-act': 'floor-wood-tone', class: 'chip tone', disabled: ro, 'aria-pressed': String((r.floor.color || '').toLowerCase() === c.toLowerCase()), onclick: () => set({ color: c }) }, h('span', { class: 'tone-dot', style: { background: c } }), t(name))))));
     // floor tiles: the cuts at the sides of the room, slivers, and where the tiles start (task 0036)
     const lay = F.kind === 'tile' ? floorTileLayout(this.shownVersion().plan, r) : null;
     if (lay) {

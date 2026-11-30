@@ -77,7 +77,7 @@ Object.assign(app, {
     el.appendChild(h('div', { class: 'insp-head' },
       h('div', { style: { minWidth: 0, flex: 1 } }, kind ? h('div', { class: 'kind' }, kind) : null, h('h3', null, title)),
       extra || null,
-      h('button', { class: 'btn ghost icon sm insp-close', 'aria-label': 'Close details', onclick: () => { if (this.selection) this.select(null); this.toggleInspector(false); } }, icon('close'))));
+      h('button', { 'data-act': 'inspector-close', class: 'btn ghost icon sm insp-close', 'aria-label': 'Close details', onclick: () => { if (this.selection) this.select(null); this.toggleInspector(false); } }, icon('close'))));
   },
 
   /** number field in millimetres bound to a value in metres */
@@ -108,7 +108,7 @@ Object.assign(app, {
       this.mmField('Height', 'f-wall-h', w.h, v => this.mutate(plan => { plan.walls.find(x => x.id === w.id).h = v; }), { allowEmpty: true, placeholder: fmtMM(w.top && w.top.length > 1 ? wallTopMax(w) : (st ? st.wallHeight : DEFAULTS.wallHeight)), disabled: ro }),
       h('div', { class: 'field' }, h('span', { class: 'flabel' }, 'Type'),
         h('div', { class: 'seg' },
-          ...[['interior', 'Inner'], ['exterior', 'Outer'], ['insulation', 'Insulation']].map(([k, lab]) => h('button', { 'aria-pressed': String(w.kind === k), disabled: ro, onclick: () => this.mutate(plan => { plan.walls.find(x => x.id === w.id).kind = k; }) }, lab))))));
+          ...[['interior', 'Inner'], ['exterior', 'Outer'], ['insulation', 'Insulation']].map(([k, lab]) => h('button', { 'data-act': 'wall-kind', 'aria-pressed': String(w.kind === k), disabled: ro, onclick: () => this.mutate(plan => { plan.walls.find(x => x.id === w.id).kind = k; }) }, lab))))));
     if (w.ifc) sec.appendChild(h('p', { class: 'note-muted' }, 'From the IFC model: ' + w.ifc.replace(/^Basic Wall:/, '')));
     if (w.from) sec.appendChild(h('p', { class: 'note-muted' }, t('From the drawing: {d}', { d: w.from })));
     // load-bearing: from the builder's IFC (Pset_WallCommon.LoadBearing) or set here
@@ -120,8 +120,8 @@ Object.assign(app, {
     this.wallFinishSection(el, w);
     if (!ro) el.appendChild(h('div', { class: 'insp-sec' },
       h('div', { class: 'actions' },
-        h('button', { class: 'btn sm', onclick: () => this.mutate(plan => { const ww = plan.walls.find(x => x.id === w.id); const w2 = splitWall(plan, ww, wallLen(ww) / 2); if (w2) setTimeout(() => this.toast('Split in two. Select one half to remove it.'), 0); }) }, icon('scissors'), 'Split in half'),
-        h('button', { class: 'btn sm danger', onclick: () => this.deleteSelection() }, icon('trash'), 'Delete wall')),
+        h('button', { 'data-act': 'wall-split', class: 'btn sm', onclick: () => this.mutate(plan => { const ww = plan.walls.find(x => x.id === w.id); const w2 = splitWall(plan, ww, wallLen(ww) / 2); if (w2) setTimeout(() => this.toast('Split in two. Select one half to remove it.'), 0); }) }, icon('scissors'), 'Split in half'),
+        h('button', { 'data-act': 'wall-delete', class: 'btn sm danger', onclick: () => this.deleteSelection() }, icon('trash'), 'Delete wall')),
       h('p', { class: 'note-muted' }, 'Drag the wall to move it; connected walls follow. Drag a round handle to move an end.')));
   },
 
@@ -135,7 +135,7 @@ Object.assign(app, {
     const upd = fn => this.mutate(pl => withAssembly(pl, op.id, () => { const o = pl.openings.find(x => x.id === op.id); const ww = pl.walls.find(x => x.id === o.wall); fn(o, ww); const LL = wallLen(ww); o.w = Math.min(o.w, LL); o.pos = clamp(o.pos, o.w / 2, LL - o.w / 2); }));
     const sec = h('div', { class: 'insp-sec' });
     sec.appendChild(h('div', { class: 'field' }, h('span', { class: 'flabel' }, 'Kind'),
-      h('div', { class: 'seg' }, ...['door', 'window', 'opening'].map(k => h('button', { 'aria-pressed': String(op.kind === k), disabled: ro, onclick: () => upd(o => { o.kind = k; delete o.style; if (k !== 'door') delete o.leaves; if (k === 'window') { o.sill = o.sill || DEFAULTS.winSill; o.h = Math.min(o.h, DEFAULTS.winH); } else { o.sill = 0; o.h = DEFAULTS.doorH; } }) }, names[k])))));
+      h('div', { class: 'seg' }, ...['door', 'window', 'opening'].map(k => h('button', { 'data-act': 'opening-kind', 'aria-pressed': String(op.kind === k), disabled: ro, onclick: () => upd(o => { o.kind = k; delete o.style; if (k !== 'door') delete o.leaves; if (k === 'window') { o.sill = o.sill || DEFAULTS.winSill; o.h = Math.min(o.h, DEFAULTS.winH); } else { o.sill = 0; o.h = DEFAULTS.doorH; } }) }, names[k])))));
     const typeRow = this.openingTypeRow(op, ro, upd);
     if (typeRow) sec.appendChild(typeRow);
     sec.appendChild(h('div', { class: 'field-row' },
@@ -146,13 +146,13 @@ Object.assign(app, {
       this.mmField('Centre from wall start', 'f-op-pos', op.pos, v => upd(o => { o.pos = v; }), { disabled: ro })));
     if (op.kind === 'door') sec.appendChild(h('div', { class: 'actions' },
       h('button', { class: 'btn sm', onclick: () => this.setDoorClosed(op.id, !this.isDoorClosed(op.id)) }, icon('door'), this.isDoorClosed(op.id) ? t('Open door') : t('Close door')),
-      h('button', { class: 'btn sm', disabled: ro, onclick: () => upd(o => { o.hinge = o.hinge === 'end' ? 'start' : 'end'; }) }, icon('flip'), 'Flip hinge'),
-      h('button', { class: 'btn sm', disabled: ro, onclick: () => upd(o => { o.swing = o.swing === 'right' ? 'left' : 'right'; }) }, icon('flip'), 'Flip opening side')));
+      h('button', { 'data-act': 'opening-flip-hinge', class: 'btn sm', disabled: ro, onclick: () => upd(o => { o.hinge = o.hinge === 'end' ? 'start' : 'end'; }) }, icon('flip'), 'Flip hinge'),
+      h('button', { 'data-act': 'opening-flip-side', class: 'btn sm', disabled: ro, onclick: () => upd(o => { o.swing = o.swing === 'right' ? 'left' : 'right'; }) }, icon('flip'), 'Flip opening side')));
     // an outside wall of layers: the opening goes through all of them
     const layers = assemblyOpenings(plan, op).length;
     if (layers) sec.appendChild(h('p', { class: 'note-muted fx-note' }, t('Through the whole outside wall: the same opening is in {n} more layers (insulation, brick); they move and change with it.').replace('{n}', layers)));
     el.appendChild(sec);
-    if (!ro) el.appendChild(h('div', { class: 'insp-sec' }, h('div', { class: 'actions' }, h('button', { class: 'btn sm danger', onclick: () => this.deleteSelection() }, icon('trash'), t({ door: 'Delete door', window: 'Delete window', opening: 'Delete opening' }[op.kind] || 'Delete'))),
+    if (!ro) el.appendChild(h('div', { class: 'insp-sec' }, h('div', { class: 'actions' }, h('button', { 'data-act': 'opening-delete', class: 'btn sm danger', onclick: () => this.deleteSelection() }, icon('trash'), t({ door: 'Delete door', window: 'Delete window', opening: 'Delete opening' }[op.kind] || 'Delete'))),
       h('p', { class: 'note-muted' }, 'Drag it along the wall to move it.')));
   },
 
@@ -186,7 +186,7 @@ Object.assign(app, {
       this.floorPhotoControls(r, ro, upd),
       this.floorPatternControls(r, ro, upd),
       h('div', { class: 'field' }, h('span', { class: 'flabel' }, 'Colour'),
-        h('div', { class: 'color-row' }, fc, h('div', { class: 'swatches' }, ...floorSw.map(c => h('button', { class: 'swatch', style: { background: c }, disabled: ro, 'aria-label': 'Floor colour ' + c, 'aria-pressed': String((r.floor.color || '').toLowerCase() === c.toLowerCase()), onclick: () => upd(rr => { rr.floor.color = c; }, { keepInspector: false }) }))))),
+        h('div', { class: 'color-row' }, fc, h('div', { class: 'swatches' }, ...floorSw.map(c => h('button', { 'data-act': 'floor-colour-swatch', class: 'swatch', style: { background: c }, disabled: ro, 'aria-label': 'Floor colour ' + c, 'aria-pressed': String((r.floor.color || '').toLowerCase() === c.toLowerCase()), onclick: () => upd(rr => { rr.floor.color = c; }, { keepInspector: false }) }))))),
       ro ? null : h('div', { class: 'actions' }, h('button', { class: 'btn sm', onclick: async () => { const c = await this.colourPicker({ value: r.floor.color, title: t('Floor colour') }); if (c) upd(rr => { rr.floor.color = c.hex; }, { keepInspector: false }); } }, icon('eye'), t('Colour library'))))));
     // walls (the room's finish, tiles, each wall) and the ceiling; each group reached from the jump row (task 0035)
     this.jumpCall(J, 'walls', t('Walls'), () => this.roomWallsSection(el, r, ro, upd, v.plan));
@@ -206,7 +206,7 @@ Object.assign(app, {
     (r.items || []).forEach((it, i) => {
       const inp = h('input', { class: 'input', value: it.text, disabled: ro, 'aria-label': 'Item ' + (i + 1), autocomplete: 'off' });
       inp.addEventListener('input', () => upd(rr => { const x = rr.items.find(y => y.id === it.id); if (x) x.text = inp.value; }, { coalesce: 'item:' + it.id }));
-      items.appendChild(h('div', { class: 'item' }, inp, ro ? null : h('button', { class: 'btn ghost icon sm', 'aria-label': 'Remove item', onclick: () => upd(rr => { rr.items = rr.items.filter(y => y.id !== it.id); }, { keepInspector: false }) }, icon('close'))));
+      items.appendChild(h('div', { class: 'item' }, inp, ro ? null : h('button', { 'data-act': 'room-item-remove', class: 'btn ghost icon sm', 'aria-label': 'Remove item', onclick: () => upd(rr => { rr.items = rr.items.filter(y => y.id !== it.id); }, { keepInspector: false }) }, icon('close'))));
     });
     const add = h('input', { class: 'input', id: 'f-item-add', placeholder: 'Add item, e.g. walk-in shower 120 × 90', disabled: ro, autocomplete: 'off' });
     const addIt = () => { const t = add.value.trim(); if (!t) return; upd(rr => { (rr.items ||= []).push({ id: uid('i_'), text: t }); }, { keepInspector: false }); setTimeout(() => $('#f-item-add') && $('#f-item-add').focus(), 30); };
@@ -214,7 +214,7 @@ Object.assign(app, {
     const notesSec = h('div', { class: 'insp-sec' },
       h('div', { class: 'field' }, h('label', { for: 'f-notes' }, 'Notes'), notes),
       h('div', { class: 'field' }, h('span', { class: 'flabel' }, 'Items (kitchen, bathroom, fittings…)'), items,
-        ro ? null : h('div', { class: 'item' }, add, h('button', { class: 'btn sm', onclick: addIt }, icon('plus'), 'Add'))));
+        ro ? null : h('div', { class: 'item' }, add, h('button', { 'data-act': 'room-item-add', class: 'btn sm', onclick: addIt }, icon('plus'), 'Add'))));
     // what changed vs the base
     const diff = this.currentDiff;
     if (this.display === 'diff' && diff && v && v.id === this.shownVersion().id) {
@@ -226,7 +226,7 @@ Object.assign(app, {
     { const n = el.children.length; this.roomNotesSection(el, r); const add = [...el.children].slice(n);
       this.jumpWrap(J, 'diary', t('Diary'), add.filter(x => x.classList.contains('diary-sec')));
       this.jumpWrap(J, 'notes', t('Notes'), [...add.filter(x => !x.classList.contains('diary-sec')), notesSec]); }
-    if (!ro) el.appendChild(h('div', { class: 'insp-sec' }, h('div', { class: 'actions' }, h('button', { class: 'btn sm danger', onclick: () => this.deleteSelection() }, icon('trash'), 'Delete room')),
+    if (!ro) el.appendChild(h('div', { class: 'insp-sec' }, h('div', { class: 'actions' }, h('button', { 'data-act': 'room-delete', class: 'btn sm danger', onclick: () => this.deleteSelection() }, icon('trash'), 'Delete room')),
       this.view.dim === '2d' ? h('p', { class: 'note-muted' }, 'Drag the small handles to adjust the corners.') : null));
     else if (this.mode !== 'build' && !sel.readOnly) el.appendChild(h('div', { class: 'insp-sec' }, h('p', { class: 'note-muted' }, t('Switch to Build to change this room.'))));
     this.jumpFinish(J, r);
@@ -260,7 +260,7 @@ Object.assign(app, {
       if (!rooms.length) list.appendChild(h('p', { class: 'note-muted' }, scopeStorey ? 'No rooms yet. Use the Room tool and tap inside the walls.' : 'No rooms.'));
       for (const r of rooms) {
         const a = roomArea(r); total += a;
-        list.appendChild(h('button', { class: 'room-row', onclick: () => this.select({ type: 'room', id: r.id, storey: r.storey }) },
+        list.appendChild(h('button', { 'data-act': 'room-list-row', class: 'room-row', onclick: () => this.select({ type: 'room', id: r.id, storey: r.storey }) },
           h('span', { class: 'sw', style: { background: r.floor.color } }), h('span', null, r.name), h('span', { class: 'ar' }, fmtArea(a))));
       }
     }
@@ -269,7 +269,7 @@ Object.assign(app, {
     // floor heating: floors that let too little heat through (ISSO 49)
     const tooWarm = shown.plan.rooms.filter(r => storeys.some(s2 => s2.id === r.storey) && r.heat && r.heat.on && floorHeatR(r.floor).verdict === 'bad');
     if (tooWarm.length) sec.appendChild(h('div', { class: 'warn-line', id: 'fh-warn-list' }, icon('alert'), h('span', null, t('Floor heating: the floor is too insulating in'), ' ',
-      ...tooWarm.flatMap((r, i) => [i ? ', ' : '', h('button', { class: 'linkish', onclick: () => this.select({ type: 'room', id: r.id, storey: r.storey }) }, r.name)]))));
+      ...tooWarm.flatMap((r, i) => [i ? ', ' : '', h('button', { 'data-act': 'room-warm-link', class: 'linkish', onclick: () => this.select({ type: 'room', id: r.id, storey: r.storey }) }, r.name)]))));
     el.appendChild(sec);
     // the garden (ground floor); fit-out: quantities, budget, tasks
     this.gardenOverviewSection(el);
@@ -279,7 +279,7 @@ Object.assign(app, {
     note.value = shown.note || '';
     note.addEventListener('input', () => this.mutate(() => { shown.note = note.value; }, { project: true, coalesce: 'vnote:' + shown.id, keepInspector: true }));
     el.appendChild(h('div', { class: 'insp-sec vcard' },
-      h('div', { class: 'eyebrow' }, shown.kind === 'original' ? 'Original' : 'Version', h('button', { class: 'btn ghost sm', onclick: () => this.versionsSheet() }, 'All versions')),
+      h('div', { class: 'eyebrow' }, shown.kind === 'original' ? 'Original' : 'Version', h('button', { 'data-act': 'versions-all', class: 'btn ghost sm', onclick: () => this.versionsSheet() }, 'All versions')),
       h('div', { style: { fontWeight: 650 } }, shown.name, shown.locked ? h('span', { class: 'badge locked', style: { marginLeft: '8px' } }, 'Locked') : null),
       h('div', { class: 'note-muted' }, t('Changed {when}', { when: fmtAgo(shown.updated || p.updated) })),
       note));
@@ -315,7 +315,7 @@ Object.assign(app, {
       if (sum.newWindows) parts.push(`${sum.newWindows} window${sum.newWindows > 1 ? 's' : ''} added`);
       if (sum.removedWindows) parts.push(`${sum.removedWindows} window${sum.removedWindows > 1 ? 's' : ''} removed`);
       if (parts.length) g.appendChild(h('div', { class: 'ch-line' }, h('i', { style: { background: 'var(--ink-3)' } }), h('span', null, parts.join(', '))));
-      const roomBtn = (r, tag, tagCls, bodyNode) => h('button', { class: 'ch-room', onclick: () => this.select({ type: 'room', id: r.id, storey: r.storey, ...(tagCls === 'removed' ? { versionId: base.id, readOnly: true } : {}) }) },
+      const roomBtn = (r, tag, tagCls, bodyNode) => h('button', { 'data-act': 'change-room-row', class: 'ch-room', onclick: () => this.select({ type: 'room', id: r.id, storey: r.storey, ...(tagCls === 'removed' ? { versionId: base.id, readOnly: true } : {}) }) },
         h('div', { class: 'ch-room-head' }, h('span', null, r.name), h('span', { class: 'tag ' + tagCls }, tag)), bodyNode);
       for (const r of diff.rooms.added.filter(x => x.storey === st.id)) g.appendChild(roomBtn(r, 'New', 'added', h('div', { class: 'note-muted' }, fmtArea(roomArea(r)) + ' · ' + floorLabel(r.floor.material))));
       for (const r of diff.rooms.removed.filter(x => x.storey === st.id)) g.appendChild(roomBtn(r, 'Gone', 'removed', h('div', { class: 'note-muted' }, 'No longer a separate room')));
@@ -338,7 +338,7 @@ Object.assign(app, {
     const sec = h('div', { class: 'insp-sec' }, h('div', { class: 'eyebrow' }, 'Drawing of ' + st.name));
     if (!u) {
       sec.appendChild(h('p', { class: 'note-muted' }, 'Load the builder\'s floor plan (PDF or photo) to trace over.'));
-      sec.appendChild(h('div', { class: 'actions' }, h('button', { class: 'btn sm', onclick: () => this.importDrawing(st.id) }, icon('image'), 'Load drawing'),
+      sec.appendChild(h('div', { class: 'actions' }, h('button', { 'data-act': 'drawing-load', class: 'btn sm', onclick: () => this.importDrawing(st.id) }, icon('image'), 'Load drawing'),
         (p.docs || []).length ? h('button', { class: 'btn sm', id: 'btn-draw-doc', onclick: () => this.drawingFromDocument(st.id) }, icon('doc'), t('From a document')) : null));
     } else {
       const op = h('input', { type: 'range', min: 0.1, max: 1, step: 0.05, value: u.opacity ?? 0.5, id: 'f-ul-op', style: { width: '100%', accentColor: 'var(--accent)' } });
@@ -346,11 +346,11 @@ Object.assign(app, {
       sec.appendChild(h('div', { class: 'field' }, h('label', { for: 'f-ul-op' }, 'Visibility'), op));
       sec.appendChild(h('div', { class: 'note-muted num', style: { fontSize: '12px' } }, `Scale: 1 px = ${(u.mPerPx * 1000).toFixed(2)} mm` + (u.calibrated ? '' : ' (not set yet)')));
       sec.appendChild(h('div', { class: 'actions' },
-        h('button', { class: 'btn sm' + (u.calibrated ? '' : ' primary'), onclick: () => this.calibrate(st.id) }, icon('measure'), 'Set scale'),
-        h('button', { class: 'btn sm', onclick: () => this.setOrigin(st.id) }, icon('target'), 'Set reference corner'),
-        h('button', { class: 'btn sm', onclick: () => { u.visible = u.visible === false; Saver.markDirty(); this.refreshViews(false); this.renderInspector(); } }, icon('eye'), u.visible === false ? 'Show' : 'Hide'),
-        h('button', { class: 'btn sm', onclick: () => this.importDrawing(st.id) }, icon('image'), 'Replace'),
-        h('button', { class: 'btn sm danger', onclick: () => this.removeDrawing(st.id) }, icon('trash'), 'Remove')));
+        h('button', { 'data-act': 'drawing-scale', class: 'btn sm' + (u.calibrated ? '' : ' primary'), onclick: () => this.calibrate(st.id) }, icon('measure'), 'Set scale'),
+        h('button', { 'data-act': 'drawing-origin', class: 'btn sm', onclick: () => this.setOrigin(st.id) }, icon('target'), 'Set reference corner'),
+        h('button', { 'data-act': 'drawing-visibility', class: 'btn sm', onclick: () => { u.visible = u.visible === false; Saver.markDirty(); this.refreshViews(false); this.renderInspector(); } }, icon('eye'), u.visible === false ? 'Show' : 'Hide'),
+        h('button', { 'data-act': 'drawing-replace', class: 'btn sm', onclick: () => this.importDrawing(st.id) }, icon('image'), 'Replace'),
+        h('button', { 'data-act': 'drawing-remove', class: 'btn sm danger', onclick: () => this.removeDrawing(st.id) }, icon('trash'), 'Remove')));
       sec.appendChild(h('p', { class: 'note-muted' }, 'Use the same outside corner as reference on every storey, so the storeys line up in 3D.'));
     }
     el.appendChild(sec);
@@ -570,12 +570,12 @@ Object.assign(app, {
     const s = this.settings;
     const set = (k, v) => { Settings.set(k, v); this.refreshViews(false); };
     const row = (label, node) => ({ node: h('div', { class: 'mrow' }, h('span', null, label), node) });
-    const seg = (key, opts) => { const box = h('div', { class: 'seg' }); for (const [v, lab] of opts) { const b = h('button', { 'aria-pressed': String(s[key] === v), onclick: () => { set(key, v); for (const x of box.children) x.setAttribute('aria-pressed', String(x === b)); } }, lab); box.appendChild(b); } return box; };
-    const toggle = (key) => { const b = h('button', { class: 'chip', 'aria-pressed': String(!!s[key]) }, s[key] ? 'On' : 'Off'); b.onclick = () => { set(key, !s[key]); b.setAttribute('aria-pressed', String(!!s[key])); b.textContent = s[key] ? 'On' : 'Off'; }; return b; };
+    const seg = (key, opts) => { const box = h('div', { class: 'seg' }); for (const [v, lab] of opts) { const b = h('button', { 'data-act': 'settings-choice', 'aria-pressed': String(s[key] === v), onclick: () => { set(key, v); for (const x of box.children) x.setAttribute('aria-pressed', String(x === b)); } }, lab); box.appendChild(b); } return box; };
+    const toggle = (key) => { const b = h('button', { 'data-act': 'settings-toggle', class: 'chip', 'aria-pressed': String(!!s[key]) }, s[key] ? 'On' : 'Off'); b.onclick = () => { set(key, !s[key]); b.setAttribute('aria-pressed', String(!!s[key])); b.textContent = s[key] ? 'On' : 'Off'; }; return b; };
     // roof and façade: one switch for the group, and one for each part
     const parts = [['roof', 'Roof'], ['plinth', 'Dark brick plinth'], ['outside', 'Outside walls'], ['windows', 'Windows & outside doors']];
     const onOf = k => s[k] !== false;
-    const groupChip = h('button', { class: 'chip' });
+    const groupChip = h('button', { 'data-act': 'settings-group-chip', class: 'chip' });
     const subChips = {};
     const paint = () => {
       const n = parts.filter(([k]) => onOf(k)).length;
@@ -583,7 +583,7 @@ Object.assign(app, {
       groupChip.textContent = n === parts.length ? 'On' : n ? 'Some' : 'Off';
       for (const [k] of parts) { subChips[k].setAttribute('aria-pressed', String(onOf(k))); subChips[k].textContent = onOf(k) ? 'On' : 'Off'; }
     };
-    for (const [k] of parts) subChips[k] = h('button', { class: 'chip', onclick: () => { Settings.set(k, !onOf(k)); paint(); this.refreshViews(false); } });
+    for (const [k] of parts) subChips[k] = h('button', { 'data-act': 'settings-sub-chip', class: 'chip', onclick: () => { Settings.set(k, !onOf(k)); paint(); this.refreshViews(false); } });
     groupChip.onclick = () => {
       const all = parts.every(([k]) => onOf(k));
       for (const [k] of parts) s[k] = !all;
@@ -594,7 +594,7 @@ Object.assign(app, {
     // the parts fold away (folded on phones at first, so the menu stays short); the menu scrolls to show them
     const open0 = s.viewGroupOpen != null ? !!s.viewGroupOpen : !window.matchMedia('(max-width: 560px)').matches;
     const sub = h('div', { class: 'mgroup-sub', hidden: !open0 }, ...parts.map(([k, label]) => h('div', { class: 'mrow sub' }, h('span', null, label), subChips[k])));
-    const fold = h('button', { class: 'mg-fold', 'aria-expanded': String(open0), title: 'Show or hide the parts' }, icon('chevron'), h('span', null, '3D: roof & façade'));
+    const fold = h('button', { 'data-act': 'settings-fold', class: 'mg-fold', 'aria-expanded': String(open0), title: 'Show or hide the parts' }, icon('chevron'), h('span', null, '3D: roof & façade'));
     fold.onclick = () => {
       const show = sub.hidden;
       sub.hidden = !show;
@@ -607,7 +607,7 @@ Object.assign(app, {
     const explode = h('input', { type: 'range', min: 0, max: 1, step: 0.05, value: s.explode || 0, 'aria-label': 'Explode storeys' });
     explode.addEventListener('input', () => { s.explode = parseFloat(explode.value); Settings.save(); this.refreshViews(false); });
     const lightSeg = h('div', { class: 'seg' }, ...[['day', 'sun', t('Day')], ['evening', 'moon', t('Evening')], ['sun', 'compass', t('Sun')]].map(([v, ic, lab]) => {
-      const b = h('button', { 'aria-pressed': String((s.light || 'day') === v), onclick: () => { set('light', v); for (const x of b.parentNode.children) x.setAttribute('aria-pressed', String(x === b)); this.refreshPip && this.refreshPip(true); } }, icon(ic), lab);
+      const b = h('button', { 'data-act': 'settings-light', 'aria-pressed': String((s.light || 'day') === v), onclick: () => { set('light', v); for (const x of b.parentNode.children) x.setAttribute('aria-pressed', String(x === b)); this.refreshPip && this.refreshPip(true); } }, icon(ic), lab);
       return b;
     }));
     const qSeg = this.qualitySeg('mi-quality');
@@ -689,8 +689,8 @@ Object.assign(app, {
         const isShown = v.id === this.shownVersion().id;
         const isOrig = v.kind === 'original';
         const actions = h('div', { class: 'lr-actions' });
-        if (!isShown) actions.appendChild(h('button', { class: 'btn sm primary', onclick: () => { close(); this.setActiveVersion(v.id); } }, 'Open'));
-        const more = h('button', { class: 'btn ghost icon sm', 'aria-label': 'More for ' + v.name }, icon('more'));
+        if (!isShown) actions.appendChild(h('button', { 'data-act': 'version-open', class: 'btn sm primary', onclick: () => { close(); this.setActiveVersion(v.id); } }, 'Open'));
+        const more = h('button', { 'data-act': 'version-more', class: 'btn ghost icon sm', 'aria-label': 'More for ' + v.name }, icon('more'));
         more.onclick = () => UI.menu(more, [
           { label: 'Rename', icon: 'edit', fn: async () => { const n = await UI.prompt({ title: 'Rename version', label: 'Name', value: v.name }); if (n && n.trim()) { this.mutate(() => { v.name = n.trim(); }, { project: true }); this.renderEditorChrome(); render(); } } },
           { label: 'Copy into a new version', icon: 'copy', fn: () => { close(); this.newVersionDialog(v.id); } },
@@ -714,8 +714,8 @@ Object.assign(app, {
       body.appendChild(list);
       const disabledCount = p.versions.filter(v => v.status === 'disabled').length;
       body.appendChild(h('div', { class: 'actions', style: { justifyContent: 'space-between' } },
-        h('button', { class: 'btn', onclick: () => { close(); this.newVersionDialog(this.shownVersion().id); } }, icon('copy'), 'New version from “' + this.shownVersion().name + '”'),
-        disabledCount ? h('button', { class: 'btn ghost sm', onclick: () => { Settings.set('showDisabled', !showDisabled); render(); } }, showDisabled ? 'Hide disabled' : `Show disabled (${disabledCount})`) : null));
+        h('button', { 'data-act': 'version-new-from', class: 'btn', onclick: () => { close(); this.newVersionDialog(this.shownVersion().id); } }, icon('copy'), 'New version from “' + this.shownVersion().name + '”'),
+        disabledCount ? h('button', { 'data-act': 'versions-show-disabled', class: 'btn ghost sm', onclick: () => { Settings.set('showDisabled', !showDisabled); render(); } }, showDisabled ? 'Hide disabled' : `Show disabled (${disabledCount})`) : null));
     };
     let close = () => {};
     render();
@@ -782,7 +782,7 @@ Object.assign(app, {
       const snaps = await Snapshots.list(this.project.id);
       body.textContent = '';
       const groups = [['manual', 'Save points', 'Kept until you delete them.'], ['auto', 'Autosaves', 'Every 2 minutes while you work. Only the last 10 are kept.'], ['backup', 'Automatic backups', 'Made before a restore or an import replaced this house.']];
-      body.appendChild(h('div', { class: 'actions' }, h('button', { class: 'btn primary', onclick: async () => { await this.savePointDialog(); render(); } }, icon('save'), 'Make a save point')));
+      body.appendChild(h('div', { class: 'actions' }, h('button', { 'data-act': 'save-point-make', class: 'btn primary', onclick: async () => { await this.savePointDialog(); render(); } }, icon('save'), 'Make a save point')));
       for (const [kind, title, sub] of groups) {
         const list = snaps.filter(sn => sn.kind === kind);
         if (!list.length && kind === 'backup') continue;
@@ -795,8 +795,8 @@ Object.assign(app, {
             h('div', { class: 'lr-main' }, h('div', { class: 'lr-title' }, h('span', { class: 't' }, kind === 'auto' ? fmtDate(sn.created) : sn.name)),
               h('div', { class: 'lr-sub' }, (kind === 'auto' ? fmtAgo(sn.created) : fmtDate(sn.created)) + ` · ${vcount} version${vcount === 1 ? '' : 's'} · ${fmtBytes(sn.size || 0)}`)),
             h('div', { class: 'lr-actions' },
-              h('button', { class: 'btn sm', onclick: async () => { if (await this.restoreSnapshot(sn)) close(); } }, icon('restore'), 'Restore'),
-              h('button', { class: 'btn ghost icon sm', 'aria-label': 'Delete', onclick: async () => { if (await this.deleteSnapshot(sn)) render(); } }, icon('trash')))));
+              h('button', { 'data-act': 'save-point-restore', class: 'btn sm', onclick: async () => { if (await this.restoreSnapshot(sn)) close(); } }, icon('restore'), 'Restore'),
+              h('button', { 'data-act': 'save-point-delete', class: 'btn ghost icon sm', 'aria-label': 'Delete', onclick: async () => { if (await this.deleteSnapshot(sn)) render(); } }, icon('trash')))));
         }
         body.appendChild(box);
       }
@@ -849,11 +849,11 @@ Object.assign(app, {
           h('div', { class: 'lr-main' }, h('div', { class: 'lr-title' }, h('span', { class: 't' }, it.name), h('span', { class: 'badge' }, kinds[it.type])),
             h('div', { class: 'lr-sub' }, 'Deleted ' + fmtDate(it.deleted) + (it.payload.projectName ? ' · from ' + it.payload.projectName : ''))),
           h('div', { class: 'lr-actions' },
-            h('button', { class: 'btn sm', onclick: async () => { await this.restoreTrash(it); render(); } }, icon('restore'), 'Restore'),
-            h('button', { class: 'btn ghost icon sm', 'aria-label': 'Delete for good', onclick: async () => { if (await UI.confirm({ title: 'Delete for good?', message: `“${it.name}” cannot be restored after this.`, confirmLabel: 'Delete for good', danger: true })) { await Trash.remove(it.id); render(); Assets.collectGarbage(); } } }, icon('trash')))));
+            h('button', { 'data-act': 'trash-restore', class: 'btn sm', onclick: async () => { await this.restoreTrash(it); render(); } }, icon('restore'), 'Restore'),
+            h('button', { 'data-act': 'trash-delete', class: 'btn ghost icon sm', 'aria-label': 'Delete for good', onclick: async () => { if (await UI.confirm({ title: 'Delete for good?', message: `“${it.name}” cannot be restored after this.`, confirmLabel: 'Delete for good', danger: true })) { await Trash.remove(it.id); render(); Assets.collectGarbage(); } } }, icon('trash')))));
       }
       body.appendChild(list);
-      body.appendChild(h('div', { class: 'actions' }, h('button', { class: 'btn danger', onclick: async () => {
+      body.appendChild(h('div', { class: 'actions' }, h('button', { 'data-act': 'trash-empty', class: 'btn danger', onclick: async () => {
         if (await UI.confirm({ title: 'Empty the trash?', message: `${items.length} item${items.length > 1 ? 's' : ''} will be deleted for good.`, confirmLabel: 'Empty trash', danger: true })) { for (const it of items) await Trash.remove(it.id); render(); Assets.collectGarbage(); }
       } }, icon('trash'), 'Empty trash')));
     };
@@ -911,11 +911,11 @@ Object.assign(app, {
         list.appendChild(h('div', { class: 'list-row', style: { gridTemplateColumns: '1fr' } },
           h('div', { style: { display: 'grid', gap: '8px' } },
             h('div', { style: { display: 'flex', gap: '8px', alignItems: 'center' } }, h('span', { class: 'num', style: { color: 'var(--ink-3)', width: '18px' } }, String(i)), name,
-              h('button', { class: 'btn ghost icon sm', 'aria-label': 'Delete storey', disabled: storeys.length < 2, onclick: () => this.deleteStorey(st, render) }, icon('trash'))),
+              h('button', { 'data-act': 'storey-delete', class: 'btn ghost icon sm', 'aria-label': 'Delete storey', disabled: storeys.length < 2, onclick: () => this.deleteStorey(st, render) }, icon('trash'))),
             h('div', { style: { display: 'flex', gap: '8px', flexWrap: 'wrap', paddingLeft: '26px' } }, num(st.elevation, 'elevation', 'Elevation'), num(st.wallHeight, 'wallHeight', 'Wall height'), num(st.height, 'height', 'Floor to floor')))));
       });
       body.appendChild(list);
-      body.appendChild(h('div', { class: 'actions' }, h('button', { class: 'btn', onclick: () => this.addStorey(render) }, icon('plus'), 'Add storey on top')));
+      body.appendChild(h('div', { class: 'actions' }, h('button', { 'data-act': 'storey-add', class: 'btn', onclick: () => this.addStorey(render) }, icon('plus'), 'Add storey on top')));
     };
     render();
     await UI.dialog({ title: 'Storeys', body, wide: true, actions: [{ label: 'Done', value: null, kind: 'primary' }], onOpen: (d, c) => { close = c; } });
@@ -963,11 +963,11 @@ Object.assign(app, {
   /* ───────── settings ───────── */
   async settingsSheet() {
     const s = this.settings;
-    const theme = h('div', { class: 'seg' }, ...[['system', 'Like the device'], ['light', 'Light'], ['dark', 'Dark']].map(([v, l]) => h('button', { 'aria-pressed': String(s.theme === v), onclick: e => { Settings.set('theme', v); this.applyTheme(); for (const b of e.currentTarget.parentNode.children) b.setAttribute('aria-pressed', String(b === e.currentTarget)); if (this.project) this.refreshViews(false); } }, l)));
+    const theme = h('div', { class: 'seg' }, ...[['system', 'Like the device'], ['light', 'Light'], ['dark', 'Dark']].map(([v, l]) => h('button', { 'data-act': 'set-theme-choice', 'aria-pressed': String(s.theme === v), onclick: e => { Settings.set('theme', v); this.applyTheme(); for (const b of e.currentTarget.parentNode.children) b.setAttribute('aria-pressed', String(b === e.currentTarget)); if (this.project) this.refreshViews(false); } }, l)));
     let persisted = false, est = null;
     try { persisted = await navigator.storage.persisted(); } catch (e) { /* ignore */ }
     try { est = await navigator.storage.estimate(); } catch (e) { /* ignore */ }
-    const lang = h('div', { class: 'seg', id: 'set-lang', translate: 'no' }, ...LANGS.map(([v, l]) => h('button', { 'data-k': v, 'aria-pressed': String(I18N.lang === v), onclick: () => this.switchLanguage(v) }, l)));
+    const lang = h('div', { class: 'seg', id: 'set-lang', translate: 'no' }, ...LANGS.map(([v, l]) => h('button', { 'data-act': 'set-lang-choice', 'data-k': v, 'aria-pressed': String(I18N.lang === v), onclick: () => this.switchLanguage(v) }, l)));
     const body = h('div', { style: { display: 'grid', gap: '14px' } },
       h('div', { class: 'field' }, h('span', { class: 'flabel' }, t('Language')), lang),
       h('div', { class: 'field' }, h('span', { class: 'flabel' }, 'Appearance'), theme),
@@ -1043,7 +1043,7 @@ Object.assign(app, {
     const cur = quality3d(this.settings);
     const opts = [['fast', t('Fast')], ['beautiful', t('Beautiful')]];
     if (canHighQuality()) opts.push(['high', t('High (PC)')]);
-    return h('div', { class: 'seg', id }, ...opts.map(([v, lab]) => h('button', { 'data-q': v, 'aria-pressed': String(cur === v), onclick: e => {
+    return h('div', { class: 'seg', id }, ...opts.map(([v, lab]) => h('button', { 'data-act': 'set-quality-choice', 'data-q': v, 'aria-pressed': String(cur === v), onclick: e => {
       for (const x of e.currentTarget.parentNode.children) x.setAttribute('aria-pressed', String(x === e.currentTarget));
       this.setQuality(v);
     } }, lab)));
@@ -1063,7 +1063,7 @@ Object.assign(app, {
       h('p', { class: 'note-muted' }, t('Fast: simple shapes and light, for older devices. Beautiful: shadows, soft shadows in corners, detailed trees. High: surfaces with real depth (joints, tiles, stone and roof tiles react to the light and the angle you look from), contact shadows in every corner and seam, light from the sky and sharper sun shadows.')),
       high ? null : h('p', { class: 'note-muted', id: 'set-quality-nohigh' }, t('High is for computers (mouse and a big screen); this device uses Beautiful, so it stays smooth.')),
       // the exposure: following what you look at (autoexp.js), or fixed
-      h('div', { class: 'pip-set-row' }, h('span', null, t('Exposure')), h('div', { class: 'seg', id: 'set-ae' }, ...[[true, t('Automatic')], [false, t('Always the same')]].map(([v, l]) => h('button', { 'data-k': String(v), 'aria-pressed': String((this.settings.autoExposure !== false) === v), onclick: e => {
+      h('div', { class: 'pip-set-row' }, h('span', null, t('Exposure')), h('div', { class: 'seg', id: 'set-ae' }, ...[[true, t('Automatic')], [false, t('Always the same')]].map(([v, l]) => h('button', { 'data-act': 'set-ae-choice', 'data-k': String(v), 'aria-pressed': String((this.settings.autoExposure !== false) === v), onclick: e => {
         Settings.set('autoExposure', v);
         for (const b of e.currentTarget.parentNode.children) b.setAttribute('aria-pressed', String(b === e.currentTarget));
         for (const pn of this.panes || []) if (pn.view && pn.view.ok && pn.kind === '3d') { pn.view._aeDue = performance.now(); pn.view.needs = true; }
@@ -1077,7 +1077,7 @@ Object.assign(app, {
     const sl = h('input', { type: 'range', id: 'set-walk-look', min: 0.3, max: 3, step: 0.1, value: s.walkLook || 1, 'aria-label': t('Mouse sensitivity') });
     const val = h('span', { class: 'num set-walk-val' }, (+(s.walkLook || 1)).toFixed(1) + '×');
     sl.addEventListener('input', () => { Settings.set('walkLook', +sl.value); val.textContent = (+sl.value).toFixed(1) + '×'; });
-    const seg = (key, id, opts) => h('div', { class: 'seg', id }, ...opts.map(([v, l]) => h('button', { 'data-k': String(v), 'aria-pressed': String((s[key] ?? opts[0][0]) === v), onclick: e => { Settings.set(key, v); for (const b of e.currentTarget.parentNode.children) b.setAttribute('aria-pressed', String(b === e.currentTarget)); } }, l)));
+    const seg = (key, id, opts) => h('div', { class: 'seg', id }, ...opts.map(([v, l]) => h('button', { 'data-act': 'set-seg-choice', 'data-k': String(v), 'aria-pressed': String((s[key] ?? opts[0][0]) === v), onclick: e => { Settings.set(key, v); for (const b of e.currentTarget.parentNode.children) b.setAttribute('aria-pressed', String(b === e.currentTarget)); } }, l)));
     return h('div', { class: 'field' }, h('span', { class: 'flabel' }, t('Walking: looking around with the mouse')),
       h('div', { class: 'pip-set-row' }, h('span', null, t('Mouse sensitivity')), h('span', { class: 'set-walk-sl' }, sl, val)),
       h('div', { class: 'pip-set-row' }, h('span', null, t('Mouse up / down')), seg('walkInvert', 'set-walk-inv', [[false, t('Normal')], [true, t('Inverted')]])),
@@ -1089,7 +1089,7 @@ Object.assign(app, {
   pipSettings() {
     const row = (mode, label) => {
       const cur = this.pipDefault(mode);
-      const seg = h('div', { class: 'seg', id: 'set-pip-' + mode }, ...[[false, t('Off')], [true, t('On')]].map(([v, l]) => h('button', { 'data-k': String(v), 'aria-pressed': String(cur === v), onclick: e => {
+      const seg = h('div', { class: 'seg', id: 'set-pip-' + mode }, ...[[false, t('Off')], [true, t('On')]].map(([v, l]) => h('button', { 'data-act': 'set-pip-choice', 'data-k': String(v), 'aria-pressed': String(cur === v), onclick: e => {
         Settings.set(mode === 'build' ? 'pipBuild' : 'pipFurnish', v);
         if (this.pipState) delete this.pipState[mode];
         for (const b of e.currentTarget.parentNode.children) b.setAttribute('aria-pressed', String(b === e.currentTarget));
