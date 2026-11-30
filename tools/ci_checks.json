@@ -22,6 +22,7 @@
   "test_furnlook.py": 42,
   "test_garden.py": 28,
   "test_garden_wall.py": 16,
+  "test_guide.py": 38,
   "test_handover.py": 11,
   "test_homebar.py": 46,
   "test_hpbake.py": 50,
