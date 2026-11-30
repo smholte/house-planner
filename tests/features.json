@@ -3116,13 +3116,13 @@
   "#tb-check": {
    "tests": [],
    "where": [
-    "src/toolbox.js:248"
+    "src/toolbox.js:270"
    ]
   },
   "#tb-close": {
    "tests": [],
    "where": [
-    "src/toolbox.js:250"
+    "src/toolbox.js:272"
    ]
   },
   "#tb-connect-btn": {
@@ -3130,7 +3130,7 @@
     "test_toolbox.py"
    ],
    "where": [
-    "src/toolbox.js:168"
+    "src/toolbox.js:187"
    ]
   },
   "#tb-disconnect": {
@@ -3138,7 +3138,7 @@
     "test_toolbox.py"
    ],
    "where": [
-    "src/toolbox.js:166"
+    "src/toolbox.js:185"
    ]
   },
   "#tb-edit": {
@@ -3198,7 +3198,7 @@
     "test_toolbox.py"
    ],
    "where": [
-    "src/toolbox.js:249"
+    "src/toolbox.js:271"
    ]
   },
   "#tc-date": {
@@ -4999,7 +4999,7 @@
     "test_round12.py"
    ],
    "where": [
-    "src/toolbox.js:366"
+    "src/toolbox.js:419"
    ]
   },
   "menu:Own shape": {
