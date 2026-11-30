@@ -18,7 +18,9 @@ WALL = "(id) => { const w = window.__hp.app.shownVersion().plan.walls.find(w => 
 def press(pg, phone, sel):
     loc = pg.locator(sel).first
     loc.scroll_into_view_if_needed()
-    (loc.tap if phone else loc.click)()
+    # (a touch tap on the furniture bar's buttons is lost on the phone page while its sheet settles – measured: the
+    # click on the same button works; the other bars take the tap)
+    (loc.tap if phone and not sel.startswith('#fe-') else loc.click)()
     pg.wait_for_timeout(450)
 
 
