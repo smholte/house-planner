@@ -12711,31 +12711,6 @@
   "tot {h}",
   "til {h}"
  ],
-<<<<<<< HEAD
- "The Toolbox folder cannot be read right now – try again in a moment.": [
-  "De Toolbox-map kan nu niet gelezen worden – probeer het zo meteen opnieuw.",
-  "Toolbox-mappen kan ikke leses akkurat nå – prøv igjen om et øyeblikk."
- ],
- "The Toolbox folder cannot be read right now": [
-  "De Toolbox-map kan nu niet gelezen worden",
-  "Toolbox-mappen kan ikke leses akkurat nå"
- ],
- "Update Fresing Render – it still uses the old folder version.": [
-  "Werk Fresing Render bij – het gebruikt nog de oude mapversie.",
-  "Oppdater Fresing Render – den bruker fortsatt den gamle mappeversjonen."
- ],
- "Update Fresing Render": [
-  "Werk Fresing Render bij",
-  "Oppdater Fresing Render"
- ],
- "Fresing Render in this folder is of a newer version: update House Planner.": [
-  "Fresing Render in deze map is een nieuwere versie: werk House Planner bij.",
-  "Fresing Render i denne mappen er en nyere versjon: oppdater House Planner."
- ],
- "This job was written by an older tool (toolbox format {v}). Update Fresing Render.": [
-  "Deze opdracht is geschreven door een ouder programma (toolbox-formaat {v}). Werk Fresing Render bij.",
-  "Denne jobben er skrevet av et eldre program (toolbox-format {v}). Oppdater Fresing Render."
-=======
  "From {a} to {b}. Walls are measured at their finished (plastered) face, as drawn.": [
   "Van {a} tot {b}. Muren worden gemeten aan hun afgewerkte (gestucte) kant, zoals getekend.",
   "Fra {a} til {b}. Vegger måles på den ferdige (pussede) siden, slik de er tegnet."
@@ -12831,6 +12806,29 @@
  "User guide": [
   "Handleiding",
   "Brukerveiledning"
->>>>>>> origin/main
+ ],
+ "The Toolbox folder cannot be read right now – try again in a moment.": [
+  "De Toolbox-map kan nu niet gelezen worden – probeer het zo meteen opnieuw.",
+  "Toolbox-mappen kan ikke leses akkurat nå – prøv igjen om et øyeblikk."
+ ],
+ "The Toolbox folder cannot be read right now": [
+  "De Toolbox-map kan nu niet gelezen worden",
+  "Toolbox-mappen kan ikke leses akkurat nå"
+ ],
+ "Update Fresing Render – it still uses the old folder version.": [
+  "Werk Fresing Render bij – het gebruikt nog de oude mapversie.",
+  "Oppdater Fresing Render – den bruker fortsatt den gamle mappeversjonen."
+ ],
+ "Update Fresing Render": [
+  "Werk Fresing Render bij",
+  "Oppdater Fresing Render"
+ ],
+ "Fresing Render in this folder is of a newer version: update House Planner.": [
+  "Fresing Render in deze map is een nieuwere versie: werk House Planner bij.",
+  "Fresing Render i denne mappen er en nyere versjon: oppdater House Planner."
+ ],
+ "This job was written by an older tool (toolbox format {v}). Update Fresing Render.": [
+  "Deze opdracht is geschreven door een ouder programma (toolbox-formaat {v}). Werk Fresing Render bij.",
+  "Denne jobben er skrevet av et eldre program (toolbox-format {v}). Oppdater Fresing Render."
  ]
 }
