@@ -1812,3 +1812,8 @@ button.sun-lab:hover, button.sun-lab:focus-visible { background: var(--surface-2
   .ftool, .fmore summary { padding: 4px 7px; }
 }
 @media (max-width: 400px) { .ftool.here { display: none; } }
+
+/* the user guide (task 0050): the guide page in a frame over the app */
+.guide-ov { position: fixed; inset: 0; z-index: 8500; background: var(--bg, #fff); display: flex; flex-direction: column; }
+.guide-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-bottom: 1px solid var(--line, #d7dfe0); }
+.guide-frame { flex: 1; width: 100%; border: 0; background: #fff; }

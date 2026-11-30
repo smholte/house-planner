@@ -558,6 +558,7 @@ Object.assign(app, {
       } } : null,
       { label: t('Search…'), icon: 'search', fn: () => this.searchOpen() },
       this.fullscreenMenuItem(),
+      typeof GUIDE_HTML === 'undefined' ? null : { label: t('User guide'), icon: 'question', id: 'mi-guide', fn: () => this.userGuide() },
       { label: t('Help: what each button does'), icon: 'question', fn: () => this.helpOverlay() },
       { label: t('Send feedback…'), icon: 'edit', id: 'mi-feedback', fn: () => this.feedbackDialog() },
       { label: 'Settings', icon: 'settings', fn: () => this.settingsSheet() },
