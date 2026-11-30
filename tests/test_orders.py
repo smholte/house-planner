@@ -23,6 +23,10 @@ def close_top(pg):
     pg.click('.scrim:last-child .dlg-head button[aria-label="Close"]')
     pg.wait_for_timeout(400)
 
+def line_open(pg, sel):
+    "open a line's dialog and wait for its first field to have the focus (the dialog gives it after 30 ms: typing before that lands in the wrong field on a slow runner)"
+    pg.wait_for_function("() => { const d = document.querySelectorAll('#sheet-root .scrim'); const a = document.activeElement; return d.length && d[d.length - 1].contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName); }")
+
 def save_line(pg):
     pg.click('.scrim:last-child .dialog .dlg-foot .btn.primary:has-text("Save")'); pg.wait_for_timeout(600)
 
@@ -62,7 +66,7 @@ with sync_playwright() as p:
     it = pg.evaluate(ITEM, pk)
     check('once more: back to "to order", the dates go', it['status'] == 'planned' and not it.get('dates'), it)
     # the line itself: shop, link, price per bucket, status and the dates by hand
-    pg.click(ROW(paint['key']) + ' .ord-main'); pg.wait_for_selector('#ol-store'); pg.wait_for_timeout(300)
+    pg.click(ROW(paint['key']) + ' .ord-main'); line_open(pg, None); pg.wait_for_timeout(300)
     pg.fill('#ol-store', 'Verfwinkel'); pg.fill('#ol-link', 'https://example.com/sigma'); pg.fill('#ol-price', '64,50')
     pg.click('#ol-status button[data-k="delivered"]')
     pg.fill('#ol-d-ordered', '2026-11-02')
@@ -73,7 +77,7 @@ with sync_playwright() as p:
     B = pg.evaluate("(id) => { const a = window.__hp.app; const R = window.__hp.budgetFor(a.project, a.shownVersion()); for (const c of R.cats) for (const l of c.lines) if (l.it && l.it.id === id) return l; return null; }", it['id'])
     check('the budget has the same line and amount (no second budget)', B and near(B['total'], ln['total'], 0.001) and B['qty'] == ln['buy'], (B, ln))
     # an amount by hand stays when the quantities change, and the difference shows
-    pg.click(ROW(paint['key']) + ' .ord-main'); pg.wait_for_selector('#ol-qty')
+    pg.click(ROW(paint['key']) + ' .ord-main'); line_open(pg, None)
     pg.fill('#ol-qty', '20'); save_line(pg)
     it = pg.evaluate(ITEM, pk)
     check('an amount by hand: kept with the quantities\' amount of that moment', it['qtyHand'] == 20 and near(it['qtyAt'], paint['qty'], 1e-6), it)
@@ -82,7 +86,7 @@ with sync_playwright() as p:
     check('the quantities change (3 coats): the hand amount stays, the difference is known', ln['hand'] and ln['qty'] == 20 and ln['buy'] == 8 and ln['base'] > paint['qty'] + 0.5 and near(ln['was'], paint['qty'], 1e-6), ln)
     close_top(pg); open_orders(pg)
     check('… and shown on the line', 'the quantities now say' in pg.inner_text(ROW(paint['key'])))
-    pg.click(ROW(paint['key']) + ' .ord-main'); pg.wait_for_selector('#ol-qty-reset')
+    pg.click(ROW(paint['key']) + ' .ord-main'); line_open(pg, None)
     pg.click('#ol-qty-reset'); save_line(pg)
     ln = pg.evaluate(LINE, paint['key'])
     check('Use the quantities: follows them again', not ln['hand'] and near(ln['qty'], ln['base'], 1e-9), ln)
@@ -100,7 +104,7 @@ with sync_playwright() as p:
     check('a box ticked done does not make a line late (its date is the day it was done)', ln2['needBy'] != '2020-01-01' and ln2['needBy'] >= min(soon, later) if ln2['needBy'] else True, ln2)
     # a date of your own, and another step
     tiles_or = tiles or kinds['mat'][-1]
-    pg.click(ROW(tiles_or['key']) + ' .ord-main'); pg.wait_for_selector('#ol-step')
+    pg.click(ROW(tiles_or['key']) + ' .ord-main'); line_open(pg, None)
     pg.select_option('#ol-step', 'ph1s2'); pg.fill('#ol-need', '2020-01-10'); save_line(pg)
     ln = pg.evaluate(LINE, tiles_or['key']); it = pg.evaluate(ITEM, tiles_or['key'][2:])
     check('a date of your own wins; the step is kept', ln['needBy'] == '2020-01-10' and it['step'] == 'ph1s2' and it['need'] == '2020-01-10', (ln, it))
@@ -116,7 +120,7 @@ with sync_playwright() as p:
     # furniture: shop + status on the piece's shopping list
     # (a sofa in the made-up house; on another house the first piece that stands in a room)
     sofa = next((x for x in kinds['furn'] if x['name'].startswith('Sofa')), None) or next(x for x in kinds['furn'] if x['rids'])
-    pg.click(ROW(sofa['key']) + ' .ord-main'); pg.wait_for_selector('#ol-store')
+    pg.click(ROW(sofa['key']) + ' .ord-main'); line_open(pg, None)
     pg.fill('#ol-store', 'IKEA'); pg.fill('#ol-price', '899'); pg.fill('#ol-note', 'Delivery in 6 weeks'); pg.click('#ol-status button[data-k="ordered"]'); save_line(pg)
     f = pg.evaluate("(id) => window.__hp.app.activeLayout().items.find(f => f.id === id).shop", sofa['key'][2:])
     check('furniture: kept on the piece\'s shopping list (shop, price, a note, ordered + date)', f['store'] == 'IKEA' and f['price'] == 899 and f['note'] == 'Delivery in 6 weeks' and f['status'] == 'ordered' and f['dates'] == {'ordered': today}, f)
@@ -132,7 +136,7 @@ with sync_playwright() as p:
     want = [x['key'] for x in L if sofa['rids'][0] in x['rids']]
     check('filter per room', sorted(keys) == sorted(want) and sofa['key'] in keys, (len(keys), len(want)))
     pg.select_option('#ord-room', ''); pg.wait_for_timeout(300)
-    pg.click('#ord-list .ord-line .ord-main >> nth=0'); pg.wait_for_selector('#ol-store'); close_top(pg)
+    pg.click('#ord-list .ord-line .ord-main >> nth=0'); line_open(pg, None); close_top(pg)
     # a kitchen part: its own line, kept on a budget item
     kk = next(x for x in kinds['kit'] if x['name'].startswith('Hob'))
     pg.click(ROW(kk['key']) + ' .ord-state'); pg.wait_for_timeout(400)
@@ -140,7 +144,7 @@ with sync_playwright() as p:
     check('kitchen part: ordered, on a budget item in Kitchen', it and it['status'] == 'ordered' and it['cat'] == 'kitchen' and it['src'] == kk['key'], it)
     # leave out and back
     sock = next(x for x in kinds['mat'] if x['key'].startswith('m|pt|'))
-    pg.click(ROW(sock['key']) + ' .ord-main'); pg.wait_for_selector('#ol-store')
+    pg.click(ROW(sock['key']) + ' .ord-main'); line_open(pg, None)
     pg.click('.scrim:last-child .dialog .dlg-foot button:has-text("Leave out")'); pg.wait_for_timeout(600)
     check('leave out: off the list, counted under "Left out"', not pg.is_visible(ROW(sock['key'])) and pg.evaluate(ITEM, sock['key'][2:])['out'] is True)
     sid = pg.evaluate(ITEM, sock['key'][2:])['id']
@@ -148,9 +152,9 @@ with sync_playwright() as p:
     check('… in the budget once, faded, not counted', nl == 1, nl)
     pg.select_option('#ord-show', 'out'); pg.wait_for_timeout(300)
     check('… shown with the filter "Left out"', pg.is_visible(ROW(sock['key'])))
-    pg.click(ROW(sock['key']) + ' .ord-main'); pg.wait_for_selector('#ol-note'); pg.fill('#ol-note', 'Have spares'); save_line(pg)
+    pg.click(ROW(sock['key']) + ' .ord-main'); line_open(pg, None); pg.fill('#ol-note', 'Have spares'); save_line(pg)
     check('… a note saved on a left-out line keeps it left out', pg.evaluate(ITEM, sock['key'][2:]).get('out') is True)
-    pg.click(ROW(sock['key']) + ' .ord-main'); pg.wait_for_selector('#ol-store')
+    pg.click(ROW(sock['key']) + ' .ord-main'); line_open(pg, None)
     pg.click('.scrim:last-child .dialog .dlg-foot button:has-text("Back on the list")'); pg.wait_for_timeout(600)
     pg.select_option('#ord-show', 'all'); pg.wait_for_timeout(300)
     check('… and back on the list', pg.is_visible(ROW(sock['key'])) and not pg.evaluate(ITEM, sock['key'][2:]).get('out'))
@@ -221,7 +225,7 @@ with sync_playwright() as p:
     check('phone: one tap → Ordered', pg.inner_text(ROW(first) + ' .ord-state') == 'Ordered')
     vw = pg.evaluate("() => [document.documentElement.scrollWidth, window.innerWidth, document.querySelector('.ord-body').scrollWidth <= document.querySelector('.ord-body').clientWidth + 1]")
     check('phone: nothing sticks out sideways', vw[0] <= vw[1] and vw[2], vw)
-    pg.tap(ROW(first) + ' .ord-main'); pg.wait_for_selector('#ol-store'); pg.wait_for_timeout(300)
+    pg.tap(ROW(first) + ' .ord-main'); line_open(pg, None); pg.wait_for_timeout(300)
     vw2 = pg.evaluate("() => { const d = document.querySelector('.scrim:last-child .dialog'); return d.scrollWidth <= d.clientWidth + 1; }")
     check('phone: the line\'s details fit', vw2)
     pg.screenshot(path=SHOTS + 'orders-line-phone.png')
