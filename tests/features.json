@@ -1,10 +1,10 @@
 {
  "note": "Every action a person can take in the app (task 0047), found in src/ by tools/ui_inventory.py, with the public test files that press it. not_yet_tested: today's gaps – lane, size S/M/L, the task that tests it; it only shrinks. no_stable_id: buttons whose text is made at run time (lines in each file) – a follow-up gives them an id. Written by: python3 tools/ui_inventory.py --write",
  "counts": {
-  "actions": 465,
-  "tested": 349,
+  "actions": 471,
+  "tested": 355,
   "not_yet_tested": 116,
-  "no_stable_id": 171
+  "no_stable_id": 170
  },
  "actions": {
   "#ar-across-m": {
@@ -73,6 +73,7 @@
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
+    "test_measure2d.py",
     "test_models.py",
     "test_openings.py",
     "test_phone_taps.py",
@@ -129,6 +130,7 @@
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
+    "test_measure2d.py",
     "test_models.py",
     "test_openings.py",
     "test_phone_taps.py",
@@ -249,6 +251,7 @@
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
+    "test_measure2d.py",
     "test_models.py",
     "test_openings.py",
     "test_phone_taps.py",
@@ -305,6 +308,7 @@
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
+    "test_measure2d.py",
     "test_models.py",
     "test_openings.py",
     "test_phone_taps.py",
@@ -346,6 +350,7 @@
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
+    "test_measure2d.py",
     "test_models.py",
     "test_openings.py",
     "test_phone_taps.py",
@@ -549,6 +554,7 @@
   "#btn-history": {
    "tests": [
     "test_install.py",
+    "test_measure2d.py",
     "test_openings.py",
     "test_round12.py",
     "test_round15.py",
@@ -789,6 +795,7 @@
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
+    "test_measure2d.py",
     "test_models.py",
     "test_openings.py",
     "test_phone_taps.py",
@@ -966,6 +973,7 @@
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
+    "test_measure2d.py",
     "test_models.py",
     "test_openings.py",
     "test_phone_taps.py",
@@ -1014,6 +1022,7 @@
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
+    "test_measure2d.py",
     "test_models.py",
     "test_openings.py",
     "test_phone_taps.py",
@@ -1055,6 +1064,7 @@
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
+    "test_measure2d.py",
     "test_models.py",
     "test_openings.py",
     "test_phone_taps.py",
@@ -1101,6 +1111,7 @@
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
+    "test_measure2d.py",
     "test_models.py",
     "test_openings.py",
     "test_phone_taps.py",
@@ -1141,6 +1152,7 @@
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
+    "test_measure2d.py",
     "test_models.py",
     "test_openings.py",
     "test_phone_taps.py",
@@ -1181,6 +1193,7 @@
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
+    "test_measure2d.py",
     "test_models.py",
     "test_openings.py",
     "test_phone_taps.py",
@@ -1221,6 +1234,7 @@
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
+    "test_measure2d.py",
     "test_models.py",
     "test_openings.py",
     "test_phone_taps.py",
@@ -1275,6 +1289,7 @@
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
+    "test_measure2d.py",
     "test_models.py",
     "test_openings.py",
     "test_phone_taps.py",
@@ -1400,6 +1415,7 @@
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
+    "test_measure2d.py",
     "test_models.py",
     "test_openings.py",
     "test_phone_taps.py",
@@ -1476,6 +1492,7 @@
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
+    "test_measure2d.py",
     "test_models.py",
     "test_openings.py",
     "test_phone_taps.py",
@@ -1537,6 +1554,7 @@
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
+    "test_measure2d.py",
     "test_models.py",
     "test_openings.py",
     "test_phone_taps.py",
@@ -1578,6 +1596,7 @@
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
+    "test_measure2d.py",
     "test_models.py",
     "test_openings.py",
     "test_phone_taps.py",
@@ -1646,6 +1665,7 @@
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
+    "test_measure2d.py",
     "test_models.py",
     "test_openings.py",
     "test_phone_taps.py",
@@ -1746,6 +1766,7 @@
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
+    "test_measure2d.py",
     "test_models.py",
     "test_openings.py",
     "test_phone_taps.py",
@@ -1829,6 +1850,7 @@
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
+    "test_measure2d.py",
     "test_models.py",
     "test_openings.py",
     "test_phone_taps.py",
@@ -1957,6 +1979,7 @@
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
+    "test_measure2d.py",
     "test_models.py",
     "test_openings.py",
     "test_phone_taps.py",
@@ -2066,6 +2089,54 @@
     "src/panels.js:1033"
    ]
   },
+  "#m2-clear": {
+   "tests": [
+    "test_measure2d.py"
+   ],
+   "where": [
+    "src/measure2d.js:264"
+   ]
+  },
+  "#m2-close": {
+   "tests": [
+    "test_measure2d.py"
+   ],
+   "where": [
+    "src/modes.js:100"
+   ]
+  },
+  "#m2-free": {
+   "tests": [
+    "test_measure2d.py"
+   ],
+   "where": [
+    "src/measure2d.js:254"
+   ]
+  },
+  "#m2-keep": {
+   "tests": [
+    "test_measure2d.py"
+   ],
+   "where": [
+    "src/measure2d.js:263"
+   ]
+  },
+  "#m2-two": {
+   "tests": [
+    "test_measure2d.py"
+   ],
+   "where": [
+    "src/measure2d.js:253"
+   ]
+  },
+  "#m2-unkeep": {
+   "tests": [
+    "test_measure2d.py"
+   ],
+   "where": [
+    "src/measure2d.js:266"
+   ]
+  },
   "#md-cat": {
    "tests": [
     "test_cover_fitout_board.py",
@@ -2080,6 +2151,7 @@
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
+    "test_measure2d.py",
     "test_models.py",
     "test_openings.py",
     "test_phone_taps.py",
@@ -2128,6 +2200,7 @@
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
+    "test_measure2d.py",
     "test_models.py",
     "test_openings.py",
     "test_phone_taps.py",
@@ -2375,6 +2448,7 @@
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
+    "test_measure2d.py",
     "test_models.py",
     "test_openings.py",
     "test_phone_taps.py",
@@ -2595,6 +2669,7 @@
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
+    "test_measure2d.py",
     "test_models.py",
     "test_openings.py",
     "test_phone_taps.py",
@@ -2863,6 +2938,7 @@
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
+    "test_measure2d.py",
     "test_models.py",
     "test_openings.py",
     "test_phone_taps.py",
@@ -2949,6 +3025,7 @@
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
+    "test_measure2d.py",
     "test_models.py",
     "test_openings.py",
     "test_phone_taps.py",
@@ -3061,6 +3138,7 @@
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
+    "test_measure2d.py",
     "test_models.py",
     "test_openings.py",
     "test_phone_taps.py",
@@ -3118,6 +3196,7 @@
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
+    "test_measure2d.py",
     "test_models.py",
     "test_openings.py",
     "test_phone_taps.py",
@@ -3158,6 +3237,7 @@
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
+    "test_measure2d.py",
     "test_models.py",
     "test_openings.py",
     "test_phone_taps.py",
@@ -3220,6 +3300,7 @@
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
+    "test_measure2d.py",
     "test_models.py",
     "test_openings.py",
     "test_phone_taps.py",
@@ -3266,6 +3347,7 @@
     "test_garden.py",
     "test_garden_wall.py",
     "test_library.py",
+    "test_measure2d.py",
     "test_models.py",
     "test_openings.py",
     "test_phone_taps.py",
@@ -3323,6 +3405,7 @@
     "test_facade.py",
     "test_finish.py",
     "test_install.py",
+    "test_measure2d.py",
     "test_models.py",
     "test_notes.py",
     "test_oldfile.py",
@@ -3443,6 +3526,7 @@
     "test_finish.py",
     "test_garden_wall.py",
     "test_install.py",
+    "test_measure2d.py",
     "test_notes.py",
     "test_plan_floor_start.py",
     "test_quantities.py",
@@ -3688,7 +3772,7 @@
     "test_wallphotos.py"
    ],
    "where": [
-    "src/modes.js:157"
+    "src/modes.js:168"
    ]
   },
   "btn:Close compare": {
@@ -3891,7 +3975,7 @@
     "test_furniture.py"
    ],
    "where": [
-    "src/modes.js:91"
+    "src/modes.js:92"
    ]
   },
   "btn:Garden tool": {
@@ -4025,7 +4109,7 @@
     "test_round6.py"
    ],
    "where": [
-    "src/modes.js:156"
+    "src/modes.js:167"
    ]
   },
   "btn:Pick a version for this side": {
@@ -4040,7 +4124,7 @@
   "btn:Pieces snap against walls and each other": {
    "tests": [],
    "where": [
-    "src/modes.js:96"
+    "src/modes.js:107"
    ]
   },
   "btn:Place": {
@@ -4307,7 +4391,7 @@
   "btn:Tap pieces to add them to the selection (or hold Shift)": {
    "tests": [],
    "where": [
-    "src/modes.js:100"
+    "src/modes.js:111"
    ]
   },
   "btn:Task board": {
@@ -4424,7 +4508,7 @@
   "btn:all / none": {
    "tests": [],
    "where": [
-    "src/merge.js:143"
+    "src/merge.js:144"
    ]
   },
   "btn:p. {n}": {
@@ -4498,7 +4582,7 @@
     "test_round12.py"
    ],
    "where": [
-    "src/app.js:1387"
+    "src/app.js:1386"
    ]
   },
   "menu:Colour library…": {
@@ -4872,7 +4956,7 @@
    "where": [
     "src/app.js:708",
     "src/app.js:715",
-    "src/app.js:1499"
+    "src/app.js:1498"
    ]
   },
   "menu:Undo history": {
@@ -5524,9 +5608,8 @@
    1316,
    1325,
    1337,
-   1350,
-   1352,
-   1353
+   1351,
+   1352
   ],
   "src/ar.js": [
    323
@@ -5611,10 +5694,10 @@
   ],
   "src/modes.js": [
    34,
-   57,
    58,
-   60,
-   98
+   59,
+   61,
+   109
   ],
   "src/notes.js": [
    96,
