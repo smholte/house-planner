@@ -25,7 +25,8 @@ class PlanView extends Emitter {
     this.root.appendChild(this.gContent);
     this.gLabels = s('g', { class: 'labels' });
     this.gOverlay = s('g', { class: 'overlay' });
-    this.svg.append(this.gGrid, this.root, this.gLabels, this.gOverlay);
+    this.gLoupe = s('g', { class: 'loupe' });
+    this.svg.append(this.gGrid, this.root, this.gLabels, this.gOverlay, this.gLoupe);
     this.stamp = h('div', { class: 'stamp', hidden: true });
     this.scalebar = h('div', { class: 'scalebar' }, h('div', { class: 'scalebar-bar' }), h('span', { class: 'scalebar-label' }));
     this.host.append(this.svg, this.stamp, this.scalebar);
@@ -223,6 +224,7 @@ class PlanView extends Emitter {
 
   /* ───────── drawing ───────── */
   render() {
+    this._m2geo = null;
     const g = this.gContent;
     g.textContent = '';
     for (const en of this.spec.entries) {
@@ -522,10 +524,7 @@ class PlanView extends Emitter {
       // dimension lines: the selected wall always, all walls when "Wall lengths" is on
       this.drawDimChains(g, en, off);
     }
-    if (this.measure && this.measure.a) {
-      const b = this.measure.b || this.hover;
-      if (b) this.dimLabel(g, this.measure.a, b, this.measure.offset || [0, 0], 0, true, true);
-    }
+    this.drawMeasures(g);
     this.drawFaceLabels(g);
     this.drawWallPhotoMarks(g);
     this.drawModeLabels(g);
@@ -553,6 +552,8 @@ class PlanView extends Emitter {
   drawOverlay() {
     const g = this.gOverlay;
     g.textContent = '';
+    this.gLoupe.textContent = '';
+    this.drawLoupe(this.gLoupe);
     this.drawModeOverlay(g);
     const en = this.editEntry;
     if (!en) return;
@@ -783,6 +784,7 @@ class PlanView extends Emitter {
       if (this.drag && this.drag.kind === 'draw-wall') this.drag = null;
       if (this.drag && this.drag.started) this.app.endGesture();
       this.drag = null;
+      clearTimeout(this._m2hold); if (this.loupe) { this.loupe = null; this.mHover = null; this.drawLabels(); }
       this.gesture = { kind: 'pinch', ...this.pinchState(), cam: { ...this.cam } };
       if (this.app.barsAway) this.app.barsAway(true);
       this.drawOverlay();
@@ -800,6 +802,11 @@ class PlanView extends Emitter {
     if (mid) { this.gesture = { kind: 'pan', sp, cam: { ...this.cam }, button: e.button }; return; }
     this.gesture = { kind: 'press', sp, wp, moved: false };
     this._ptype = e.pointerType;
+    // Measure (every mode): a finger held still shows the magnifier; a quick move pans as always
+    if (this.app.tool === 'measure' && !this.calib) {
+      if (e.pointerType !== 'mouse') { const g0 = this.gesture; clearTimeout(this._m2hold); this._m2hold = setTimeout(() => { if (this.gesture === g0 && !g0.moved) { g0.loupe = true; this.loupe = { sp: g0.sp }; this.measureHover(g0.sp, 'touch'); } }, M2_HOLD_MS); }
+      return;
+    }
     // a dimension number: tap to type a new size
     const dimEl = e.target && e.target.closest ? e.target.closest('[data-dimv]') : null;
     if (dimEl && this.spec.mode === 'build' && this.spec.editable && this.app.tool === 'select') { this.gesture.dim = dimEl.getAttribute('data-dimv'); return; }
@@ -892,6 +899,7 @@ class PlanView extends Emitter {
     }
     if (this.gesture && this.gesture.kind === 'press') {
       const g = this.gesture;
+      if (g.loupe) { this.loupe = { sp }; this.measureHover(sp, 'touch'); return; }
       const far = V.dist(sp, g.sp) > (e.pointerType === 'mouse' ? 4 : 8);
       if (far && !g.moved) {
         g.moved = true;
@@ -900,12 +908,12 @@ class PlanView extends Emitter {
         else if (this.drag && this.drag.kind === 'draw-wall') { this.drag.started = true; this.chain = null; }
         else if (this.drag && (this.drag.kind === 'body' || this.drag.kind === 'handle')) { this.app.beginGesture(); this.drag.started = true; }
         else if (this.drag && this.drag.kind === 'box') { this.drag.started = true; }
-        else { this.gesture = { kind: 'pan', sp: g.sp, cam: { ...this.cam } }; this.onMove(e); return; }
+        else { clearTimeout(this._m2hold); this.gesture = { kind: 'pan', sp: g.sp, cam: { ...this.cam } }; this.onMove(e); return; }
       }
       if (g.moved && this.drag) { if (this.drag.mode) this.modeDrag(wp, e); else this.updateDrag(this.local(en, wp)); return; }
       return;
     }
-    if (this.spec.mode === 'view' && this.app.tool === 'measure' && this.measure && this.measure.a && !this.measure.b) { this.drawLabels(); return; }
+    if (this.app.tool === 'measure' && !this.calib) { if (e.pointerType === 'mouse') this.measureHover(sp, 'mouse'); return; }
     // hover (mouse): previews for the current tool
     if (!en || e.pointerType !== 'mouse') return;
     const p = this.local(en, wp);
@@ -921,8 +929,6 @@ class PlanView extends Emitter {
       this.snapMark = sn;
       if (this.chain) this.chain.preview = sn.p;
       this.drawOverlay();
-    } else if (tool === 'measure' && this.measure && this.measure.a && !this.measure.b) {
-      this.drawLabels();
     } else if (this.calib) { this.drawOverlay(); }
     else if (this.snapMark) { this.snapMark = null; this.drawOverlay(); }
   }
@@ -941,6 +947,8 @@ class PlanView extends Emitter {
     this.gesture = null;
     // middle click without dragging: back to the whole drawing
     if (!cancelled && g && g.kind === 'pan' && g.button === 1 && V.dist(this.eventScreen(e), g.sp) < 5) { this.drag = null; this.home(); return; }
+    clearTimeout(this._m2hold);
+    if (g && g.loupe) { this.loupe = null; if (cancelled) { this.mHover = null; this.drawOverlay(); this.drawLabels(); } else this.measureTap(this.eventScreen(e), 'touch'); return; }
     if (cancelled) { if (this.drag && this.drag.started && this.drag.kind !== 'draw-wall') this.app.endGesture(); this.drag = null; this.guides = []; this.snapMark = null; this.drawOverlay(); return; }
     if (!g || g.kind !== 'press') { this.drag = null; return; }
     const sp = this.eventScreen(e);
@@ -959,7 +967,7 @@ class PlanView extends Emitter {
     const tool = this.app.tool;
     // double tap (touch / pen) while not drawing: back to the whole drawing. A single tap waits a moment,
     // so the first tap of a double tap doesn't open the room details over the drawing.
-    const drawing = this.calib || this.chain || (en && this.spec.editable && tool !== 'select') || (this.spec.mode === 'view' && tool !== 'select');
+    const drawing = this.calib || this.chain || (en && this.spec.editable && tool !== 'select') || (this.spec.mode === 'view' && tool !== 'select') || tool === 'measure';
     if (!deferred && e.pointerType !== 'mouse' && !drawing) {
       const now = performance.now(), prev = this._pendingTap;
       if (prev) { clearTimeout(prev.timer); this._pendingTap = null; }
@@ -975,6 +983,7 @@ class PlanView extends Emitter {
       if (this.calib.pts.length >= this.calib.need) { const c = this.calib; this.calib = null; this.drawOverlay(); c.done(c.pts); }
       return;
     }
+    if (tool === 'measure') { this.measureTap(sp, e.pointerType); return; }
     if (this.spec.mode && this.spec.mode !== 'build') { this.modeTap(wp, sp, e); return; }
     if (!en || !this.spec.editable) {
       // read-only views: tap selects a room for its details (a door swings)
@@ -1041,13 +1050,6 @@ class PlanView extends Emitter {
       this.app.addRoom(res.poly);
       return;
     }
-    if (tool === 'measure') {
-      const sn = this.snap(p, {});
-      if (!this.measure || this.measure.b) this.measure = { a: sn.p, b: null };
-      else this.measure.b = sn.p;
-      this.drawLabels();
-      return;
-    }
   }
 
   finishChain() {
@@ -1062,7 +1064,7 @@ class PlanView extends Emitter {
     this.drawOverlay();
     this.app.emit('chain');
   }
-  cancelChain() { this.chain = null; this.measure = null; this.snapMark = null; this.guides = []; this.drawOverlay(); this.drawLabels(); this.app.emit('chain'); }
+  cancelChain() { this.chain = null; this.measure = null; this.mHover = null; this.loupe = null; this.snapMark = null; this.guides = []; this.drawOverlay(); this.drawLabels(); this.app.emit('chain'); }
 
   addWall(a, b) {
     if (V.dist(a, b) < 0.05) return;

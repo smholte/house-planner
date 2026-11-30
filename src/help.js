@@ -37,7 +37,7 @@ const HELP = [
   ['button[data-tool="stair"]', 'Stair', 'Draw a stair between two storeys (T).'],
   ['button[data-tool="void"]', 'Hole in the floor', 'A stairwell or void (H).'],
   ['button[data-tool="garden"]', 'Garden', 'Areas, paths, walls, hedges, trees and plants (G).'],
-  ['button[data-tool="measure"]', 'Measure', 'Tap two points to measure, in 2D and 3D (M).'],
+  ['button[data-tool="measure"]', 'Measure', 'Tap two points to measure: corners, wall faces, doors, windows and furniture snap. Free space: one tap between two walls. Keep saves them on the plan (M).'],
   ['#btn-history', 'History', 'Every change of this session with its name: go back several steps at once (Ctrl+H).'],
   ['button[aria-label="Undo"]', 'Undo', 'Undo the last change (Ctrl+Z).'],
   ['button[aria-label="Redo"]', 'Redo', 'Redo it (Ctrl+Shift+Z).'],

@@ -274,12 +274,6 @@ Object.assign(PlanView.prototype, {
     if (pinHit && app.tool !== 'path') { app.selectNote(pinHit.pin.id); return; }
     if (mode === 'view' && app.tool === 'note') { app.addNoteAt({ storey: target.storey.id, x: +p[0].toFixed(3), y: +p[1].toFixed(3) }, false); return; }
     if (mode === 'view' && app.tool === 'path') { app.pathTap(target, p, this.nodeAt(sp, target), e); return; }
-    if (mode === 'view' && app.tool === 'measure') {
-      const sn = this.snapPoint(target, p);
-      if (!this.measure || this.measure.b) this.measure = { a: sn, b: null, offset: target.offset }; else this.measure.b = sn;
-      this.drawLabels();
-      return;
-    }
     // doors swing
     const door = this.doorAt(target, p);
     if (door) { app.doorTapped(door.id, e, '2d'); return; }
@@ -304,16 +298,6 @@ Object.assign(PlanView.prototype, {
       if (pr.d < Math.max(w.t / 2 + 0.03, tol)) return op;
     }
     return null;
-  },
-  /** measuring in View mode: snap to wall corners and faces nearby */
-  snapPoint(en, p) {
-    const tol = 10 / this.cam.s;
-    let best = p, bd = tol;
-    for (const w of en.plan.walls) {
-      if (w.storey !== en.storey.id) continue;
-      for (const q of wallPiecePoly(w, 0, wallLen(w), wallLen(w))) { const dd = V.dist(q, p); if (dd < bd) { bd = dd; best = q; } }
-    }
-    return [...best];
   },
 });
 
