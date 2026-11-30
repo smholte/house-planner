@@ -147,7 +147,6 @@ def run(p, phone, theme):
     check(f'{tag}: Spread left to right: equal gaps between the three', abs(g1 - g2) < 0.01, bx)
 
     # ── "All plans as PDF…" in the drawings window ──
-    pg.evaluate("() => window.__hp.app.setDisplay && window.__hp.app.setDisplay('plan')")
     press(pg, phone, '#btn-menu')
     pg.wait_for_selector('body > .menu .mi')
     press(pg, phone, 'body > .menu .mi:has-text("Drawings: façades and sections")')
